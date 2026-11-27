@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>How to use the Antz Design System agent</title>
+<!-- Source of assets/downloads/antz-design-system-agent-guide.pdf. Edit here, then run: node tools/guide.mjs -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body { font-family: var(--font-family-sans); color: var(--color-text); font-size: 10.3pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 13mm 15mm 10mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 3.6mm; }
+.page:last-child { page-break-after: auto; }
+.band { margin: -13mm -15mm 0; padding: 10mm 15mm 8mm; color: #fff; background: var(--gradient-band-green); }
+.band small { display: block; font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.band h1 { margin: 2mm 0 1.5mm; font-size: 22pt; line-height: 1.1; font-weight: 700; }
+.band p { margin: 0; font-size: 11pt; opacity: .95; max-width: 165mm; }
+.kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--color-accent-text); }
+h2 { margin: 0 0 1.2mm; font-size: 15pt; font-weight: 700; }
+h3 { margin: 0 0 1mm; font-size: 10.5pt; font-weight: 700; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 4.8mm; }
+li { margin: .5mm 0; }
+.muted { color: var(--color-text-secondary); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.card { border: 1px solid var(--color-border); border-radius: 3mm; padding: 3mm 3.4mm; background: #fff; }
+.soft { background: var(--color-surface-sunken); border-color: transparent; }
+.cmd { display: inline-block; font-family: var(--font-family-mono); font-size: 9.6pt; font-weight: 600; color: var(--color-accent-text); }
+pre { margin: 1.4mm 0 0; padding: 2.4mm 3mm; border-radius: 2.5mm; background: var(--color-surface-sunken); font-family: var(--font-family-mono); font-size: 8.8pt; line-height: 1.5; white-space: pre-wrap; }
+code { font-family: var(--font-family-mono); font-size: 8.9pt; background: var(--color-surface-sunken); padding: .2mm 1.2mm; border-radius: 1mm; }
+.say { border-left: 1mm solid var(--color-accent); padding: 1.2mm 0 1.2mm 3mm; margin: 1.2mm 0; font-size: 9.8pt; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 8mm; margin: 1.1mm 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -.2mm; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: var(--color-accent); color: var(--color-text-on-accent); font-weight: 700; font-size: 8.5pt; display: grid; place-items: center; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 1.6mm 2mm; vertical-align: top; font-size: 9.6pt; border-bottom: 1px solid var(--color-border-subtle); }
+th { font-size: 8.4pt; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); }
+.grade { display: inline-block; padding: .3mm 2mm; border-radius: 99px; font-size: 8.4pt; font-weight: 700; }
+.g-b { background: var(--color-danger-bg); color: var(--color-danger-text); }
+.g-c { background: var(--color-caution-bg); color: var(--color-caution-text); }
+.g-d { background: var(--color-neutral-bg); color: var(--color-neutral-text); }
+.g-e { background: var(--color-info-bg); color: var(--color-info-text); }
+.note { border-radius: 3mm; padding: 2.6mm 3.4mm; background: var(--color-caution-bg); color: var(--color-text); }
+.note b { color: var(--color-caution-text); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 8pt; color: var(--color-text-muted); border-top: 1px solid var(--color-border); padding-top: 2mm; }
+.toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+.toc div { padding: 2.6mm 3mm; border-radius: 2.5mm; background: var(--color-surface-sunken); }
+.toc b { display: block; font-size: 10pt; }
+.toc span { font-size: 8.8pt; color: var(--color-text-secondary); }
+</style>
+</head>
+<body>
+
+<!-- 1 · Overview -->
+<section class="page">
+  <div class="band">
+    <small>Guide · {{DATE}} · version {{VERSION}} · for designers, developers, managers and the System Owner</small>
+    <h1>How to use the Antz Design System agent</h1>
+    <p>One assistant, three commands, the same rules for every team: build Antz screens only from the approved system, check them, and open the official guide.</p>
+  </div>
+
+  <div>
+    <h2>What the agent is</h2>
+    <p>The agent is a plugin for <b>Claude Code</b>, the AI coding assistant our teams already use. It is called <b>Antz Design System</b>. Once installed in a project, Claude knows our tokens, components, patterns, screens and rules, always from a <b>fixed, published version</b> of the system, and it checks its own work before handing it back.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><span class="cmd">/systemdesigner</span><h3 style="margin-top:1mm">Build</h3><p class="muted">Builds or changes screens and components using only approved parts. Reports the version, what it used and whether the checks passed. If something is missing, it writes a proposal instead of inventing it.</p></div>
+    <div class="card"><span class="cmd">/systemauditor</span><h3 style="margin-top:1mm">Check</h3><p class="muted">Audits a product or prototype against the system without changing anything. Finds off-system colours, sizes and parts, and accessibility problems, and grades them with the rule and the fix for each.</p></div>
+    <div class="card"><span class="cmd">/openvisualguide</span><h3 style="margin-top:1mm">Look up</h3><p class="muted">Opens the official visual guide in Chrome: every token, component, pattern, screen, version and the brand history. For designers, <b>/systemprototype</b> adds a prototype sandbox (page 3).</p></div>
+  </div>
+
+  <div class="card soft">
+    <h3>You don't need to remember the commands</h3>
+    <p>Claude picks the right one from a plain request: <i>“build…”</i>, <i>“audit…”</i>, <i>“open the design system”</i>. Typing the command makes it certain. If another plugin uses the same short name, the full name always works, for example <code>/antz-design-system:systemdesigner</code>.</p>
+  </div>
+
+  <div>
+    <h2>Who does what</h2>
+    <table>
+      <thead><tr><th style="width:24%">Who</th><th>Uses the agent to…</th><th style="width:22%">Page</th></tr></thead>
+      <tbody>
+        <tr><td><b>Designers</b></td><td>Turn an idea or a Figma frame into a working prototype in the house style; check it before review.</td><td>3</td></tr>
+        <tr><td><b>Web developers</b> (Next.js + MUI)</td><td>Build pages with the Antz MUI theme and tokens; catch invented values in code.</td><td>4</td></tr>
+        <tr><td><b>React Native developers</b></td><td>Build app screens from the Antz theme; catch invented values in StyleSheets.</td><td>4</td></tr>
+        <tr><td><b>Reviewers and managers</b></td><td>Read the agent's reports as evidence of quality and consistency.</td><td>5</td></tr>
+        <tr><td><b>System Owner</b></td><td>Approve proposals, publish releases, keep GitHub protection on.</td><td>5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note"><b>Available now in version {{VERSION}}.</b> The agent is part of the published design system and is installed from its GitHub release tag. The commands in this guide use that version; when a newer release comes out, change the version in the commands.</div>
+
+  <div class="foot"><span>Antz Design System · How to use the agent</span><span>1 / 5</span></div>
+</section>
+
+<!-- 2 · Install -->
+<section class="page">
+  <div class="kicker">Everyone</div>
+  <h2>Install it once, in your own project</h2>
+  <p>Install the agent in the repository of the product you work on, not in the design system's repository. It takes two commands, typed inside Claude Code. You don't need any access to the design system repository.</p>
+  <ol class="steps">
+    <li><b>Open Claude Code</b> in your product's folder (Claude Code 2.1 or later; Node 18 or later).</li>
+    <li><b>Add the Antz catalog,</b> pinned to the release your product uses:
+      <pre>/plugin marketplace add eugin-cmd/Antz-Design-System#v{{VERSION}}</pre><span class="muted">With a copy of the design system next to your project: <code>/plugin marketplace add ./antz-design-system</code>.</span></li>
+    <li><b>Install the plugin:</b>
+      <pre>/plugin install antz-design-system@antz</pre></li>
+    <li><b>Restart Claude Code</b> if it asks, then type <code>/plugin</code>: <i>antz-design-system</i> should be enabled, with three skills. Try <code>/openvisualguide</code>: it opens the official guide.</li>
+    
+  </ol>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Versions: the agent and the system move together</h3>
+      <ul>
+        <li>The plugin's version <b>is</b> the design system version. Installing from <code>#v{{VERSION}}</code> pins both.</li>
+        <li>Every report names the version it used. Ask “which design system version are you using?” at any time.</li>
+        <li>Unreleased work in progress is never used for products.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Upgrading</h3>
+      <ul>
+        <li>Read the release notes (CHANGELOG) for the new version.</li>
+        <li>Remove the catalog (<code>/plugin marketplace remove antz</code>), add it again with the new tag, and reinstall.</li>
+        <li>Older names keep working until a major release; the agent warns about them and names the replacement.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card soft">
+    <h3>Set it up for a whole team</h3>
+    <p>One person runs <code>claude plugin marketplace add eugin-cmd/Antz-Design-System#v{{VERSION}} --scope project</code> in the product repository and commits <code>.claude/settings.json</code>. Teammates accept the folder's trust prompt when they open Claude Code, then install once with <code>claude plugin install antz-design-system@antz --scope project</code>.</p>
+  </div>
+
+  <div class="card">
+    <h3>If something doesn't work</h3>
+    <table><tbody>
+      <tr><td style="width:36%">The commands aren't listed</td><td><code>/plugin</code>: is it enabled? Restart Claude Code after installing.</td></tr>
+      <tr><td>“Can't reach the system”</td><td>The agent reads the official site or a local copy. Check your connection, or clone the design system next to your project.</td></tr>
+      <tr><td>The audit skipped the rendered checks</td><td>Install Google Chrome (or set <code>CHROME=/path/to/chrome</code>) and use Node 22 or later.</td></tr>
+      <tr><td>You copied the old skill folder earlier</td><td>Delete <code>.claude/skills/antz-design-system</code>; the plugin replaces it.</td></tr>
+    </tbody></table>
+  </div>
+
+  <div class="foot"><span>Antz Design System · How to use the agent</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3 · Designers -->
+<section class="page">
+  <div class="kicker">Designers</div>
+  <h2>Designing with the agent</h2>
+  <p>Describe what you want in plain words, or paste a Figma link. The agent assembles it from the system's components and patterns, links the fixed release, and gives you a working prototype that already works in light, dark and high contrast.</p>
+
+  <div class="grid2">
+    <div>
+      <h3>Ask for things like</h3>
+      <div class="say">/systemdesigner build the Pharmacy home for a phone, with today's requests and a New request button</div>
+      <div class="say">Turn this Figma frame into a tablet screen: [link]. Use our animal card and the record hero.</div>
+      <div class="say">Add a filter sheet to the Animals list with sex, site and status.</div>
+      <div class="say">Make this screen work in dark mode and on a phone.</div>
+    </div>
+    <div>
+      <h3>What you get back</h3>
+      <ul>
+        <li>The prototype files, linked to the pinned release.</li>
+        <li>A short report: the <b>version</b>, the <b>components and tokens</b> used, any <b>deviations or gaps</b>, and the <b>check result</b>.</li>
+        <li>A <b>proposal</b> file when you asked for something the system doesn't have yet.</li>
+      </ul>
+      <h3 style="margin-top:3mm">Then check it</h3>
+      <div class="say">/systemauditor audit my prototype</div>
+      <p class="muted">The audit is read-only. Ask the designer command to fix what it finds.</p>
+    </div>
+  </div>
+
+  <div class="card soft">
+    <h3>When you want something the system doesn't have</h3>
+    <p>Say it anyway, for example “make the header purple” or “a glowing card”. The agent first shows the <b>closest approved option</b>, which usually meets the real need. If nothing fits, it <b>won't invent a one-off</b>: it writes a short proposal (what is needed and why) and uses an approved stand-in meanwhile. Send the proposal to the System Owner. If it's approved, it ships in the next release for every team.</p>
+  </div>
+
+  <div class="card">
+    <h3>The prototype sandbox: <span class="cmd">/systemprototype</span></h3>
+    <ol class="steps" style="margin-top:1mm">
+      <li><b>“Start a Pharmacy prototype”</b>: a folder of your own, pinned to the release, with a first screen.</li>
+      <li><b>“Add the requests screen for phone and tablet”</b>, then describe it: the agent builds it from the system.</li>
+      <li><b>“Preview it”</b>: every screen in phone, tablet and desktop frames, with Open larger, light, dark and high contrast.</li>
+      <li><b>“Check it”</b> runs the auditor. <b>“Share it”</b> gives you a Vercel link (sign in once with <code>npx vercel login</code>) and can add it to the Design Links hub.</li>
+    </ol>
+  </div>
+
+  <div class="grid3">
+    <div class="card"><h3>Do</h3><ul><li>Name the device: phone, tablet or desktop.</li><li>Mention the module and the real content.</li><li>Run the audit before sharing.</li></ul></div>
+    <div class="card"><h3>Don't</h3><ul><li>Ask it to copy a colour from a screenshot.</li><li>Paste the system's CSS into your project.</li><li>Ignore the version in the report.</li></ul></div>
+    <div class="card"><h3>Look things up</h3><ul><li><code>/openvisualguide</code> for every part.</li><li>“What component should I use for …?”</li><li>“Show me the tokens for status colours.”</li></ul></div>
+  </div>
+
+  <div class="foot"><span>Antz Design System · How to use the agent</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4 · Developers -->
+<section class="page">
+  <div class="kicker">Developers</div>
+  <h2>Building with the agent</h2>
+  <p>The agent knows each platform. It never puts web CSS into a React Native app, and it takes every value from the official theme for that platform.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Web dashboard (Next.js + MUI)</h3>
+      <ul>
+        <li>Uses the <b>Antz MUI theme</b> from the pinned release, so MUI buttons, fields and tables come out in Antz colours, type and shapes.</li>
+        <li>Inside <code>sx</code>, values come from the theme or tokens. MUI spacing numbers are fine when they land on the Antz scale: <code>p: 2</code> is 16px (<code>--space-4</code>), <code>p: 1.5</code> is 12px; the theme lists them in <code>antzSpacing</code>.</li>
+        <li>Antz-only parts (animal card, status pills, the work drawer) follow the documented markup.</li>
+      </ul>
+      <div class="say">/systemdesigner add a Pharmacy requests page with a status column and a New request button</div>
+    </div>
+    <div class="card">
+      <h3>React Native app</h3>
+      <ul>
+        <li>Install the theme from the same release:<pre>npm install github:eugin-cmd/Antz-Design-System#v{{VERSION}}</pre></li>
+        <li>Every value comes from <code>antzTheme</code>: colours for four modes, space, radius, type, shadows, gradients, motion, and ready colour pairs (status, priority, sex, tag chips).</li>
+        <li>There is no shared React Native component package yet: the agent builds each part from its specification.</li>
+      </ul>
+      <div class="say">/systemdesigner build a species stat card with a trend, light and dark</div>
+    </div>
+  </div>
+
+  <div>
+    <h3>What the check catches in your code</h3>
+    <table>
+      <thead><tr><th style="width:34%">Found in</th><th>Flagged when it isn't from the theme or tokens</th></tr></thead>
+      <tbody>
+        <tr><td>CSS, HTML, CSS-in-JS strings</td><td>Colours, font sizes and weights, fonts, spacing, radii, shadows, motion, gradients; missing labels, alt text and focus.</td></tr>
+        <tr><td>MUI <code>sx</code>, <code>style</code>, <code>styled(…)</code></td><td>The same values written as literals, and MUI spacing numbers off the Antz scale (such as <code>p: 3.5</code>, 28 px), with the nearest step.</td></tr>
+        <tr><td>React Native <code>StyleSheet</code> and inline styles</td><td>The same values, plus <code>elevation</code> and <code>shadowRadius</code>. Each finding names the <code>antzTheme</code> value to use.</td></tr>
+        <tr><td>Anywhere</td><td>Deprecated names (a warning that names the replacement), and the retired brand greens.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="card soft">
+      <h3>Audit a feature or a pull request</h3>
+      <div class="say">/systemauditor audit src/animals and http://localhost:3000/animals</div>
+      <p class="muted">Code checks on the folder. With an address, it also opens the running screen in Chrome, checks contrast in four modes, tap targets, focus and labels, and confirms suspect contrast on the real pixels. For React Native, point it at the Expo web build.</p>
+    </div>
+    <div class="card">
+      <h3>What it can't see</h3>
+      <p class="muted">Values computed while the app runs (variables, functions) aren't visible in code; the rendered check covers those. The report always says which checks ran and which couldn't, and never calls code “compliant” if it couldn't read it.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>Antz Design System · How to use the agent</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5 · Reviewers, managers, System Owner -->
+<section class="page">
+  <div class="kicker">Reviewers, managers and the System Owner</div>
+  <h2>Reading the reports, and keeping the system governed</h2>
+
+  <div>
+    <h3>How to read an audit</h3>
+    <table>
+      <thead><tr><th style="width:24%">Grade</th><th>Means</th><th style="width:26%">Act</th></tr></thead>
+      <tbody>
+        <tr><td><b>A. Overall</b></td><td>Compliant, partly compliant, not compliant, or not fully checked. Includes the version and the list of checks that ran and didn't.</td><td>Read this first</td></tr>
+        <tr><td><span class="grade g-b">B · Critical</span></td><td>Wrong brand colours, invented tokens or fonts, ad hoc gradients.</td><td>Fix before shipping</td></tr>
+        <tr><td><span class="grade g-c">C · Major</span></td><td>Spacing, type scale, radii, shadows or motion off the system; JavaScript errors.</td><td>Fix in this release</td></tr>
+        <tr><td><span class="grade g-d">D · Minor</span></td><td>Deprecated names that still work.</td><td>Replace when touched</td></tr>
+        <tr><td><span class="grade g-e">E · Accessibility</span></td><td>Contrast, labels, alt text, keyboard focus, tap targets.</td><td>Fix before shipping</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin-top:1.4mm">Every finding gives the file or screen, the exact place, the rule it breaks, what the system expects and the fix.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Who can change the system</h3>
+      <ul>
+        <li><b>Everyone</b> can use the system and the agent, and propose changes.</li>
+        <li><b>Only the System Owner</b> approves, releases and publishes. GitHub enforces this, not instructions to the AI: everyone else has read-only access.</li>
+        <li><b>The agent never approves or publishes</b> anything on its own.</li>
+        <li><b>Releases are frozen.</b> Every version stays available, and going back takes one command.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How a change happens</h3>
+      <ol>
+        <li>Someone needs something new; the agent drafts a proposal.</li>
+        <li>It goes to the System Owner as an issue or a pull request.</li>
+        <li>Approved changes are built once, checked automatically and recorded as a decision.</li>
+        <li>They ship in the next release; teams upgrade when ready.</li>
+      </ol>
+      <p class="muted">Urgent fixes: the System Owner can release a patch directly and record the decision afterwards.</p>
+    </div>
+  </div>
+
+  <div class="card soft">
+    <h3>System Owner: to finish the rollout</h3><p class="muted" style="margin-bottom:1mm">Done: the agent (TD-003) and the Tag module (DD-009) are approved, and {{VERSION}} is released.</p>
+    <ol>
+      <li><b>Switch on GitHub protection</b>: Settings › Rules › Rulesets › Import, using the two files in <code>.github/rulesets/</code>. The steps are in <code>governance/README.md</code>.</li>
+      <li><b>Try it on a team member's machine:</b> install, run <code>/openvisualguide</code>, then build and audit a small screen.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>Where to find more</h3>
+    <p>Visual guide: <b>antz-design-system.eugin-736.workers.dev</b> (Get started, Versions, Brand history, Governance) · Repository: <b>github.com/eugin-cmd/Antz-Design-System</b> · Full onboarding: <code>docs/agent-onboarding.md</code> · Questions, proposals and exceptions: the System Owner.</p>
+  </div>
+
+  <div class="foot"><span>Antz Design System · How to use the agent</span><span>5 / 5</span></div>
+</section>
+</body>
+</html>

@@ -314,6 +314,18 @@
     fr.addEventListener('click', function (e) { if (!e.target.closest('button, a, input, label, select, textarea, summary, [role="tab"]')) { e.preventDefault(); btn.click(); } });
   });
 
+  /* ── Copy buttons: <button data-copy="id"> copies the text of #id ── */
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.copy); if (!t) return;
+      var done = function (ok) { var l = $('span', b); if (l) { var was = l.textContent; l.textContent = ok ? 'Copied' : 'Select and copy'; setTimeout(function () { l.textContent = was; }, 1800); } };
+      // Fallback: select the text and try the older copy command; if that fails too, the text stays selected for Ctrl/Cmd+C.
+      var fallback = function () { var r = document.createRange(); r.selectNodeContents(t); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} done(ok); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.innerText.trim()).then(function () { done(true); }, fallback);
+      else fallback();
+    });
+  });
+
   /* ── Theme toggle ── */
   function setTheme(mode) {
     if (mode === 'auto') delete root.dataset.theme; else root.dataset.theme = mode;

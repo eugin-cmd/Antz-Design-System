@@ -10,6 +10,11 @@
           "title": "Get started"
         },
         {
+          "href": "agent.html",
+          "title": "Design System Agent",
+          "isNew": true
+        },
+        {
           "href": "how-it-works.html",
           "title": "How it works",
           "isNew": true

@@ -97,7 +97,7 @@ Run the guardrails in product repos: start with `--report`, then make the check 
 5. `node tools/docs.mjs` if docs changed.
 6. Commit. The pre-commit hook re-runs the gates and refuses stale generated files.
 7. Before publishing, run `node tools/audit.mjs` (needs Chrome) and fix what it finds: it checks the rendered pages, which the token gate cannot see.
-8. To publish: add `## <version>` to `CHANGELOG.md`, bump `VERSION`, commit, run `node tools/release.mjs`.
+8. To publish: add `## <version>` to `CHANGELOG.md`, bump `VERSION`, run `node tools/guide.mjs` (the agent guide PDF carries the version; needs Chrome), commit, run `node tools/release.mjs`. After a release, `node tools/example.mjs` re-pins the website's example prototype to it.
 
 **Version numbers:** Patch for fixes, Minor for additions, Major for anything renamed, removed or changed in meaning. Pre-releases use `-beta.N` and `-rc.N`.
 

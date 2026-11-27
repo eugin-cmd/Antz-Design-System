@@ -112,5 +112,20 @@ const lightTokens = JSON.parse(fs.readFileSync(path.join(ROOT, 'colors.json'), '
 const tc = rnTheme.roles?.light?.tagChip;
 ok(!!tc && ['none', 'normal', 'high', 'critical'].every((k) => tc[k]?.bg && tc[k]?.text), 'RN theme has tag chip roles: none, normal, high, critical');
 ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text === lightTokens['color-danger-text'].$value, 'RN tag chip High is caution and Critical is danger, as on the web');
+// The website's Design System Agent page: the guide PDF and the example prototype are current and real.
+{
+  const VER = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
+  const gj = path.join(ROOT, 'assets', 'downloads', 'agent-guide.json');
+  const g = fs.existsSync(gj) ? JSON.parse(fs.readFileSync(gj, 'utf8')) : {};
+  ok(g.version === VER && fs.existsSync(path.join(ROOT, 'assets', 'downloads', g.pdf || '-')), `agent guide PDF is built for ${VER} (run node tools/guide.mjs)`);
+  const ex = path.join(ROOT, 'examples', 'pharmacy-prototype');
+  const exm = fs.existsSync(path.join(ex, 'screens.json')) ? JSON.parse(fs.readFileSync(path.join(ex, 'screens.json'), 'utf8')) : { screens: [] };
+  ok(exm.screens.length >= 2 && exm.screens.every((sc) => fs.existsSync(path.join(ex, sc.file || '-'))), 'example prototype has its screens (run node tools/example.mjs)');
+  const agentPage = fs.existsSync(path.join(ROOT, 'pages', 'agent.html')) ? fs.readFileSync(path.join(ROOT, 'pages', 'agent.html'), 'utf8') : '';
+  ok(agentPage.includes('../examples/pharmacy-prototype/') && agentPage.includes('agent-guide.pdf') && agentPage.includes(`#v${VER}`), 'Design System Agent page embeds the example, links the guide and pins install to VERSION');
+  const copyIds = [...agentPage.matchAll(/data-copy="([^"]+)"/g)].map((m) => m[1]);
+  ok(copyIds.length > 0 && copyIds.every((id) => (agentPage.match(new RegExp(`id="${id}"`, 'g')) || []).length === 1 && new RegExp(`<pre id="${id}"`).test(agentPage)), 'every copy button targets one unique <pre> (not a section with the same id)');
+  ok(/'examples'/.test(fs.readFileSync(path.join(ROOT, 'tools', 'release.mjs'), 'utf8')), 'releases include the example prototype');
+}
 console.log(fails ? `\n✗ ${fails} self-test failure(s)` : '\n✓ All guardrail self-tests pass.');
 process.exit(fails ? 1 : 0);

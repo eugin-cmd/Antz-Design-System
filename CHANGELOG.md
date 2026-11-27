@@ -2,6 +2,13 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Docs: the Design System Agent on the website
+- New **Design System Agent** page (Getting started): the four commands with examples, install with a copy button (pinned to the release), the prototype sandbox with a **live example prototype** (Pharmacy, made with `/systemprototype`, in `examples/`), who does what, and how proposals reach the System Owner.
+- The **agent guide PDF** (five pages) is on the Downloads page and the agent page. Built from `docs/guide/agent-guide.html` by `node tools/guide.mjs`; the example by `node tools/example.mjs`. Both run before a release and a test fails if they are stale.
+- The prototype screen template wraps the screen in a container, so the system's components size themselves to the screen as they do in the docs.
+
 ## 1.2.0-beta.10 (27 November 2026)
 
 The **prototype sandbox** for designers: `/systemprototype` starts a prototype pinned to the release, adds screens, previews every screen in phone, tablet and desktop frames, checks it and shares it as a Vercel link. On the docs site, selecting any screen frame opens it full-window. 866 tokens, 724 contrast checks.

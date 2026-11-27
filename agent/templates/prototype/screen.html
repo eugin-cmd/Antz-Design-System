@@ -15,10 +15,14 @@
   body { display: flex; flex-direction: column; font-family: var(--font-body); background: var(--color-bg-app); color: var(--color-text); }
   [hidden] { display: none !important; }
   .proto-page { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
+  /* The screen's container: the system's components size themselves to it, as in the docs' device frames. */
+  .proto-host { display: flex; flex-direction: column; min-height: 100%; }
+  .proto-host > .shell { flex: 1; }
 </style>
 </head>
 <body>
 {{ICONS}}
+<div class="shell-host proto-host">
 <div class="shell">
   <div class="shell__main">
     <div class="topbar">
@@ -33,6 +37,7 @@
       </div>
     </main>
   </div>
+</div>
 </div>
 </body>
 </html>
