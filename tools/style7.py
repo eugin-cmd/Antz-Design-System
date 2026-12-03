@@ -167,12 +167,12 @@ SECTIONS = [('Aviary section', '52 enclosures', '8,670', 'rose-ringed-parakeet',
             ('Quarantine', '5 enclosures', '6'), ('Transfer section', '1 enclosure', '1')]
 
 def hero_foot(img, overline, title, stats, meta_icon, meta, link):
-    return (f'<section class="hero-photo hero-photo--foot"><img class="hero-photo__img" src="{B}{img}" alt=""><div><span class="t-overline hero-photo__overline">{esc(overline)}</span><h2 class="hero-photo__title">{esc(title)}</h2></div>'
-            '<div class="hero-photo__stats hero-photo__stats--spread">' + ''.join(f'<div class="hero-photo__stat"><div><b>{v}</b><small>{esc(t)}</small></div></div>' for v, t in stats) + '</div>'
-            f'<div class="hero-photo__foot"><span>{I(meta_icon)}{esc(meta)}</span><a href="#">{esc(link)}</a></div></section>')
+    return (f'<section class="hero hero--photo hero--foot"><img class="hero__img" src="{B}{img}" alt=""><div><span class="t-overline hero__overline">{esc(overline)}</span><h2 class="hero__title">{esc(title)}</h2></div>'
+            '<div class="hero__stats hero__stats--spread">' + ''.join(f'<div class="hero__stat"><div><b>{v}</b><small>{esc(t)}</small></div></div>' for v, t in stats) + '</div>'
+            f'<div class="hero__foot"><span>{I(meta_icon)}{esc(meta)}</span><a href="#">{esc(link)}</a></div></section>')
 def hero_site(img, back, overline, title, keeper, tag_text, figs):
-    return (f'<section class="hero-photo hero-photo--site"><img class="hero-photo__img" src="{B}{img}" alt=""><div><a class="hero-photo__back" href="#">{I("chevron-left")}{esc(back)}</a>'
-            f'<span class="t-overline hero-photo__overline">{esc(overline)}</span><h2 class="hero-photo__title">{esc(title)}</h2><div class="hero-photo__meta">{contact_pill(keeper, glass=True)}<span class="tag tag--glass">{esc(tag_text)}</span></div></div>'
+    return (f'<section class="hero hero--photo hero--site"><img class="hero__img" src="{B}{img}" alt=""><div><a class="hero__back" href="#">{I("chevron-left")}{esc(back)}</a>'
+            f'<span class="t-overline hero__overline">{esc(overline)}</span><h2 class="hero__title">{esc(title)}</h2><div class="hero__meta">{contact_pill(keeper, glass=True)}<span class="tag tag--glass">{esc(tag_text)}</span></div></div>'
             f'{figures(figs, glass=True)}</section>')
 
 def modbar(current, site_label, site_icon='pin', period=False, crumbs=True, bell_dot=False, avatar_img=None, switch_tone=None):
@@ -284,17 +284,17 @@ def home_shell(board_id, site_label, modules, main, side):
             f'<div class="split split--aside"><div class="split__col">{board_bar(board_id, site_label, modules)}{main}{quick_dock()}</div><div class="split__col">{side}</div></div>{quick_add_dialog()}</div></div></div>')
 
 def hero_photo(img, tag_icon, tag, title, sub, stats):
-    return (f'<section class="hero-photo"><img class="hero-photo__img" src="{B}{img}" alt=""><div><span class="tag tag--glass">{I(tag_icon)}{esc(tag)}</span><h2 class="hero-photo__title">{esc(title)}</h2><p class="hero-photo__sub">{esc(sub)}</p></div>'
-            '<div class="hero-photo__stats">' + ''.join(f'<div class="hero-photo__stat"><span class="glass-icon">{I(ic)}</span><div><b>{v}</b><small>{esc(t)}</small></div></div>' for ic, v, t in stats) + '</div></section>')
+    return (f'<section class="hero hero--photo"><img class="hero__img" src="{B}{img}" alt=""><div><span class="tag tag--glass">{I(tag_icon)}{esc(tag)}</span><h2 class="hero__title">{esc(title)}</h2><p class="hero__sub">{esc(sub)}</p></div>'
+            '<div class="hero__stats">' + ''.join(f'<div class="hero__stat"><span class="glass-icon">{I(ic)}</span><div><b>{v}</b><small>{esc(t)}</small></div></div>' for ic, v, t in stats) + '</div></section>')
 
 # ═══ Screens ═══════════════════════════════════════════════════════════════
 # Home · one module (Pharmacy)
 PH_MONTHS = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov']
 PH_VALUES = [900, 0, 0, 0, 1700, 0, 0, 900, 3000, 0, 38000, 14600]
 pharmacy_home_main = (
-    f'<section class="hero-panel"><span class="hero-panel__art" aria-hidden="true">{I("medicine")}</span><div><h2>Your pharmacy today</h2><p>Your shelf, your counter and your requests to Central.</p></div>'
+    f'<section class="hero hero--lg"><span class="hero__art" aria-hidden="true">{I("medicine")}</span><div><h2>Your pharmacy today</h2><p>Your shelf, your counter and your requests to Central.</p></div>'
     + seg(['Today', 'This week', 'This month'])
-    + '<div class="hero-photo__stats">' + ''.join(f'<div class="hero-photo__stat"><span class="glass-icon{" glass-icon--danger" if d else ""}">{I(ic)}</span><div><b>{v}</b><small>{t}</small></div></div>'
+    + '<div class="hero__stats">' + ''.join(f'<div class="hero__stat"><span class="glass-icon{" glass-icon--danger" if d else ""}">{I(ic)}</span><div><b>{v}</b><small>{t}</small></div></div>'
         for ic, v, t, d in [('alert', '2', 'Expired medicines', True), ('send', '12', 'Requests from doctors', False), ('package', '4', 'Medicines received', False)]) + '</div></section>'
     '<div class="board" id="ph-board">'
     + widget('mint', 'clock', 'Pending requests', '52', 'At Central · oldest 212 days', remove=True)
@@ -459,8 +459,8 @@ HO_INCOMING = module_page('Hospital', 'All hospitals', HO_NAV, 'Add patient',
 AN_NAV = [('Feed', [('file', 'green', 'All', '6'), ('alert', 'coral', 'Important', '2'), ('user', 'navy', 'Created by me', '2')])]
 announcements_main = (
     '<div class="board">'
-    + f'<section class="hero-photo board__wide"><img class="hero-photo__img" src="{B}elephant.webp" alt=""><div><span class="tag tag--glass">Latest · 4 h ago · Neeta Rao</span></div>'
-      f'<div>{status("Important", "danger")}<h2 class="hero-photo__title">Heavy rain alert: secure aviary nets tonight</h2><p class="hero-photo__sub">The weather office expects heavy rain and strong winds from 6 PM.</p></div></section>'
+    + f'<section class="hero hero--photo board__wide"><img class="hero__img" src="{B}elephant.webp" alt=""><div><span class="tag tag--glass">Latest · 4 h ago · Neeta Rao</span></div>'
+      f'<div>{status("Important", "danger")}<h2 class="hero__title">Heavy rain alert: secure aviary nets tonight</h2><p class="hero__sub">The weather office expects heavy rain and strong winds from 6 PM.</p></div></section>'
     + widget('', 'alert', 'Important', '2', 'need your attention', pill='Read before your shift', dot='danger')
     + widget('mint', 'megaphone', 'This week', '5', 'announcements posted')
     + widget('navy', 'user', 'Created by me', '2', 'you posted', pill='1 scheduled', dot='info')
@@ -641,14 +641,14 @@ write_doc('lists-and-charts', {'title': 'Lists and charts', 'group': 'Stat cards
                colchart([3, 8, 5], ['Sep', 'Oct', 'Nov'], ['10', '5', '0'], {1: '8'})))
 
 # 4. Role homes and heroes (Pattern components)
-rh_demo = (frame('<div class="board">' + '<section class="hero-panel board__full">' + pharmacy_home_main.split('<section class="hero-panel">', 1)[1].split('</section>', 1)[0] + '</section></div>')
+rh_demo = (frame('<div class="board">' + '<section class="hero hero--lg board__full">' + pharmacy_home_main.split('<section class="hero hero--lg">', 1)[1].split('</section>', 1)[0] + '</section></div>')
            + frame('<div class="board">' + med_split + '</div>')
            + frame(quick_dock()))
 write_doc('role-homes', {'title': 'Role homes', 'group': 'Pattern components', 'intro': 'The home adapts to what each person can use: a panel hero for one module, a board for several, the Hospital split card, and the quick dock.', 'icon': 'home', 'hue': 'teal'},
           doc('rh-demo', 'Panel hero, split card and quick dock', 'The <b>panel hero</b> heads a one-module home: a title, a period switch and figures with icon tiles (a danger tile for what needs action). The <b>split card</b> puts a photo widget, a short list and status tiles side by side. The <b>quick dock</b> floats Quick actions and chat at the foot of the board.', rh_demo),
           usage('rh-usage', 'Role homes', ['Give a one-module person a home for that module, not an empty board.', 'Use the danger icon tile only for figures that need action.'], ['Show the quick dock and a FAB on the same screen.', 'Put more than three figures in a panel hero.']),
-          code('rh-code', 'Role homes', ['.hero-panel', '.hero-panel__art', '.glass-icon--danger', '.split-card', '.split-card__tiles', '.widget--photo', '.widget__img', '.widget__chips', '.quick-dock', '.has-count', '.btn-split'],
-               '<section class="hero-panel"><div><h2>Your pharmacy today</h2><p>…</p></div><div class="segmented" role="group">…</div><div class="hero-photo__stats">…</div></section>'))
+          code('rh-code', 'Role homes', ['.hero--lg', '.hero__art', '.glass-icon--danger', '.split-card', '.split-card__tiles', '.widget--photo', '.widget__img', '.widget__chips', '.quick-dock', '.has-count', '.btn-split'],
+               '<section class="hero hero--lg"><div><h2>Your pharmacy today</h2><p>…</p></div><div class="segmented" role="group">…</div><div class="hero__stats">…</div></section>'))
 
 # 5. Quick add (Pattern components)
 qa_demo = '<div class="cell">' + quick_add_tiles('doc-quick-add') + '</div>' + quick_add_dialog('doc-quick-add')
@@ -675,13 +675,13 @@ print('nav ok')
 
 # ═══ Module homes, part 2 (DD-006): every module in full access ═══════════
 def band_hero(tone, overline, figure, caption, slot='', cls='board__wide'):
-    return (f'<section class="band-hero band-hero--{tone} {cls}"><div class="band-hero__head"><span class="overline-live">{esc(overline)}</span>'
+    return (f'<section class="hero hero--band hero--{tone} {cls}"><div class="hero__head"><span class="overline-live">{esc(overline)}</span>'
             f'<a class="widget__go" href="#" aria-label="Open">{I("arrow-up-right")}</a></div>'
-            f'<div class="band-hero__foot"><div><b class="band-hero__figure">{figure}</b><span class="band-hero__caption">{esc(caption)}</span></div>{slot}</div></section>')
+            f'<div class="hero__foot"><div><b class="hero__figure">{figure}</b><span class="hero__caption">{esc(caption)}</span></div>{slot}</div></section>')
 
 def banner_hero(img, overline, title, sub, chips, cls='board__full'):
-    return (f'<section class="hero-photo hero-photo--banner {cls}"><img class="hero-photo__img" src="{B}{img}" alt=""><div><span class="tag tag--glass">{esc(overline)}</span>'
-            f'<h2 class="hero-photo__title">{esc(title)}</h2><p class="hero-photo__sub">{esc(sub)}</p></div>'
+    return (f'<section class="hero hero--photo hero--banner {cls}"><img class="hero__img" src="{B}{img}" alt=""><div><span class="tag tag--glass">{esc(overline)}</span>'
+            f'<h2 class="hero__title">{esc(title)}</h2><p class="hero__sub">{esc(sub)}</p></div>'
             '<div class="widget__chips">' + ''.join(f'<div class="glass-chip"><b>{v}</b><small>{esc(t)}</small></div>' for v, t in chips) + '</div></section>')
 
 def glass_btn(text, toast=None, bright=False, icon='arrow-right'):
@@ -766,7 +766,7 @@ def sheet_tag_info(view='info', sid='sheet-tag-info', inline=False, on_record=Tr
     seg_ = ('<div class="segmented segmented--stat segmented--block" role="tablist" aria-label="Tag">'
             f'<button type="button" role="tab" aria-selected="{str(view == "info").lower()}"><b>{I("help")}</b><span>Info</span></button>'
             f'<button type="button" role="tab" aria-selected="{str(view == "ents").lower()}"><b>2</b><span>Entities</span></button></div>')
-    hero = f'<div class="sheet-hero"><small>Health · public tag</small><div class="chips">{tag_chip("Quarantine", "critical", button=False)}</div>{seg_}</div>'
+    hero = f'<div class="hero hero--sheet"><small>Health · public tag</small><div class="chips">{tag_chip("Quarantine", "critical", button=False)}</div>{seg_}</div>'
     if view == 'info':
         body = (hero + '<div class="list">' + fact('grid', 'teal', 'Tag category', 'Health', False) + fact('calendar', 'coral', 'Deadline', '30 Nov 2026')
                 + fact('users', 'sky', 'Tag type', 'Public') + fact('user', 'green', 'Added by', 'Dr. Meera Nair') + fact('clock', 'amber', 'Added on', '12 Nov 2026')
@@ -824,7 +824,7 @@ RANGE_DIALOG = ('<div class="dialog" role="dialog" aria-labelledby="dlg-range-t"
 def ss(sheets): return '<div class="ss-demo">' + ''.join(f'<div class="ss-frame">{x}</div>' for x in sheets) + '</div>'
 SHEET_TAG = sheet_new_tag()
 SHEET_CATEGORY = sheet_category()
-STRIP_DEMO = (f'<section class="hero-photo"><img class="hero-photo__img" src="{B}tiger.webp" alt=""><div><h2 class="hero-photo__title">Sheru</h2><p class="hero-photo__sub">Bengal tiger · Panthera tigris tigris</p></div>'
+STRIP_DEMO = (f'<section class="hero hero--photo"><img class="hero__img" src="{B}tiger.webp" alt=""><div><h2 class="hero__title">Sheru</h2><p class="hero__sub">Bengal tiger · Panthera tigris tigris</p></div>'
               + tag_strip([tag_chip('Check weight Friday', 'high', private=True), tag_chip('Ask vet about limp', 'normal', private=True), tag_chip('Night shift watch', 'critical', private=True, by=('KR', 'Kavya Rao')), tag_chip('Quarantine', 'critical')], 5, 9) + '</section>')
 write_doc('tags', {'title': 'Tags', 'group': 'Pattern components', 'intro': 'How tags work on a record: the tag strip in its hero, adding a tag with a priority and a schedule, what a tag says about itself, its history, and the sheets for new tags, categories and filters.', 'icon': 'tag', 'hue': 'teal'},
           doc('tg-strip', 'Tag strip', 'The record hero shows the <b>latest four tags</b> and a <b>+N</b> button that opens the Tags tab. Chips keep their own backgrounds, so they read on any photo. On phones the strip wraps onto more lines and still shows four, then +N.', frame(STRIP_DEMO))
@@ -839,7 +839,7 @@ write_doc('tags', {'title': 'Tags', 'group': 'Pattern components', 'intro': 'How
                 '<div class="dialog-preview">' + confirm_dialog('Delete category?', 'Its 4 tags move to General.', 'Delete', 'dlg-cat') + '</div><div class="dialog-preview">' + confirm_dialog('Remove tag?', 'Quarantine comes off Sheru. The tag stays in the hub.', 'Remove', 'dlg-rm') + '</div><div class="dialog-preview">' + RANGE_DIALOG + '</div>', canvas=False),
           usage('tg-usage', 'Tags', ['Show at most four tags in a hero, then +N.', 'Add and edit tags in the side sheet.', 'Say who added a private tag that is not yours.', 'Hide New tag, Edit and Delete from people without tag permissions.'],
                 ['Show a tag\'s priority by colour alone.', 'Put the full tag list in the hero.', 'Delete a tag without asking.', 'Open a second sheet on top of a sheet; New tag replaces Add tag.']),
-          code('tg-code', 'Tags', ['.tag-strip', '.tag-strip__more', '.tag-chip', '.priority', '.toggle-row', '.sheet-hero', '.segmented--stat', '.activity', '.drawer--floating', '.drawer__foot--split', '.dialog'],
+          code('tg-code', 'Tags', ['.tag-strip', '.tag-strip__more', '.tag-chip', '.priority', '.toggle-row', '.hero--sheet', '.segmented--stat', '.activity', '.drawer--floating', '.drawer__foot--split', '.dialog'],
                '<div class="tag-strip">\n  <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>\n  <button class="tag-chip tag-chip--private tag-chip--high" type="button">…</button>\n  <button class="tag-strip__more" type="button" aria-label="Show all 9 tags">+5</button>\n</div>'))
 SHEET_FOLDER = sheet('sheet-folder', 'Focus hub', 'New folder',
     fld('Folder name', '<input class="input" placeholder="For example, Animals to watch">') + '<p class="t-small t-secondary">Add favourites and bookmarks to it from any saved item.</p>', 'Create folder', enabled=True)
@@ -1252,7 +1252,7 @@ def contact(ini, hue, label, name, on_strong=False, chat=True):
 def med_item(name, sub, qty):
     return f'<div class="item"><span class="item__media">{tile("medicine", "teal")}</span><span class="item__body"><b>{esc(name)}</b><span>{esc(sub)}</span></span><span class="item__end"><small>Qty</small><b>{qty}</b></span></div>'
 def dispense_sheet(sid, did, when, frm, meds, units, by, to, for_animal, items):
-    body = (f'<div class="sheet-hero"><small>From</small><b>{esc(frm)}</b><div class="glass-stats"><div class="glass-stat"><b>{meds}</b><small>medicine{"s" if meds != 1 else ""}</small></div><div class="glass-stat"><b>{units}</b><small>total quantity</small></div></div>'
+    body = (f'<div class="hero hero--sheet"><small>From</small><b>{esc(frm)}</b><div class="glass-stats"><div class="glass-stat"><b>{meds}</b><small>medicine{"s" if meds != 1 else ""}</small></div><div class="glass-stat"><b>{units}</b><small>total quantity</small></div></div>'
             + contact(by[0], by[1], 'Dispensed by', by[2], on_strong=True) + '</div>'
             + contact(to[0], to[1], 'Dispensed to', to[2])
             + (f'<div class="contact">{tile("paw", "amber")}<div><small>Dispensed for</small><b>{esc(for_animal)}</b></div></div>' if for_animal else f'<div class="contact">{tile("paw", "green")}<div><small>Dispensed for</small><b>No animal linked</b></div></div>')
@@ -1284,7 +1284,7 @@ write_doc('record-detail', {'title': 'Record detail', 'group': 'Pattern componen
           + doc('rd-tabs', 'Tabbed tables', 'Tabs with counts switch between the parts of a record (<code>data-tabs</code>): the requested medicines with tags, a note and shipped progress, and the shipments with vehicle and driver.', frame(detail_tabs('rd-doc', 'Requested items', 3, ITEMS_TABLE, 'Shipments', 2, SHIP_TABLE)))
           + doc('rd-sheet', 'Detail side sheet', 'Open both. The <b>hero card</b> (green gradient) says where it came from, with glass figures and the person who handed it out. <b>Contact rows</b> carry call and chat buttons. The animal it was for, or <b>No animal linked</b>. Then the items with their quantities, and two actions at the foot.', rd_sheets, canvas=False),
           usage('rd-usage', 'Record detail', ['Open a page for records people work on; a side sheet for records people check.', 'Keep at most two actions in the head or the foot.'], ['Repeat the status in the facts.', 'Edit in the detail: open a form.']),
-          code('rd-code', 'Record detail', ['.detail-head', '.detail-head__back', '.detail-head__title', '.detail-head__end', '.detail-facts', '.detail-facts__lead', '[data-tabs]', '.detail-tabs', '.table__name', '.table__note', '.table__progress', '.sheet-hero', '.glass-stats', '.contact', '.contact--selected', '.contact__end', '.sheet-items', '.drawer__foot--split'],
+          code('rd-code', 'Record detail', ['.detail-head', '.detail-head__back', '.detail-head__title', '.detail-head__end', '.detail-facts', '.detail-facts__lead', '[data-tabs]', '.detail-tabs', '.table__name', '.table__note', '.table__progress', '.hero--sheet', '.glass-stats', '.contact', '.contact--selected', '.contact__end', '.sheet-items', '.drawer__foot--split'],
                '<div class="detail-head">…</div>\n<div class="detail-facts"><div class="detail-facts__lead"><small>Requested to</small><b>Central pharmacy</b></div>…</div>'))
 add_link('Pattern components', 'record-detail.html', 'Record detail', 'module-bar.html')
 
@@ -1309,7 +1309,7 @@ mh_demo = (frame('<div class="board">' + band_hero('navy', 'Waiting for necropsy
 write_doc('module-homes', {'title': 'Module homes', 'group': 'Pattern components', 'intro': 'The pieces every module home is built from: the band hero, the banner hero, class cards, the date scroller, the range bar, review rows with a route, deltas and the butter and maroon fills.', 'icon': 'grid', 'hue': 'navy'},
           doc('mh-demo', 'Heroes and pieces', 'A module home starts with one hero. The <b>band hero</b> is a dark band with rings, a live overline and one big figure, in the module\'s tone: <b>lagoon</b> (the default), <b>navy</b>, <b>ink</b>, <b>wine</b> or <b>bronze</b>. Its right side takes a glass button (or the <b>bright</b> one, for the main action), a came-in and went-out split or an avatar stack. <b>Deltas</b> point up or down. The <b>banner hero</b> is a photo with a big title and glass figures. Then come the widgets, lists and the module\'s own pieces.', mh_demo),
           usage('mh-usage', 'Module homes', ['One hero per module home, then widgets, then lists.', 'Put the trend next to the figure it qualifies: green up, red down.', 'Keep butter and maroon for identity, like peach.'], ['Use a band tone to signal status.', 'Stack two heroes.']),
-          code('mh-code', 'Module homes', ['.band-hero', '.band-hero--lagoon', '.band-hero--navy', '.band-hero--ink', '.band-hero--wine', '.band-hero--bronze', '.band-hero--maroon', '.band-hero--deep', '.band-hero--petrol', '.overline-live', '.band-hero__figure', '.net-split', '.glass-btn', '.glass-btn--bright', '.hero-photo--banner', '.class-cards', '.class-card', '.date-scroller', '.range-bar', '.section-head', '.pick--outline', '.route', '.btn--review', '.card-rows', '.delta', '.delta--down', '.widget--butter', '.widget--maroon'],
+          code('mh-code', 'Module homes', ['.hero--band', '.hero--lagoon', '.hero--navy', '.hero--ink', '.hero--wine', '.hero--bronze', '.hero--maroon', '.hero--deep', '.hero--petrol', '.overline-live', '.hero__figure', '.net-split', '.glass-btn', '.glass-btn--bright', '.hero--banner', '.class-cards', '.class-card', '.date-scroller', '.range-bar', '.section-head', '.pick--outline', '.route', '.btn--review', '.card-rows', '.delta', '.delta--down', '.widget--butter', '.widget--maroon'],
                band_hero('navy', 'Waiting for necropsy', '67', 'carcasses received', glass_btn('Start the next one'))))
 # Component page: side sheet forms and in-app toast (Components)
 sf_demo = ('<div class="cell">' + f'<button class="btn btn--primary" type="button" data-drawer-open="sheet-tag">{I("plus")}New tag</button> <button class="btn btn--outline" type="button" data-drawer-open="sheet-fetal">Report fetal death</button> <button class="btn btn--outline" type="button" data-drawer-open="sheet-folder">New folder</button> <button class="btn btn--outline" type="button" data-toast="New lab request · opens in the ANTZ app">Show the in-app toast</button></div>'
@@ -1403,7 +1403,7 @@ write_doc('module-bar', {'title': 'Module bar and side panel', 'group': 'Pattern
 # 2b. Browse panel (Pattern components, DD-008)
 bp_cards = '<div class="browse__grid">' + ''.join(enclosure_card(*a) for a in AVIARIES[:4]) + '</div>'
 bp_fig = (f'<div class="cell">{figures([("100", "Animals"), ("1", "Species"), ("Ravi", "Keeper")])}</div><div class="cell">{contact_pill("Ravi Kumar")}</div>'
-          f'<div class="cell"><section class="hero-photo hero-photo--site"><img class="hero-photo__img" src="{B}elephant.webp" alt=""><div>{contact_pill("Kunal Singh", glass=True)}</div>'
+          f'<div class="cell"><section class="hero hero--photo hero--site"><img class="hero__img" src="{B}elephant.webp" alt=""><div>{contact_pill("Kunal Singh", glass=True)}</div>'
           f'{figures([("35", "Species"), ("9,044", "Animals"), ("15", "Sections"), ("104", "Enclosures")], glass=True)}</section></div>')
 write_doc('browse-panel', {'title': 'Browse panel', 'group': 'Pattern components', 'intro': 'Look through a site\'s sections and their enclosures in one panel: the section list beside the chosen section\'s enclosure cards, with its figures, the person in charge and a search.', 'icon': 'grid', 'hue': 'green'},
           doc('bp-demo', 'Browse panel', 'The <b>list pane</b> holds the sections with a photo (or a tile), their enclosures and a count; the chosen one is outlined (<code>row is-selected</code>). The <b>main pane</b> has the section\'s title and figures, the <b>person in charge</b>, a search, the <b>enclosure cards</b> and a foot with how many are shown and a View all button. Below 840px the panes stack.',
@@ -1457,8 +1457,8 @@ add_link('Screens', 'screen-housing-site.html', 'Housing · site', 'screen-housi
 screen_page('tags-public', 'Tags · public', 'Public tags and their categories. Select a category to see its tags, who made it and how many records carry them; New tag and New category open side sheets.', 'globe', 'teal', TAGS_PUBLIC, MOD_CAPS,
             ['Group public tags by category; keep General as the fallback.', 'Hide New tag and New category from people without tag permissions.'], ['Give each category its own colour.', 'Delete a category without saying where its tags go.'])
 add_link('Screens', 'screen-tags-public.html', 'Tags · public', 'screen-tags.html')
-AT_HERO = (f'<section class="hero-photo hero-photo--site"><img class="hero-photo__img" src="{B}tiger.webp" alt="">'
-           f'<div><a class="hero-photo__back" href="#">{I("chevron-left")}Animals</a><span class="hero-photo__overline">AAID 000482 · Local ID BT-07 · Male</span><h2 class="hero-photo__title">Sheru</h2><p class="hero-photo__sub">Bengal tiger · Panthera tigris tigris · Tiger enclosure 2</p></div>'
+AT_HERO = (f'<section class="hero hero--photo hero--site"><img class="hero__img" src="{B}tiger.webp" alt="">'
+           f'<div><a class="hero__back" href="#">{I("chevron-left")}Animals</a><span class="hero__overline">AAID 000482 · Local ID BT-07 · Male</span><h2 class="hero__title">Sheru</h2><p class="hero__sub">Bengal tiger · Panthera tigris tigris · Tiger enclosure 2</p></div>'
            + tag_strip([tag_chip('Check weight Friday', 'high', private=True, attrs=INFO), tag_chip('Ask vet about limp', 'normal', private=True, attrs=INFO),
                         tag_chip('Night shift watch', 'critical', private=True, by=('KR', 'Kavya Rao'), attrs=INFO), tag_chip('Quarantine', 'critical', attrs=INFO)], 5, 9) + '</section>')
 AT_TABS = ('<div class="tag-tabs">' + line_tabs(['Overview', 'Taxonomy', 'Notes', 'Journal', 'Medical', 'Media', 'Identifier', 'History', 'Incidents', 'Diet', 'Incharges', 'Tags', 'Training'], sel=11, label='Animal record') + '</div>')
@@ -1500,7 +1500,7 @@ M_HUB = app('My tags hub', search_row('Search tags') + block_tabs(['Public tags'
             + block_tabs(['All', 'Animals', 'Species', 'Sites', 'Sections', 'Enclosures'], 0, 'Used on')
             + ''.join(tag_group(c, [tag_chip(n, pr) for n, pr in t]) for c, t in M_CATS), fab='Add a tag')
 def ent_head(view):
-    return (f'<div class="sheet-hero"><small>Medical · public tag</small><div class="chips">{tag_chip("Identification verified", "normal", button=False)}</div>'
+    return (f'<div class="hero hero--sheet"><small>Medical · public tag</small><div class="chips">{tag_chip("Identification verified", "normal", button=False)}</div>'
             '<div class="segmented segmented--stat segmented--block" role="tablist" aria-label="Tag">'
             f'<button type="button" role="tab" aria-selected="{str(view == "ents").lower()}"><b>49</b><span>Entities</span></button>'
             f'<button type="button" role="tab" aria-selected="{str(view == "info").lower()}"><b>{I("help")}</b><span>Info</span></button></div></div>')
@@ -1525,9 +1525,9 @@ ENT_ROWS = ''.join(f'<label class="row row--outline"><span class="row__body"><sp
 M_SELECT = app('New tag', M_NEW_BODY, foot=M_NEW_FOOT, overlay=bsheet('m-select', 'Used on', f'<div class="section-head"><b>1 chosen</b><a href="#">Select all</a></div><div class="card-grid" style="gap:var(--space-2)">{ENT_ROWS}</div>',
                                                                 foot_one('Done', False)))
 def m_hero(chips, more):
-    return (f'<section class="hero-photo hero-photo--app"><img class="hero-photo__img" src="{B}tiger.webp" alt="">'
-            f'<div class="hero-photo__bar"><a class="hero-photo__back" href="#">{I("chevron-left")}Animals</a><button class="icon-btn" type="button" aria-label="More">{I("more")}</button></div>'
-            f'<div><span class="hero-photo__overline">AAID 000482 · Male · 4 years</span><h2 class="hero-photo__title">Sheru</h2><p class="hero-photo__sub">Bengal tiger · Tiger enclosure 2</p></div>'
+    return (f'<section class="hero hero--photo hero--app"><img class="hero__img" src="{B}tiger.webp" alt="">'
+            f'<div class="hero__bar"><a class="hero__back" href="#">{I("chevron-left")}Animals</a><button class="icon-btn" type="button" aria-label="More">{I("more")}</button></div>'
+            f'<div><span class="hero__overline">AAID 000482 · Male · 4 years</span><h2 class="hero__title">Sheru</h2><p class="hero__sub">Bengal tiger · Tiger enclosure 2</p></div>'
             + tag_strip(chips, more, more + len(chips)) + '</section>')
 M_STRIP = [tag_chip('Aggressive', 'critical', attrs=INFO), tag_chip('In transit', 'high', private=True), tag_chip('Abnormal behaviour', 'high'), tag_chip('Chronic condition', 'normal', private=True)]
 def m_animal(seg_sel, content, overlay=''):
@@ -1572,7 +1572,7 @@ write_doc('mobile-tags', {'title': 'Mobile app · Tags', 'group': 'Screens', 'in
           + doc('mt-history', 'Tag history', 'Every change to the animal\'s tags, newest first.', frames(phone(M_HISTORY, 'Tag history')), canvas=False),
           usage('mt-usage', 'Mobile app · Tags', ['Use bottom sheets for tag steps on the phone.', 'Keep one floating add button per screen.', 'Put priority and visibility in the same Add tag sheet.'],
                 ['Tint a sheet header with the priority colour: the chip carries it.', 'Stack a speed dial under the add button.', 'Use white labels on green buttons.']),
-          code('mt-code', 'Mobile app · Tags', ['.drawer--bottom', '.fab', '.topbar', '.hero-photo--app', '.tag-strip', '.tag-chip', '.empty', '.alert--caution'],
+          code('mt-code', 'Mobile app · Tags', ['.drawer--bottom', '.fab', '.topbar', '.hero--app', '.tag-strip', '.tag-chip', '.empty', '.alert--caution'],
                '<aside class="drawer drawer--floating drawer--bottom" role="dialog" aria-modal="true" aria-labelledby="add-title">\n  <header class="drawer__head">…</header>\n  <div class="drawer__body">…</div>\n  <div class="drawer__foot drawer__foot--split">…</div>\n</aside>'))
 add_link('Screens', 'mobile-tags.html', 'Mobile app · Tags', 'screen-animal-tags.html')
 
@@ -1696,17 +1696,17 @@ tc_demo = ('<div class="board board--2">'
            + widget('', 'package', 'Trend', '648', 'eggs · last 14 days, today outlined', go=False, cls='board__full',
                     extra='<div class="trend" style="--n:14" aria-hidden="true">' + ''.join(f'<i{TODAY if k == 13 else ""} style="--v:{v}"></i>' for k, v in enumerate(egg_trend)) + '</div>')
            + '</div>'
-           + f'<section class="hero-strip"><img class="hero-strip__img" src="{B}fur.webp" alt=""><div class="hero-strip__text"><span class="t-overline">Hero strip</span><h2 class="hero-strip__title">Today\'s egg collection: <em>0 eggs</em></h2><p>A photo beside a deep band with one headline.</p></div></section>'
-           + f'<section class="hero-photo"><img class="hero-photo__img" src="{IMG}leopard.webp" alt=""><div><span class="tag tag--glass">{I("paw")}Glass stats with meters</span><h2 class="hero-photo__title">26,214</h2><p class="hero-photo__sub">animals on record</p></div><div class="glass-stats">'
+           + f'<section class="hero hero--split"><img class="hero__img" src="{B}fur.webp" alt=""><div class="hero__text"><span class="t-overline">Hero strip</span><h2 class="hero__title">Today\'s egg collection: <em>0 eggs</em></h2><p>A photo beside a deep band with one headline.</p></div></section>'
+           + f'<section class="hero hero--photo"><img class="hero__img" src="{IMG}leopard.webp" alt=""><div><span class="tag tag--glass">{I("paw")}Glass stats with meters</span><h2 class="hero__title">26,214</h2><p class="hero__sub">animals on record</p></div><div class="glass-stats">'
            + ''.join(f'<div class="glass-stat"><small><i style="--dot:var(--hue-{h})"></i>{t}</small><b>{v}<span>{p}%</span></b><span class="meter" style="--v:{int(p) / 100};--bar:var(--hue-{h})"><i></i></span></div>' for t, v, p, h in [('Male', '9,804', '37', 'teal'), ('Female', '10,197', '39', 'coral'), ('Undetermined', '4,614', '18', 'green')])
            + '</div></section>')
 write_doc('timelines-and-charts', {'title': 'Timelines and charts', 'group': 'Stat cards', 'intro': 'The activity timeline, the donut with its legend, the 14-day trend, the hero strip and glass stats with meters.', 'icon': 'trend', 'hue': 'violet'},
-          doc('tc-hero-options', 'Hero options', 'Two ways to head a module page with a photo. The <b>foot bar</b> (<code>hero-photo--foot</code>, <code>hero-photo__foot</code>) runs along the bottom with a meta item and a link, and the figures spread across the width (<code>hero-photo__stats--spread</code>). The <b>site hero</b> (<code>hero-photo--site</code>) adds a <b>back chip</b>, an <b>overline</b>, the person in charge and a tag, with the figures in a glass panel on the right.',
+          doc('tc-hero-options', 'Hero options', 'Two ways to head a module page with a photo. The <b>foot bar</b> (<code>hero--foot</code>, <code>hero__foot</code>) runs along the bottom with a meta item and a link, and the figures spread across the width (<code>hero__stats--spread</code>). The <b>site hero</b> (<code>hero--site</code>) adds a <b>back chip</b>, an <b>overline</b>, the person in charge and a tag, with the figures in a glass panel on the right.',
               hero_foot('elephant.webp', 'All sites', 'All site insights', [('341', 'Sites'), ('781', 'Sections'), ('2,171', 'Enclosures'), ('26,214', 'Animals')], 'grid', '8 clusters', 'View all sites')
               + hero_site('tiger.webp', 'All sites', 'Site', 'Adirampattinam', 'Kunal Singh', 'Aggressive', [('35', 'Species'), ('9,044', 'Animals'), ('15', 'Sections'), ('104', 'Enclosures')]), canvas=False)
           + doc('tc-demo', 'Timelines, charts and heroes', 'The <b>activity timeline</b> joins events with a line. The <b>donut</b> draws segments with strokes in status colours, because the segments are states. The <b>trend</b> shows slim columns with today outlined. The <b>hero strip</b> and <b>glass stats</b> head module homes.', tc_demo),
           usage('tc-usage', 'Timelines and charts', ['Use status colours in a donut only when the segments are states.', 'Outline today in a trend: it is not over yet.'], ['Show more than five donut segments.', 'Use a donut for a single figure.']),
-          code('tc-code', 'Timelines and charts', ['.activity', '.donut', '.donut__chart', '.legend', '.trend', '.trend-axis', '.hero-strip', '.hero-strip__img', '.hero-strip__text', '.hero-strip__title', '.glass-stats', '.glass-stat', '.meter'],
+          code('tc-code', 'Timelines and charts', ['.activity', '.donut', '.donut__chart', '.legend', '.trend', '.trend-axis', '.hero--split', '.hero__img', '.hero__text', '.hero__title', '.glass-stats', '.glass-stat', '.meter'],
                '<ul class="activity"><li><span class="tile-icon">…</span><div><b>Event</b><small>When · where</small></div></li></ul>'))
 
 add_link('Pattern components', 'widget-board.html', 'Widget board', 'role-homes.html')

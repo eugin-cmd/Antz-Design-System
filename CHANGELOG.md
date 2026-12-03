@@ -4,6 +4,12 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### One Hero (RFC-003)
+- **`.hero` replaces eight hero blocks**, with one setting each: `hero--photo` (was `hero-photo`), `--band` (`band-hero`), `--split` (`hero-strip`), `--sheet` (`sheet-hero`), `--record` (`record-hero`), `--entity` (`entity-head`), `--row` (`hero-band`) and `--lg` (`hero-panel`). The parts share one set of names: `hero__title`, `hero__overline`, `hero__sub`, `hero__stats`, `hero__foot`… Options and tones follow as `hero--site`, `hero--navy`…
+- All 38 screens, the docs, the generator (`tools/style7.py`), the home page and the example prototype now use the Hero. **Proven pixel by pixel** in Chrome on all 37 pages that show a hero, at 1280 and 390px: identical, apart from renamed class names in the docs' text and one intended correction (the docs' own `.doc p` rule had been widening hero subtitles; they now keep their 46-character line, as in products). The generator reproduces every page exactly.
+- The old names still work (the CSS keeps them) and are listed in `governance/deprecations.json`; they go in 2.0. Spec draft: `specs/components/hero.md`. The docs home page's own banner was renamed `.site-hero`, so it can't collide with the product component.
+- Tools: `tools/consolidate.py` and `tools/consolidate_markup.py` (the same merge for RFC-004, and the alias removal in 2.0).
+
 ### React components: the first eight (TD-004)
 - New `packages/react` (`@antz/react`, not yet published): **Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge (with the ten workflow states), Chip and TagChip**, plus **Icon** (the system's 83 UI icons, drawn inline, so products need no sprite). Strict TypeScript; the API follows the specs.
 - The components render the system's own CSS classes, so React screens match the CSS components and Style 7 by construction: no second copy of the styles to drift. Tests prove it: computed styles of the React button, status badge, tag chip and chip equal the docs' CSS versions.

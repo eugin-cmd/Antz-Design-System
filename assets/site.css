@@ -1,6 +1,6 @@
 /* ── Docs content styles (not part of the system) ── */
 .doc { padding-top: var(--space-8); margin-top: var(--space-8); border-top: 1px solid var(--color-border); min-width: 0; }
-.doc > h3, .page-banner__title, .hero h1 { font-family: var(--font-heading); }
+.doc > h3, .page-banner__title, .site-hero h1 { font-family: var(--font-heading); }
 .doc > h3 { margin: 0; font-size: var(--text-3xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-heading); }
 .doc > .lead { margin: var(--space-1-5) 0 var(--space-4); max-width: 720px; color: var(--color-text-secondary); }
 .doc > h4 { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-md); font-weight: var(--weight-semibold); }
@@ -189,20 +189,20 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .site-foot a { color: inherit; }
 
 /* ── Welcome page ── */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); align-items: center; padding: var(--space-16) var(--page-pad) var(--space-12); color: var(--color-text-on-strong); background: var(--texture-rings), var(--gradient-deep); }
-.hero h1 { margin: var(--space-2) 0 0; font-size: var(--text-display); font-weight: var(--weight-bold); letter-spacing: var(--tracking-display); line-height: .98; }
-.hero h1 em { font-style: normal; color: var(--color-accent-bright); }
-.hero p { max-width: 640px; margin: var(--space-4) 0 0; font-size: var(--text-xl); line-height: var(--leading-snug); color: color-mix(in srgb, var(--color-text-on-strong) 86%, transparent); }
-.hero .t-overline { color: var(--color-accent-bright); }
+.site-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); align-items: center; padding: var(--space-16) var(--page-pad) var(--space-12); color: var(--color-text-on-strong); background: var(--texture-rings), var(--gradient-deep); }
+.site-hero h1 { margin: var(--space-2) 0 0; font-size: var(--text-display); font-weight: var(--weight-bold); letter-spacing: var(--tracking-display); line-height: .98; }
+.site-hero h1 em { font-style: normal; color: var(--color-accent-bright); }
+.site-hero p { max-width: 640px; margin: var(--space-4) 0 0; font-size: var(--text-xl); line-height: var(--leading-snug); color: color-mix(in srgb, var(--color-text-on-strong) 86%, transparent); }
+.site-hero .t-overline { color: var(--color-accent-bright); }
 /* The hero CTA hover: ANTZ's lighter lime; a brand lightens its own bright accent */
-.hero { --hero-cta-hover: var(--color-accent-hover); }
-:root[data-brand] .hero { --hero-cta-hover: color-mix(in oklab, var(--color-accent-bright) 70%, white); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2-5); margin-top: var(--space-6); }
-.hero__actions .btn--outline { --btn-bg: transparent; --btn-fg: var(--color-text-on-strong); --btn-bg-hover: color-mix(in srgb, var(--color-text-on-strong) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-on-strong) 50%, transparent); }
-.hero__art { display: grid; grid-template-columns: repeat(2, 64px); gap: var(--space-3); }
-.hero__art span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-lg); color: var(--color-surface-strong); background: var(--color-accent-bright); }
-.hero__art span:nth-child(2) { background: color-mix(in srgb, var(--color-text-on-strong) 18%, transparent); color: var(--color-text-on-strong); }
-.hero__art span:nth-child(3) { background: color-mix(in srgb, var(--color-text-on-strong) 10%, transparent); color: var(--color-text-on-strong); }
+.site-hero { --hero-cta-hover: var(--color-accent-hover); }
+:root[data-brand] .site-hero { --hero-cta-hover: color-mix(in oklab, var(--color-accent-bright) 70%, white); }
+.site-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2-5); margin-top: var(--space-6); }
+.site-hero__actions .btn--outline { --btn-bg: transparent; --btn-fg: var(--color-text-on-strong); --btn-bg-hover: color-mix(in srgb, var(--color-text-on-strong) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text-on-strong) 50%, transparent); }
+.site-hero__art { display: grid; grid-template-columns: repeat(2, 64px); gap: var(--space-3); }
+.site-hero__art span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-lg); color: var(--color-surface-strong); background: var(--color-accent-bright); }
+.site-hero__art span:nth-child(2) { background: color-mix(in srgb, var(--color-text-on-strong) 18%, transparent); color: var(--color-text-on-strong); }
+.site-hero__art span:nth-child(3) { background: color-mix(in srgb, var(--color-text-on-strong) 10%, transparent); color: var(--color-text-on-strong); }
 .shortcuts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--space-4); }
 .shortcut { display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-lg); overflow: hidden; color: var(--color-text); text-decoration: none; background: var(--color-surface); box-shadow: var(--shadow-sm); transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-moderate); }
 .shortcut:hover { transform: translateY(var(--motion-lift)); box-shadow: var(--shadow-md); }
@@ -275,9 +275,9 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
   .page-body { padding-top: var(--space-6); }
   .pager { grid-template-columns: minmax(0, 1fr); }
   .pager .pager__next { grid-column: 1; }
-  .hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-10); }
-  .hero__art { display: none; }
-  .hero h1 { font-size: 44px; }
+  .site-hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-10); }
+  .site-hero__art { display: none; }
+  .site-hero h1 { font-size: 44px; }
   .demo { padding: var(--space-4); }
   .dd { grid-template-columns: minmax(0, 1fr); }
   .t-display { font-size: 44px; }
@@ -343,7 +343,7 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .site-contrast-btn[aria-pressed="true"] { color: var(--color-text-on-accent); background: var(--color-accent); }
 @media (max-width: 899px) { .site-tester-link { display: none; } }
 .nav-new { display: inline-flex; align-items: center; height: 16px; padding: 0 5px; margin-left: 4px; border-radius: var(--radius-full); font-size: 9.5px; font-weight: var(--weight-bold); letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-on-bright); background: var(--color-accent-bright); vertical-align: 1px; }
-.hero { background: var(--texture-rings), var(--gradient-deep); }
+.site-hero { background: var(--texture-rings), var(--gradient-deep); }
 .arch { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: var(--space-3); align-items: center; padding: var(--space-5); border-radius: var(--radius-xl); background: var(--gradient-wash-primary); }
 .arch__col { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .arch__box { padding: var(--space-3) var(--space-3-5); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); }
@@ -387,7 +387,7 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .ss-demo { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--space-5); }
 .ss-frame { position: relative; height: 900px; }
 /* Dashboard widgets docs demos (1.2) */
-.hd-compact { min-height: 0; }
+.hd-compact, .hero.hd-compact { min-height: 0; } /* .hero.hd-compact: the Hero copies carry one more class (RFC-003) */
 .hd-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
 .hd-chips { display: flex; gap: var(--space-2); }
 .hd-board, .hd-grid3, .module-grid { width: 100%; }
@@ -489,19 +489,19 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 /* Home hero: close-up animal photos (reference/banner images, cropped to 8:3) crossfade slowly under a
    50% deep green overlay. Still under reduced motion, hidden in high contrast, pausable (WCAG 2.2.2).
    site.js loads each photo just before its turn. */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero__patterns { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.hero__patterns::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--neutral-0); opacity: .55; } /* black, 55% */
+.site-hero { position: relative; isolation: isolate; overflow: hidden; }
+.site-hero__patterns { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.site-hero__patterns::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--neutral-0); opacity: .55; } /* black, 55% */
 /* Text side: a soft dark fade behind the headline keeps it AA on the brightest photos (zebra, giraffe); the right stays photo under the 55% black overlay */
-.hero__patterns::before { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--gradient-scrim-side); }
-.hero__slide { position: absolute; inset: 0; opacity: 0; background: center / cover no-repeat; transition: opacity calc(var(--duration-slower) * 5) var(--ease-standard); }
-.hero__slide.is-on { opacity: 1; }
-.hero__pause { position: absolute; right: var(--space-4); bottom: var(--space-4); width: var(--size-control-md); height: var(--size-control-md); color: var(--color-text-on-strong); background: color-mix(in srgb, var(--color-text-on-strong) 12%, transparent); }
-.hero__pause:hover { color: var(--color-text-on-strong); background: color-mix(in srgb, var(--color-text-on-strong) 20%, transparent); }
-.hero__pause:focus-visible { outline-color: var(--color-text-on-strong); }
-:root[data-contrast="high"] .hero__patterns, :root[data-contrast="high"] .hero__pause { display: none; }
-@media (prefers-contrast: more) { :root:not([data-contrast="standard"]) .hero__patterns, :root:not([data-contrast="standard"]) .hero__pause { display: none; } }
-@media (prefers-reduced-motion: reduce) { .hero__pause { display: none; } }
+.site-hero__patterns::before { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--gradient-scrim-side); }
+.site-hero__slide { position: absolute; inset: 0; opacity: 0; background: center / cover no-repeat; transition: opacity calc(var(--duration-slower) * 5) var(--ease-standard); }
+.site-hero__slide.is-on { opacity: 1; }
+.site-hero__pause { position: absolute; right: var(--space-4); bottom: var(--space-4); width: var(--size-control-md); height: var(--size-control-md); color: var(--color-text-on-strong); background: color-mix(in srgb, var(--color-text-on-strong) 12%, transparent); }
+.site-hero__pause:hover { color: var(--color-text-on-strong); background: color-mix(in srgb, var(--color-text-on-strong) 20%, transparent); }
+.site-hero__pause:focus-visible { outline-color: var(--color-text-on-strong); }
+:root[data-contrast="high"] .site-hero__patterns, :root[data-contrast="high"] .site-hero__pause { display: none; }
+@media (prefers-contrast: more) { :root:not([data-contrast="standard"]) .site-hero__patterns, :root:not([data-contrast="standard"]) .site-hero__pause { display: none; } }
+@media (prefers-reduced-motion: reduce) { .site-hero__pause { display: none; } }
 
 /* ── Docs sidebar = the floating navigation drawer (1.2) ──────────────────────
    Sections are the rail, pages the menu; each section has a module tone. Desktop: a rounded panel inset
@@ -533,7 +533,7 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 @media (min-width: 1024px) {
   :root { --site-nav-bleed: var(--site-nav-w); }
   .nav-collapsed { --site-nav-bleed: 0px; }
-  .hero, .page-banner, .page-tabs { margin-inline-start: calc(-1 * var(--site-nav-bleed)); padding-inline-start: calc(var(--site-nav-bleed) + var(--page-pad)); }
+  .site-hero, .page-banner, .page-tabs { margin-inline-start: calc(-1 * var(--site-nav-bleed)); padding-inline-start: calc(var(--site-nav-bleed) + var(--page-pad)); }
   .site-nav.navdrawer--site { margin-block-start: var(--space-4); }
 }
 
@@ -612,14 +612,14 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 
 /* Home hero: a holographic iridescent sheen in the bottom-right corner, feathering off towards the left.
    It drifts slowly (about 18s each way); the hero's pause button stops it, and it is still under reduced motion. */
-.hero__iris { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--gradient-iridescent); background-size: 300% 300%; mix-blend-mode: screen; opacity: .7;
+.site-hero__iris { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--gradient-iridescent); background-size: 300% 300%; mix-blend-mode: screen; opacity: .7;
   -webkit-mask-image: var(--gradient-feather-corner); mask-image: var(--gradient-feather-corner);
   animation: hero-iris calc(var(--duration-slower) * 36) var(--ease-in-out) infinite alternate; }
 @keyframes hero-iris { from { background-position: 0% 30%; filter: hue-rotate(0deg); } to { background-position: 100% 70%; filter: hue-rotate(35deg); } }
-.hero.is-paused .hero__iris { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .hero__iris { animation: none; } }
-:root[data-contrast="high"] .hero__iris { display: none; }
-@media (prefers-contrast: more) { :root:not([data-contrast="standard"]) .hero__iris { display: none; } }
+.site-hero.is-paused .site-hero__iris { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .site-hero__iris { animation: none; } }
+:root[data-contrast="high"] .site-hero__iris { display: none; }
+@media (prefers-contrast: more) { :root:not([data-contrast="standard"]) .site-hero__iris { display: none; } }
 .site-main[data-wash] .page-banner { color: var(--color-text-on-strong); }
 .site-main[data-wash] .page-banner .t-overline { color: var(--color-accent-bright); }
 .site-main[data-wash] .page-banner__intro { color: color-mix(in srgb, var(--color-text-on-strong) 86%, transparent); }

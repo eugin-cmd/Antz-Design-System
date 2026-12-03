@@ -789,11 +789,11 @@
 
 /* Home hero: cycle the banner photos every 7 seconds (each loads just before its turn); still under reduced motion; pause button; pauses in background tabs */
 (function () {
-  var box = document.querySelector('.hero__patterns'); if (!box) return;
+  var box = document.querySelector('.site-hero__patterns'); if (!box) return;
   var layers = Array.prototype.slice.call(box.children), i = 0, timer = null, paused = false;
   function load(k) { var l = layers[k % layers.length]; if (l && l.dataset.bg && !l.style.backgroundImage) l.style.backgroundImage = 'url("' + l.dataset.bg + '")'; }
   load(0); load(1);
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)'), btn = document.querySelector('.hero__pause');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)'), btn = document.querySelector('.site-hero__pause');
   function next() { layers[i].classList.remove('is-on'); i = (i + 1) % layers.length; load(i); layers[i].classList.add('is-on'); load(i + 1); }
   function start() { if (timer || paused || reduce.matches || document.hidden) return; timer = setInterval(next, 7000); }
   function stop() { clearInterval(timer); timer = null; }
@@ -801,7 +801,7 @@
     paused = !paused; btn.setAttribute('aria-pressed', String(paused));
     btn.setAttribute('aria-label', paused ? 'Play the background animation' : 'Pause the background animation');
     btn.querySelector('use').setAttribute('href', paused ? '#i-play-plain' : '#i-pause');
-    var hero = box.closest('.hero'); if (hero) hero.classList.toggle('is-paused', paused); // also stops the iridescent sheen
+    var hero = box.closest('.site-hero'); if (hero) hero.classList.toggle('is-paused', paused); // also stops the iridescent sheen
     if (paused) stop(); else start();
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
