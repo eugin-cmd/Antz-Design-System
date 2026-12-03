@@ -17,6 +17,7 @@ npx playwright test components/visual --update-snapshots   # after a deliberate 
 | `components/segmented.spec.mjs` | Tabs select; arrow keys (known gap, expected to fail) |
 | `components/status.spec.mjs` | The live dot is still under reduced motion; every workflow state uses its state tokens in light, dark and high contrast; the icon version |
 | `components/responsive.spec.mjs` | Component pages never scroll sideways at 390px |
+| `react/components.spec.mjs` | The React components: behaviour (clicks, loading, clearing, arrow keys), accessible names and error links, workflow-state tokens in three modes, and parity: React draws exactly what the CSS component draws |
 | `components/visual.spec.mjs` | Screenshots of button, badge and text field demos: 4 widths × light, dark, high contrast (36 baselines in `__screenshots__/`) |
 
 Tests marked **KNOWN** use `test.fail()`: they document a real problem and pass while it exists. When the problem is

@@ -178,7 +178,13 @@ ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.
   const deps = { ...(btPkg.dependencies || {}), ...(btPkg.devDependencies || {}) };
   ok(btPkg.private === true && Object.keys(deps).length > 0 && Object.values(deps).every((v) => /^\d+\.\d+\.\d+$/.test(v)) && fs.existsSync(path.join(ROOT, 'tests', 'browser', 'package-lock.json')), 'TD-004: browser-test dependencies are private, pinned to exact versions and locked');
   const inc = (fs.readFileSync(path.join(ROOT, 'tools', 'release.mjs'), 'utf8').match(/const INCLUDE = \[([^\]]*)\]/) || [])[1] || '';
-  ok(inc && !/'tests'|'node_modules'/.test(inc), 'TD-004: releases never include tests/ or node_modules');
+  ok(inc && !/'tests'|'node_modules'|'packages'/.test(inc), 'TD-004: releases never include tests/, packages/ or node_modules');
+  const rp = path.join(ROOT, 'packages', 'react', 'package.json');
+  const rPkg = fs.existsSync(rp) ? JSON.parse(fs.readFileSync(rp, 'utf8')) : {};
+  ok(rPkg.private === true && Object.values(rPkg.devDependencies || {}).every((v) => /^\d+\.\d+\.\d+$/.test(v)) && fs.existsSync(path.join(ROOT, 'packages', 'react', 'package-lock.json')) && rPkg.peerDependencies?.react, 'TD-004: the React package pins its tools exactly, is locked, and only asks products for react');
+  const icons = fs.existsSync(path.join(ROOT, 'packages', 'react', 'src', 'icons.ts')) ? fs.readFileSync(path.join(ROOT, 'packages', 'react', 'src', 'icons.ts'), 'utf8') : '';
+  const uiIcons = [...fs.readFileSync(path.join(ROOT, 'assets', 'site.js'), 'utf8').matchAll(/symbol id=\\"i-([a-z0-9-]+)\\"/g)].map((m) => m[1]);
+  ok(uiIcons.length > 0 && uiIcons.every((n) => icons.includes(`"${n}"`)), `React icons match the system's ${uiIcons.length} UI icons (run: cd packages/react && npm run icons)`);
 }
 console.log(fails ? `\n✗ ${fails} self-test failure(s)` : '\n✓ All guardrail self-tests pass.');
 process.exit(fails ? 1 : 0);

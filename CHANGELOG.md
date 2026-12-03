@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### React components: the first eight (TD-004)
+- New `packages/react` (`@antz/react`, not yet published): **Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge (with the ten workflow states), Chip and TagChip**, plus **Icon** (the system's 83 UI icons, drawn inline, so products need no sprite). Strict TypeScript; the API follows the specs.
+- The components render the system's own CSS classes, so React screens match the CSS components and Style 7 by construction: no second copy of the styles to drift. Tests prove it: computed styles of the React button, status badge, tag chip and chip equal the docs' CSS versions.
+- Behaviour and accessibility built in: labels, required marks and errors linked with `aria-describedby`; segmented tabs move with the arrow keys, Home and End; the search clears and returns focus; tag chips announce priority and privacy.
+- A playground (`packages/react/playground/index.html`) shows every component in light, dark and high contrast. 15 new browser tests (75 in all).
+- The default guardrail check now also scans the React source (55 files). Self-tests keep the package pinned and locked, its icons in step with the system, and `packages/` out of releases.
+
 ### Status badge: workflow states, highlight and glass (RFC-006, RFC-005)
 - **30 workflow state tokens** (`--color-state-<state>-bg`, `-text`, `-border`) for draft, submitted, in progress, on hold, awaiting review, approved, completed, overdue, rejected and cancelled. Each aliases a status kind, so no new colours; 80 new contrast checks (804 in all) pass in four modes. 898 tokens.
 - The status badge takes a state (`.status--awaiting-review`), an icon version that replaces the dot with the state's icon (`.status--icon`), and two variants absorbed from `.tag`: `.status--overline` with `.status--highlight` ("New") and `.status--glass` (on photos), using tokens instead of `.tag`'s 10.5px and rgba values. Shown on the Badges page.

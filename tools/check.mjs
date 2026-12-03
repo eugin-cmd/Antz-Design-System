@@ -27,8 +27,8 @@ const REPORT = args.includes('--report');
 const JSON_OUT = args.includes('--json');
 const targets = args.filter((a) => !a.startsWith('--'));
 // With no targets: the system's own CSS and JS, every reference screen (pages/screen-*.html) and the example prototype,
-// so "the gate passes" also covers the screens the system ships (maturity assessment, 2 December 2026).
-const DEFAULT_TARGETS = ['components.css', 'components.js', 'examples',
+// and the React components' source, so "the gate passes" also covers what the system ships (maturity assessment, 2 December 2026).
+const DEFAULT_TARGETS = ['components.css', 'components.js', 'examples', 'packages/react/src',
   ...fs.readdirSync(path.join(ROOT, 'pages')).filter((n) => /^screen-.+\.html$/.test(n)).sort().map((n) => path.join('pages', n))];
 
 const rules = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'governance/rules.json'), 'utf8')).rules.map((r) => [r.id, r]));
