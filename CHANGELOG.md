@@ -2,6 +2,14 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### React components on GitHub Packages (TD-005)
+- `packages/react` publishes as **`@eugin-cmd/antz-react`** to GitHub Packages (apps import it as `@antz/react` through an npm alias), always at the system's version. It now ships `tokens.css` and `components.css` (copied at build time, with type declarations), so one install gives a product the components and their styles.
+- **GitHub Actions** (`.github/workflows/publish-react.yml`) publishes it on every release tag, after the system's gates, using GitHub's own token: no personal tokens stored. It can also be run by hand from the Actions tab, and skips a version that is already published.
+- Installing needs a GitHub token with `read:packages` (a GitHub Packages rule, even for public packages). Steps on the Developers page (React components).
+- Checked by installing the packed package into a fresh app under the `@antz/react` name: strict TypeScript passes, it bundles, and it renders in Chrome with the system's colours. New self-tests keep the package version, registry, contents, workflow and install instructions in step.
+
 ## 1.2.0-beta.11 (3 December 2026)
 
 Structure before intelligence: the maturity assessment's first steps. **Style 7 is the source of truth (DD-010)**; four accepted proposals give one **Hero** (RFC-003), one **Stat** and **Stat group** (RFC-004, first part), three clear labels (RFC-005) and ten **workflow states** (RFC-006); the first eight **React components** exist (`packages/react`, not yet published); a **browser test harness** (Playwright, TD-004) checks components in real Chrome; the guardrail check now covers every screen; a component inventory, six draft specs and a design intake process. 898 tokens, 804 contrast checks.

@@ -1,17 +1,45 @@
 {
-  "name": "@antz/react",
+  "name": "@eugin-cmd/antz-react",
   "version": "1.2.0-beta.11",
-  "private": true,
-  "description": "Antz Design System React components (TD-004). They render the system's own CSS classes; load tokens.css and components.css from @antz/design-system.",
+  "description": "Antz Design System React components (TD-004, TD-005). They render the system's own CSS, which ships in the package: import '@eugin-cmd/antz-react/tokens.css' and '@eugin-cmd/antz-react/components.css' once.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eugin-cmd/Antz-Design-System.git",
+    "directory": "packages/react"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
-  "files": ["dist"],
-  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/tokens.css"
+    },
+    "./components.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/components.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "scripts": {
     "icons": "node scripts/icons.mjs",
-    "build": "node scripts/icons.mjs && tsc -p tsconfig.json",
+    "build": "node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/copy-css.mjs",
+    "prepublishOnly": "npm run build",
     "playground": "node scripts/playground.mjs"
   },
   "peerDependencies": {

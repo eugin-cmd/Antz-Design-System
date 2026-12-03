@@ -1,0 +1,48 @@
+# Publishes the React components (packages/react) to GitHub Packages (TD-005).
+# Runs on every release tag (v*), and by hand from the Actions tab ("Run workflow").
+# Uses GitHub's own GITHUB_TOKEN: no personal tokens or passwords.
+name: Publish React components
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@eugin-cmd'
+
+      - name: The system's gates pass
+        run: node tools/build.mjs --check && node tools/check.mjs && node tools/test.mjs
+
+      - name: Package version matches the system version (and the tag)
+        run: |
+          V=$(cat VERSION); P=$(node -p "require('./packages/react/package.json').version")
+          test "$V" = "$P" || { echo "packages/react is $P but VERSION is $V"; exit 1; }
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then test "v$V" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} is not v$V"; exit 1; }; fi
+          echo "VERSION=$V" >> "$GITHUB_ENV"
+
+      - name: Build
+        working-directory: packages/react
+        run: npm ci && npm run build
+
+      - name: Publish (skipped if this version is already published)
+        working-directory: packages/react
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if npm view "@eugin-cmd/antz-react@${VERSION}" version >/dev/null 2>&1; then echo "@eugin-cmd/antz-react@${VERSION} is already published"; exit 0; fi
+          TAG=$(case "$VERSION" in *-*) echo next;; *) echo latest;; esac)
+          npm publish --tag "$TAG"

@@ -1,12 +1,19 @@
-# @antz/react
+# @eugin-cmd/antz-react (imported as @antz/react)
 
 React components for the Antz Design System (TD-004). They render the system's own CSS classes, so a React screen
 looks exactly like the CSS components on the docs site and like Style 7 (DD-010). The components add the typed API
 from the specs, correct markup and accessibility, and behaviour (keyboard, states).
 
+Install (needs a GitHub token with `read:packages` in `GITHUB_TOKEN`, and an `.npmrc` with
+`@eugin-cmd:registry=https://npm.pkg.github.com` and `//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}`):
+
+```sh
+npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.11 react
+```
+
 ```tsx
-import '@antz/design-system/tokens.css';
-import '@antz/design-system/components.css';
+import '@antz/react/tokens.css';        // the CSS ships in the package, at the same version
+import '@antz/react/components.css';
 import { Button, StatusBadge, TextField } from '@antz/react';
 
 <Button variant="primary" icon="check">Approve</Button>
@@ -39,5 +46,7 @@ npm run playground   # bundles playground/main.tsx; open playground/index.html i
 ```
 
 Tests: `cd tests/browser && npx playwright test react` (behaviour, accessibility, colour tokens in three modes, and
-parity with the CSS components). Not yet published: how products install it is still to decide (a private npm
-registry, or a git dependency with a build step).
+parity with the CSS components).
+
+Publishing (TD-005): `.github/workflows/publish-react.yml` publishes to GitHub Packages on every release tag, after the
+system's gates, with GitHub's own token. The version always equals the system's `VERSION`.

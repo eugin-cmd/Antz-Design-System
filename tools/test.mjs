@@ -190,7 +190,15 @@ ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.
   ok(inc && !/'tests'|'node_modules'|'packages'/.test(inc), 'TD-004: releases never include tests/, packages/ or node_modules');
   const rp = path.join(ROOT, 'packages', 'react', 'package.json');
   const rPkg = fs.existsSync(rp) ? JSON.parse(fs.readFileSync(rp, 'utf8')) : {};
-  ok(rPkg.private === true && Object.values(rPkg.devDependencies || {}).every((v) => /^\d+\.\d+\.\d+$/.test(v)) && fs.existsSync(path.join(ROOT, 'packages', 'react', 'package-lock.json')) && rPkg.peerDependencies?.react, 'TD-004: the React package pins its tools exactly, is locked, and only asks products for react');
+  ok(Object.values(rPkg.devDependencies || {}).every((v) => /^\d+\.\d+\.\d+$/.test(v)) && fs.existsSync(path.join(ROOT, 'packages', 'react', 'package-lock.json')) && rPkg.peerDependencies?.react && !rPkg.dependencies, 'TD-004: the React package pins its tools exactly, is locked, and only asks products for react');
+  const VERSION = fs.readFileSync(path.join(ROOT, 'VERSION'), 'utf8').trim();
+  ok(rPkg.name === '@eugin-cmd/antz-react' && rPkg.version === VERSION && rPkg.publishConfig?.registry === 'https://npm.pkg.github.com' && rPkg.repository?.directory === 'packages/react'
+    && JSON.stringify(rPkg.files) === '["dist","README.md"]' && rPkg.exports?.['./tokens.css'] && rPkg.exports?.['./components.css'], `TD-005: the React package publishes to GitHub Packages at the system version (${VERSION}) with its CSS`);
+  const wf = path.join(ROOT, '.github', 'workflows', 'publish-react.yml');
+  const wft = fs.existsSync(wf) ? fs.readFileSync(wf, 'utf8') : '';
+  ok(/tags: \['v\*'\]/.test(wft) && /packages: write/.test(wft) && /secrets\.GITHUB_TOKEN/.test(wft) && /tools\/test\.mjs/.test(wft), 'TD-005: the publish workflow runs on release tags, with the gates first and only GitHub\'s own token');
+  const dev = fs.readFileSync(path.join(ROOT, 'pages', 'developers.html'), 'utf8');
+  ok(dev.includes(`@eugin-cmd/antz-react@${VERSION}`), 'the Developers page installs the React package at the current version');
   const icons = fs.existsSync(path.join(ROOT, 'packages', 'react', 'src', 'icons.ts')) ? fs.readFileSync(path.join(ROOT, 'packages', 'react', 'src', 'icons.ts'), 'utf8') : '';
   const uiIcons = [...fs.readFileSync(path.join(ROOT, 'assets', 'site.js'), 'utf8').matchAll(/symbol id=\\"i-([a-z0-9-]+)\\"/g)].map((m) => m[1]);
   ok(uiIcons.length > 0 && uiIcons.every((n) => icons.includes(`"${n}"`)), `React icons match the system's ${uiIcons.length} UI icons (run: cd packages/react && npm run icons)`);
