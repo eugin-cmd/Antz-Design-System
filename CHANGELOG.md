@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Tests: the browser test harness (TD-004)
+- `tests/browser/` now has 55 Playwright tests in real Chrome: button colours per colour mode, keyboard focus and disabled state; the dialog's focus trap, Escape and focus return; table sorting and selection with the bulk bar; tab selection; no sideways scrolling at phone width on eight component pages; and 36 visual baselines (button, badge and text field demos at 4 widths in light, dark and high contrast). Run with `cd tests/browser && npx playwright test`.
+- Two known problems are recorded as expected failures, so they stay visible: segmented tabs don't move with the arrow keys, and the live status dot keeps blinking under reduced motion.
+- **Fixed, found by the new tests:** a wide table with a screen-reader-only header label made the whole page scroll sideways (by 862px on a phone, and on desktop too). `.table-wrap` is now positioned, so its scroll box clips that label. Checked in Chrome on five pages at phone and desktop widths: nothing else moves.
+
 ### Governance: LIMS workflow states proposal (draft)
 - **RFC-006** One fixed vocabulary of ten workflow states (draft, submitted, in progress, on hold, awaiting review, approved, completed, overdue, rejected, cancelled), each with a status kind, an icon from the existing set and a word, plus semantic `--color-state-*` tokens that alias the existing status colours (no new hues). Open questions for the design team; awaiting the System Owner's decision.
 
@@ -43,7 +48,7 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ### Governance: development-only dependencies (TD-004, amends TD-001)
 - **TD-004** accepted by the System Owner (3 December 2026): the shipped system (CSS, JS, themes, `package.json`) and its build stay zero-dependency. Development tools live in their own folders, pinned exactly and never released.
-- **Browser tests:** `tests/browser/` with Playwright 1.65.1, driving the installed Google Chrome (no browser downloads). Run with `cd tests/browser && npm ci && npx playwright test`. A first smoke test checks that a docs page loads with the system's tokens and components.
+- **Browser tests:** `tests/browser/` with Playwright 1.65.1, driving the installed Google Chrome (no browser downloads). Run with `cd tests/browser && npm ci && npx playwright test`. The first smoke test was later replaced by the full harness (see "Tests: the browser test harness").
 - New self-tests keep the published `package.json` dependency-free, the test dependencies pinned and locked, and `tests/` out of releases.
 
 ### Docs: the Design System Agent on the website
