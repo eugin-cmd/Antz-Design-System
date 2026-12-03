@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Docs-only styles leave the product stylesheet
+- The docs site's helpers (the demo-frame toast anchor and the demo cells) moved from `components.css` to `assets/site.css`. Checked in Chrome on all 49 pages that use them: unchanged. Half of one rule (`.device__frame { position: relative }`) never applied, because the docs make device frames absolute, so it was dropped.
+- Correction to the maturity assessment: `.shell-host` (the container that app layouts query) and `.widget-styles` (the widget gallery's style picker) are product parts, not docs scaffolding. They stay, and the inventory now says so.
+- A test keeps `.device*` and `.demo-*` out of `components.css`.
+
 ### Tokens: no hard-coded colours in the components
 - Two new semantic tokens (868 in all): `--color-control-thumb` (the switch knob, white in every mode) and `--color-text-on-light-fill` (dark text on the mint card, the same in every mode).
 - The 11 hex colours in `components.css` now use tokens: `--color-text-on-strong` for text and icons on dark fills and the deep side nav, `--color-media-text` on photos, and the two new tokens. Checked in Chrome in light and dark on eight pages: every affected element is unchanged.
@@ -15,7 +20,7 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 - Button motion is defined once: two overridden rules were removed from `components.css`. Checked in Chrome on four pages: transitions, colours, sizes and the pressed scale are unchanged.
 
 ### Governance: the component inventory
-- New `governance/components.json`: all 222 blocks in `components.css`, each with its level (30 utilities, 42 atoms, 78 molecules, 50 organisms, 6 templates, 13 domain, 3 docs-only), family, lifecycle status (3 stable, 199 beta, 17 undocumented, 3 docs-only), its spec and docs page, and planned actions (the hero, stat and label consolidations, splitting the widget, moving docs scaffolding).
+- New `governance/components.json`: all 220 blocks in `components.css`, each with its level (utility, atom, molecule, organism, template, domain), family, lifecycle status (3 stable, 200 beta, 17 undocumented), its spec and docs page, and planned actions (the hero, stat and label consolidations, splitting the widget).
 - A new test fails when a block is added to the CSS without an inventory entry, or an entry outlives its block.
 
 ### Gates: the default check covers the screens and the example

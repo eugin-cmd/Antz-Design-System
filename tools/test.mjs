@@ -167,6 +167,8 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   const hex = css.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
   ok(!hex.length, 'components.css has no hex colours outside comments' + (hex.length ? ` · found: ${hex.join(', ')}` : ''));
 }
+// Docs-site helpers (device frames, demo cells) stay in assets/site.css, out of the product stylesheet.
+ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), 'components.css has no docs-site helpers (.device*, .demo-*)');
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

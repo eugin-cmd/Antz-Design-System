@@ -2009,7 +2009,6 @@ a.rec:hover { background: var(--color-surface-hover); }
 .pick-scan > .pick { flex: 1; justify-content: flex-start; min-height: var(--size-control-lg); }
 /* Tag preview (new tag sheet) */
 .tag-preview { display: flex; align-items: center; min-height: calc(var(--size-control-lg) * 1.3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
-.device__frame, .shell-host.demo-frame { position: relative; } /* anchor for in-screen toasts */
 .class-card > span:last-child { display: flex; flex-direction: column; gap: var(--space-1); }
 @container shell (max-width: 599.98px) {
   .modnav .modnav__sub, .modnav > .search { display: none; } /* the phone strip shows the pages only */
@@ -2029,10 +2028,6 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 .widget--peach .delta { color: var(--color-peach-text); }
 .widget--butter .delta { color: var(--color-butter-text); }
 .modnav .sidenav__home small { color: var(--color-text-secondary); }
-.cell.demo-cell--row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.demo-cell--pop { min-height: calc(var(--size-popover) * 1.1); }
-.demo-cell--pop-lg { min-height: calc(var(--size-popover) * 1.4); }
-.demo-frame--narrow { max-width: calc(var(--size-popover) * 1.2); }
 .btn-split--narrow { max-width: var(--size-popover); }
 
 /* Band hero tones on the new families (DD-006) */

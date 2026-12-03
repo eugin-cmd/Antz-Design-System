@@ -114,7 +114,6 @@
     {"block": "agenda", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/dashboard-widgets.html"},
     {"block": "attn", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/lists-and-charts.html"},
     {"block": "card-rows", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/module-homes.html"},
-    {"block": "cell", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/animal-card.html"},
     {"block": "contact", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/record-detail.html"},
     {"block": "item", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/list-rows.html"},
     {"block": "kv", "level": "molecule", "family": "list", "status": "undocumented"},
@@ -178,6 +177,7 @@
     {"block": "quick-add", "level": "organism", "family": "dashboard", "status": "beta", "docs": "pages/quick-add.html"},
     {"block": "quick-dock", "level": "organism", "family": "dashboard", "status": "beta", "docs": "pages/role-homes.html"},
     {"block": "widget", "level": "organism", "family": "dashboard", "status": "beta", "docs": "pages/widget-board.html", "behaviour": "components.js", "action": "separate: Widget frame plus content components"},
+    {"block": "widget-styles", "level": "organism", "family": "dashboard", "status": "beta", "docs": "pages/widget-board.html", "note": "Style picker in the widget gallery dialog (step 2)."},
     {"block": "band-hero", "level": "organism", "family": "hero", "status": "beta", "docs": "pages/module-homes.html", "action": "consolidate: one Hero component (RFC pending)"},
     {"block": "detail-head", "level": "organism", "family": "hero", "status": "beta", "docs": "pages/record-detail.html", "action": "consolidate: one Hero component (RFC pending)"},
     {"block": "entity-head", "level": "organism", "family": "hero", "status": "beta", "docs": "pages/launcher.html", "action": "consolidate: one Hero component (RFC pending)"},
@@ -222,6 +222,7 @@
     {"block": "modhome", "level": "template", "family": "layout", "status": "beta", "docs": "pages/module-bar.html"},
     {"block": "screen", "level": "template", "family": "layout", "status": "beta", "docs": "pages/responsive.html"},
     {"block": "shell", "level": "template", "family": "layout", "status": "beta", "docs": "pages/layout.html", "behaviour": "components.js"},
+    {"block": "shell-host", "level": "template", "family": "layout", "status": "beta", "docs": "pages/layout.html", "note": "The container-query host for app layouts (prototypes, examples, theme tester). Not docs-only."},
     {"block": "split", "level": "template", "family": "layout", "status": "beta", "docs": "pages/layout.html"},
     {"block": "animal", "level": "domain", "family": "domain-animals", "status": "beta", "docs": "pages/animal-card.html"},
     {"block": "animal-card", "level": "domain", "family": "domain-animals", "status": "stable", "spec": "specs/components/animal-card.md", "docs": "pages/animal-card.html", "behaviour": "components.js"},
@@ -235,9 +236,6 @@
     {"block": "tag-chip", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"},
     {"block": "tag-group", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"},
     {"block": "tag-preview", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tags.html"},
-    {"block": "tag-strip", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"},
-    {"block": "device", "level": "docs", "family": "docs", "status": "docs-only", "action": "move to the docs site styles"},
-    {"block": "shell-host", "level": "docs", "family": "docs", "status": "docs-only", "behaviour": "components.js", "action": "move to the docs site styles"},
-    {"block": "widget-styles", "level": "docs", "family": "docs", "status": "docs-only", "action": "move to the docs site styles"}
+    {"block": "tag-strip", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"}
   ]
 }
