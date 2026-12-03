@@ -4,6 +4,10 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Gates: the default check covers the screens and the example
+- `node tools/check.mjs` with no arguments now scans `components.css`, `components.js`, all 38 reference screens (`pages/screen-*.html`) and the example prototype (`examples/`): 43 files instead of 2. It runs in the pre-commit hook and before every release.
+- Fixed the 3 literal spacings it found in the Task screen (`gap: 8px` → `--space-2`, `6px` → `--space-1-5`). Same size in Chrome, now on tokens.
+
 ### Governance: development-only dependencies (TD-004, amends TD-001)
 - **TD-004** accepted by the System Owner (3 December 2026): the shipped system (CSS, JS, themes, `package.json`) and its build stay zero-dependency. Development tools live in their own folders, pinned exactly and never released.
 - **Browser tests:** `tests/browser/` with Playwright 1.65.1, driving the installed Google Chrome (no browser downloads). Run with `cd tests/browser && npm ci && npx playwright test`. A first smoke test checks that a docs page loads with the system's tokens and components.

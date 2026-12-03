@@ -127,6 +127,14 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   ok(copyIds.length > 0 && copyIds.every((id) => (agentPage.match(new RegExp(`id="${id}"`, 'g')) || []).length === 1 && new RegExp(`<pre id="${id}"`).test(agentPage)), 'every copy button targets one unique <pre> (not a section with the same id)');
   ok(/'examples'/.test(fs.readFileSync(path.join(ROOT, 'tools', 'release.mjs'), 'utf8')), 'releases include the example prototype');
 }
+// The default check covers the system's files, every reference screen and the example prototype, and they pass.
+{
+  const r = JSON.parse(node('tools/check.mjs', '--json').out);
+  const screens = fs.readdirSync(path.join(ROOT, 'pages')).filter((n) => /^screen-.+\.html$/.test(n));
+  const src = fs.readFileSync(path.join(ROOT, 'tools', 'check.mjs'), 'utf8');
+  const hasAll = r.files >= screens.length + 3 && /DEFAULT_TARGETS = \[[^\]]*'examples'/.test(src) && /screen-\.\+\\\.html/.test(src);
+  ok(hasAll && r.findings.length === 0 && node('tools/check.mjs').code === 0, `default check covers components, ${screens.length} screens and the example prototype, with 0 findings`);
+}
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
