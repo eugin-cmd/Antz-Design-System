@@ -190,21 +190,33 @@ const commands = {
     const q = rest.join(' ').toLowerCase().replace(/^\./, '');
     if (!q) throw new Error('Name a class or word, e.g. node antz.mjs classes drawer');
     const css = await release('components.css');
+    // Rules written for deprecated names (kept as aliases until the next major) are hidden, so new work never picks them.
+    let depList = [];
+    try { depList = JSON.parse(await release('governance/deprecations.json')).deprecated.filter((d) => d.type === 'class'); } catch { /* older releases */ }
+    const dep = depList.map((d) => d.name);
+    // A deprecated block takes its parts and options with it: .hero-photo, .hero-photo__title, .hero-photo--app.
+    const usesDeprecated = (s) => dep.some((n) => new RegExp('\\.' + n.replace(/[-]/g, '\\-') + '(?=$|[^\\w-]|__|--)').test(s));
     let section = '';
     const hits = [];
+    let hidden = 0;
     for (const line of css.split('\n')) {
       const head = line.match(/^\/\*\s*[─-]*\s*(.+?)\s*[─-]*\s*\*\/?\s*$/);
       if (head && /──/.test(line)) section = head[1];
       const sel = line.match(/^([^{}/]+)\{/);
-      if (sel && sel[1].toLowerCase().includes(q)) hits.push({ section, sel: sel[1].trim(), rule: line.trim() });
+      if (sel && sel[1].toLowerCase().includes(q)) {
+        if (usesDeprecated(sel[1])) { hidden++; continue; }
+        hits.push({ section, sel: sel[1].trim(), rule: line.trim() });
+      }
     }
-    if (!hits.length) { console.log(`No class matches "${q}" in components.css ${await version()}. If the component is missing, that is a proposal.`); return; }
+    const replaced = depList.filter((d) => d.name.includes(q) || q.includes(d.name)).map((d) => `\n${d.name} is deprecated: use ${d.replacement}.`).join('');
+    const hiddenNote = replaced + (hidden ? `\n${hidden} rule(s) for deprecated names were left out: they still work in old screens but never go in new work (node antz.mjs deprecated).` : '');
+    if (!hits.length) { console.log(`No class matches "${q}" in components.css ${await version()}. If the component is missing, that is a proposal.${hiddenNote}`); return; }
     let last;
     for (const h of hits.slice(0, 50)) {
       if (h.section !== last) { console.log(`\n## ${h.section || 'components.css'}`); last = h.section; }
       console.log(h.rule.length > 220 ? h.rule.slice(0, 220) + ' …' : h.rule);
     }
-    console.log('\nThese are the styles, not usage docs: build the markup from the class names, keep the documented behaviour (e.g. one drawer, 562px, add/edit only), and run check.');
+    console.log('\nThese are the styles, not usage docs: build the markup from the class names, keep the documented behaviour (e.g. one drawer, 562px, add/edit only), and run check.' + hiddenNote);
   },
 
   async icons() {

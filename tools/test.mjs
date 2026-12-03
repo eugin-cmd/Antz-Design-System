@@ -178,6 +178,17 @@ ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.
   const lines = r.findings.filter((f) => f.rule === 'ANTZ-DEP-01').map((f) => f.line).sort();
   ok(lines.join() === '2,3', 'deprecated classes are flagged in class attributes and selectors, not in prose');
 }
+// The agent's instructions know the current system: Style 7, the React package, Hero, Stat and the workflow states.
+{
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const designer = read('agent/skills/systemdesigner/SKILL.md'), platforms = read('agent/skills/systemdesigner/references/platforms.md');
+  ok(/DD-010/.test(designer) && /\.hero/.test(designer) && /stat-group/.test(designer) && /workflow state/.test(designer) && /@antz\/react/.test(designer), 'agent instructions name Style 7 (DD-010), the Hero, Stat group, workflow states and @antz/react');
+  const pkg = JSON.parse(read('packages/react/package.json'));
+  const exported = [...read('packages/react/src/index.ts').matchAll(/export \{ ([A-Z]\w+)/g)].map((m) => m[1]);
+  ok(platforms.includes(pkg.name) && exported.every((n) => platforms.includes('`' + n + '`')), `the platform guide lists every React component the package exports (${exported.length})`);
+  const out = node('agent/scripts/antz.mjs', 'classes', 'figures').out;
+  ok(/figures is deprecated: use stat-group/.test(out) && !/^\.figures\b/m.test(out), 'the helper hides deprecated classes from searches and names their replacement');
+}
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

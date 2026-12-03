@@ -31,7 +31,7 @@ Look things up rather than relying on memory: names and values change between re
 ## Workflow
 
 1. **Orient.** Run `info` and note the version: every report names it. Work out the platform (HTML/CSS prototype, Next.js + MUI, React Native; see `references/platforms.md`) and which pinned release the project links. If the project links the repository root instead of `releases/vX.Y.Z/`, point that out and fix it.
-2. **Find the components first.** Run `components`, then `component <name>` for each candidate. A few components (the work drawer, for one) are styled in `components.css` without their own docs page; `classes <word>` finds them, so check it before concluding something is missing. Prefer an existing component or pattern, with its documented variants, over building anything. Screens pages (`screen-*`) show how components are composed into whole layouts; follow them.
+2. **Find the components first.** Run `components`, then `component <name>` for each candidate. In a React (Next.js) project, use the ready-made components in `@antz/react` first (see `references/platforms.md`). A few components (the work drawer, for one) are styled in `components.css` without their own docs page; `classes <word>` finds them, so check it before concluding something is missing. Prefer an existing component or pattern, with its documented variants, over building anything. Screens pages (`screen-*`) show how components are composed into whole layouts; follow them.
 3. **Use tokens for every value.** Colour, spacing, type size, weight, font, radius, shadow, duration, easing and gradient all come from tokens. Search with `tokens <words>` and use the semantic ones (`--color-*`, `--space-*`, `--text-*`, …); primitive tokens such as `--green-40` are for the system itself, not for products.
 4. **Build.** Compose the documented markup and classes. Write your own CSS only for layout glue (grid, flex, placement) and only with tokens. Keep the system's accessibility: labelled icon buttons, alt text, visible focus, 44px touch targets. Icons come only from the system set (`icons`); in an HTML prototype paste the sprite once per page with `icons --sprite`. If you hide a drawer or panel with the `hidden` attribute, add `[hidden] { display: none }` for it, since component classes set their own `display`.
 5. **Check, then fix until clean.** Run `check` on every file you created or changed. Fix each finding by switching to the right token or component; never by silencing it. Re-run until it passes. If a finding seems wrong, explain why to the person rather than working around it.
@@ -43,6 +43,28 @@ Look things up rather than relying on memory: names and values change between re
    - **Checks:** the `check` result in numbers; say plainly if a part could not be checked (for example styles built from variables at run time).
    - **Deprecated names** found (warnings), with their replacements.
    Then suggest `/systemauditor` for an independent check of the result.
+
+## What sets the look, and which parts to reach for
+
+- **Style 7 is the source of truth for the look** (decision DD-010): colour use, type, shapes, cards, widgets, heroes,
+  navigation and the web, tablet and mobile layouts. The system's components already follow it, so building from the
+  system is building in Style 7. Where the system is silent, keep to its style and write a proposal; where Style 7 and
+  the system's foundations disagree (brand colour, accessibility, tokens), the foundations win.
+- **Page and record headers:** the **Hero** (`.hero` with one setting: `hero--photo`, `--band`, `--split`, `--sheet`,
+  `--record`, `--entity`, `--row`, `--lg`; parts `hero__title`, `hero__overline`, `hero__stats`, `hero__foot` …).
+  `component module-homes` and the screens show it composed.
+- **Figures:** **Stat** (`.stat`, with `stat--glass`, `stat--tone`, `stat--chart`) and **Stat group**
+  (`stat-group--row`, `--panel`, `--meters`). Never a hand-made figure card.
+- **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
+  `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
+  overdue, rejected, cancelled. Name the state; never pick a status colour by hand. Labels have three jobs: the status
+  badge for the system's state of a thing, the chip for choices and filters, the tag chip for labels people apply.
+- **Old names:** the hero, figure and label blocks they replaced (for example `hero-photo`, `figures`, `.tag`) still
+  work in old screens but never go in new work. `classes` leaves them out and names the replacement; `deprecated`
+  lists them all.
+- **Screens made outside the system** (a colleague's HTML, a mockup, a screenshot): rebuild them from system parts;
+  never copy their CSS. Their originals are evidence for the System Owner's design intake: suggest sending them, with
+  made-up data, so gaps become proposals.
 
 ## The rules that come up most
 
@@ -68,7 +90,7 @@ Be warm and plain about this. The person isn't doing anything wrong by asking; y
 
 ## Platforms
 
-Read `references/platforms.md` for the platform in hand. In short: HTML prototypes link `releases/vX.Y.Z/` and use the documented classes; Next.js + MUI uses the Antz MUI theme plus `var(--…)` tokens in `sx`; MUI spacing numbers are fine when they land on the Antz scale (`antzSpacing`: `p: 2` = `--space-4`, `p: 1.5` = `--space-3`); React Native installs the release (`npm install github:eugin-cmd/Antz-Design-System#vX.Y.Z`) and takes every value from `antzTheme` and its colour roles. Never apply web CSS to React Native.
+Read `references/platforms.md` for the platform in hand. In short: HTML prototypes link `releases/vX.Y.Z/` and use the documented classes; Next.js uses the ready-made React components in `@antz/react` first, then the Antz MUI theme plus `var(--…)` tokens in `sx` for MUI's own components; MUI spacing numbers are fine when they land on the Antz scale (`antzSpacing`: `p: 2` = `--space-4`, `p: 1.5` = `--space-3`); React Native installs the release (`npm install github:eugin-cmd/Antz-Design-System#vX.Y.Z`) and takes every value from `antzTheme` and its colour roles. Never apply web CSS to React Native.
 
 ## Things you never do
 

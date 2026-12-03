@@ -27,6 +27,8 @@ The helper is the plugin's `antz.mjs`: run it as `node <skill-dir>/../../scripts
    `<main class="proto-page">` exactly as /systemdesigner would: look components up (`components`, `component`),
    use tokens, keep the page's own CSS to layout glue, run `check` on the folder and fix until it passes. Prefer the
    system's screen templates (`screen-*` pages) for whole layouts and the Animal card for animals on phones.
+   Headers are the Hero, figures the Stat and Stat group, and states the status badge's workflow states (see
+   /systemdesigner, "What sets the look, and which parts to reach for"); the look is Style 7's (DD-010).
 3. **Preview.** "Preview it":
    ```sh
    node <skill-dir>/../../scripts/antz.mjs preview pharmacy-prototype --open
@@ -52,3 +54,5 @@ The helper is the plugin's `antz.mjs`: run it as `node <skill-dir>/../../scripts
 - The prototype is pinned to a release. To move to a newer one, change the version in the links of each screen and
   `index.html` (or start a new prototype), then check again.
 - Never edit the design system itself from a prototype.
+- A screen made outside the system (a colleague's HTML, a mockup) is rebuilt from system parts, never copied. Suggest
+  sending the original, with made-up data, to the System Owner's design intake, so its gaps become proposals.

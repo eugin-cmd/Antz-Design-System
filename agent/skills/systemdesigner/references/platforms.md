@@ -12,9 +12,17 @@ Read the section for the platform you are working on.
 
 ## Next.js + MUI (web dashboard)
 
+- **Start from the React components** (decision TD-005): `npm install @antz/react@npm:@eugin-cmd/antz-react@X.Y.Z react`
+  at the same version as the plugin (`info`), from GitHub Packages: the project needs an `.npmrc` with
+  `@eugin-cmd:registry=https://npm.pkg.github.com` and `//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}`, and each
+  developer a GitHub token with `read:packages` (the docs site's Developers page has the steps). Load
+  `@antz/react/tokens.css` and `@antz/react/components.css` once. Components: `Button`, `IconButton`, `TextField`,
+  `SearchField`, `SegmentedControl`, `StatusBadge` (with the workflow states), `Chip`, `TagChip`, `Hero`, `Stat`,
+  `StatGroup` and `Icon`. They render the system's own CSS, so never restyle them; their contracts are in
+  `releases/vX.Y.Z/specs/components/`.
 - Theme: `createTheme(antzThemeOptions({ mode, contrast }))` from `releases/vX.Y.Z/dist/mui/antz-mui-theme.js`. MUI components then pick up Antz colours, type, shape and motion. Don't override them per component.
 - `sx` props and styled components follow the same rules as CSS: theme values or `var(--…)` tokens only (with `tokens.css` loaded), no hex, no off-scale numbers. **Spacing:** the theme keeps MUI's 8px unit, and `antzSpacing` (exported with the theme) lists the factors that land on an Antz space step: `p: 2` = 16px = `--space-4`, `p: 1.5` = `--space-3`, `gap: 1` = `--space-2`. Use only those factors (or `var(--space-*)`); `p: 3.5` (28px) is off the scale.
-- Antz-specific components (animal card, stat panel, status chips, work drawer) are React wrappers around the documented markup and classes, following the contract in `releases/vX.Y.Z/specs/components/*.md` where one exists. If a spec is missing, build to the docs page and note it for the maintainers.
+- For a part `@antz/react` doesn't have yet (the animal card, the work drawer, tables …), write a small React wrapper around the documented markup and classes, following the contract in `releases/vX.Y.Z/specs/components/*.md` where one exists. If a spec is missing, build to the docs page and note it for the maintainers.
 - Run `check` on `src/`. It reads CSS, HTML, CSS-in-JS strings and the literal values in `sx={{…}}`, `style={{…}}` (including style arrays) and `styled(…)` (from 1.2.0-beta.8). Values from the theme or `var(--…)` pass; MUI spacing numbers pass when they are on the Antz scale (from 1.2.0-beta.9; earlier checkers flag every MUI spacing number) and are flagged with the nearest Antz step otherwise. Literal pixel values in `style`/`styled` objects are flagged: use the tokens.
 
 ## React Native (phone and tablet apps)

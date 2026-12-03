@@ -34,6 +34,9 @@ The helper is the plugin's `antz.mjs`: always run it as `node <skill-dir>/../../
      ANTZ-CMP-01); add and edit outside the right work drawer (ANTZ-CMP-02);
    - more than one filled main action per header, sheet or dialog (ANTZ-COL-05);
    - status shown by colour alone, brand green used as status (ANTZ-COL-04);
+   - a hand-made header, figure card or state pill where the system has the Hero, the Stat / Stat group or a status
+     badge with a workflow state (a duplicate: ANTZ-CMP-01); the same state shown with different colours on different
+     screens; in a React project, a hand-built version of a component `@antz/react` already has;
    - consistency between the screens in scope; responsive behaviour at phone, tablet and desktop widths when a URL
      is available.
    Add these to the report under the right grade, each with file or screen, location, rule, what the system expects

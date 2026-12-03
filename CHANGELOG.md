@@ -2,6 +2,15 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### The agent knows today's system
+- **/systemdesigner** now says what sets the look (Style 7, DD-010) and which parts to reach for: the Hero for headers, Stat and Stat group for figures, the status badge with a workflow state for states, the three label jobs, and what to do with screens made outside the system (rebuild from system parts; send the originals to the design intake).
+- **Next.js work starts from `@antz/react`** (the platform guide gives the install, the `.npmrc` and all 11 components); hand-written React wrappers only for parts the package doesn't have yet.
+- **/systemprototype** builds headers, figures and states from the same parts; **/systemauditor** flags hand-made headers, figure cards and state pills, the same state in different colours, and hand-built copies of `@antz/react` components.
+- **The helper's `classes` search** leaves out rules for deprecated names (old hero, figure and label blocks, with their parts and options) and names the replacement, so new work never picks them.
+- New eval grader (uses `@antz/react` on a Next.js page) and self-tests that keep the agent's instructions and its search in step with the system.
+
 ## 1.2.0-beta.12 (3 December 2026)
 
 The React components reach developers: **`@eugin-cmd/antz-react` on GitHub Packages** (TD-005), published automatically with each release, now with **Hero**, **Stat** and **StatGroup** alongside the first eight components, each proven against its CSS version in Chrome. The package ships its own CSS. 898 tokens, 804 contrast checks.
