@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Governance: the design intake process
+- Designers' screens now go through five steps (drop, inventory, decide, build, report), written in `governance/README.md`: Style 7 sets the look, the screens set the needs; each component on a screen is classified as same, drift or gap; the System Owner decides on one review page per batch. Coverage, not variety: one way per job, and a new variant only for a different job, with approval.
+
 ### One Stat and Stat group (RFC-004, first part)
 - **Stat** absorbs three figure blocks as surfaces: `stat--glass` (was `glass-chip`), `stat--tone` (`status-tile`, with `--caution`, `--danger`, `--success`, `--warning`) and `stat--chart` (`figure-block`). **Stat group** (new) absorbs three layouts: `stat-group--row` (`stat-row`), `--panel` (`figures`, and `--glass` on photos) and `--meters` (`glass-stats`).
 - Screens, docs, the generator, the home page and the example moved over. **Proven pixel by pixel** on 27 pages at 1280 and 390px, and again against the last commit: identical apart from renamed class names in the docs' text. The generator reproduces every page.

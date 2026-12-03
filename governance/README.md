@@ -71,6 +71,27 @@ directly as a Patch, release it, and record a decision afterwards.
 6. **Expiry:** default six months; the owner reviews it before then. `tools/check.mjs` fails once it expires.
 7. **Promotion:** if three or more modules need the same exception, it becomes an RFC. An exception never silently becomes a standard.
 
+## Design intake: designers' screens (DD-010)
+
+Designers' module screens are evidence of what the product needs, not the standard. Style 7 (the dated snapshot,
+DD-010) and the system set the look. Each batch goes through five steps:
+
+1. **Drop.** Screens go in `references-private/designers/<module>/` (ignored by git: the repository is public). Made-up
+   data only; the latest version of each screen; phone views and awkward states (empty, loading, error, long names)
+   where they exist; optionally a one-line note per screen on what it is for.
+2. **Inventory.** The agent lists every component on each screen and classifies it:
+   **Same** (already in the system), **Drift** (a slightly different version of something that exists: the system's
+   version is used) or **Gap** (missing: proposed in the Style 7 look).
+3. **Decide.** One review page per batch, with the agent's recommendation marked. Where designers overlap, the best
+   version is chosen by: closest to Style 7, accessible, works on phone and desktop, built from tokens, used most.
+   The System Owner decides.
+4. **Build.** Approved items are built in CSS and React with tests, added to the inventory and the docs, and the agent
+   starts using them. The gaps used by the most modules go first.
+5. **Report.** Each batch's drift report shows, per module, how far its screens are from the system.
+
+**Coverage, not variety:** every job the product needs gets a component, with one way to do each job. A new variant
+only when it does a different job, and only with the System Owner's approval; otherwise the closest existing one.
+
 ## Cadence
 
 Weekly RFC and exception triage · a release when there is something to ship (gated) · quarterly review of rules, debt and trends.
