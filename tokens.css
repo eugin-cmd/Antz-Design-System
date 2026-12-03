@@ -770,6 +770,7 @@
   --color-text-on-bright: var(--green-15);
   --color-text-on-strong-secondary: var(--alpha-on-strong-secondary);
   --color-text-on-strong-muted: var(--alpha-on-strong-muted);
+  --color-text-on-light-fill: var(--ink-900);
   --color-border: var(--ink-200);
   --color-border-subtle: var(--ink-150);
   --color-border-strong: var(--ink-300);
@@ -893,6 +894,7 @@
   --color-butter-text: var(--amber-10);
   --color-butter-caption: var(--amber-30);
   --color-butter-figure: var(--amber-30);
+  --color-control-thumb: var(--ink-0);
 
   /* hue */
   --hue-green: var(--green-40);

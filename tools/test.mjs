@@ -161,6 +161,12 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   ok(inCss.size > 0 && !notSpecified.length && !notBuilt.length, `button spec and CSS list the same ${inCss.size} modifiers` + (notSpecified.length ? ` · not in the spec: ${notSpecified.join(', ')}` : '') + (notBuilt.length ? ` · not in the CSS: ${notBuilt.join(', ')}` : ''));
   ok(!/^\.btn:active \{ transform: scale\(\.98\)/m.test(css) && (css.match(/^\.btn \{ transition:/gm) || []).length === 1, 'button motion is defined once (the motion section), not three ways');
 }
+// No hard-coded hex colours in the system's CSS (comments aside): everything goes through tokens.
+{
+  const css = fs.readFileSync(path.join(ROOT, 'components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const hex = css.match(/#[0-9a-fA-F]{3,8}\b/g) || [];
+  ok(!hex.length, 'components.css has no hex colours outside comments' + (hex.length ? ` · found: ${hex.join(', ')}` : ''));
+}
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

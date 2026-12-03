@@ -2915,6 +2915,11 @@
           "$type": "color",
           "$value": "{alpha.on-strong-muted}",
           "$description": "Muted text (IDs, meta) on dark fills and gradients. Same in every mode."
+        },
+        "on-light-fill": {
+          "$type": "color",
+          "$value": "{ink.900}",
+          "$description": "Dark text on light feature fills (the mint card gradient). The same in every mode, because the fill does not change with the theme."
         }
       },
       "border": {
@@ -3519,6 +3524,13 @@
           "$type": "color",
           "$value": "{amber.30}",
           "$description": "Large figures only."
+        }
+      },
+      "control": {
+        "thumb": {
+          "$type": "color",
+          "$value": "{ink.0}",
+          "$description": "The switch knob: white on the track in every mode."
         }
       }
     },

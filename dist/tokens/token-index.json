@@ -7355,6 +7355,18 @@
       "ref": "alpha.on-strong-muted"
     },
     {
+      "name": "color.text.on-light-fill",
+      "css": "--color-text-on-light-fill",
+      "type": "color",
+      "tier": "semantic",
+      "description": "Dark text on light feature fills (the mint card gradient). The same in every mode, because the fill does not change with the theme.",
+      "light": "#0E1512",
+      "dark": "#0E1512",
+      "light-hc": "#0E1512",
+      "dark-hc": "#0E1512",
+      "ref": "ink.900"
+    },
+    {
       "name": "color.border",
       "css": "--color-border",
       "type": "color",
@@ -8925,6 +8937,18 @@
       "light-hc": "#574400",
       "dark-hc": "#574400",
       "ref": "amber.30"
+    },
+    {
+      "name": "color.control.thumb",
+      "css": "--color-control-thumb",
+      "type": "color",
+      "tier": "semantic",
+      "description": "The switch knob: white on the track in every mode.",
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF",
+      "light-hc": "#FFFFFF",
+      "dark-hc": "#FFFFFF",
+      "ref": "ink.0"
     },
     {
       "name": "hue.green",

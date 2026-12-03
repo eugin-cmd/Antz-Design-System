@@ -154,7 +154,7 @@ button { font: inherit; color: inherit; }
 .switch { position: relative; flex: none; display: inline-block; width: 42px; height: 24px; }
 .switch input { position: absolute; inset: 0; z-index: 1; margin: 0; opacity: 0; cursor: pointer; }
 .switch span { position: absolute; inset: 0; border-radius: 12px; background: var(--color-border-input); transition: background var(--duration-moderate); }
-.switch span::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform var(--duration-slow) var(--ease-move); }
+.switch span::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--color-control-thumb); box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform var(--duration-slow) var(--ease-move); }
 .switch input:checked + span { background: var(--color-accent-indicator); }
 .switch input:checked + span::after { background: var(--color-accent-on-indicator); }
 .switch input:checked + span::after { transform: translateX(18px); }
@@ -197,7 +197,7 @@ button { font: inherit; color: inherit; }
 /* ── Tag (overline pill, style-6 announcement label) ──────────────────── */
 .tag { display: inline-flex; align-items: center; gap: var(--space-1); padding: 3px var(--space-2); border-radius: var(--radius-full); font-size: 10.5px; font-weight: var(--weight-bold); letter-spacing: var(--tracking-overline); text-transform: uppercase; color: var(--color-text-on-bright); background: var(--color-accent-bright); }
 .tag--soft { color: var(--color-accent-text); background: var(--color-accent-soft); }
-.tag--glass { color: #fff; background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); letter-spacing: 0; text-transform: none; font-size: var(--text-xs); font-weight: var(--weight-semibold); padding: 5px 10px; }
+.tag--glass { color: var(--color-media-text); background: rgba(255, 255, 255, .16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); letter-spacing: 0; text-transform: none; font-size: var(--text-xs); font-weight: var(--weight-semibold); padding: 5px 10px; }
 
 /* ── Status chip ──────────────────────────────────────────────────────── */
 .status { --st-bg: var(--color-neutral-bg); --st-fg: var(--color-neutral-text); --st-dot: currentColor;
@@ -230,7 +230,7 @@ button { font: inherit; color: inherit; }
 .tile-icon .icon { width: 18px; height: 18px; }
 .tile-icon--lg { width: 46px; height: 46px; border-radius: var(--radius-md); }
 .tile-icon--lg .icon { width: 22px; height: 22px; }
-.tile-icon--solid { color: #fff; background: var(--c); }
+.tile-icon--solid { color: var(--color-text-on-strong); background: var(--c); }
 
 /* ── Card ─────────────────────────────────────────────────────────────── */
 .card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4) var(--space-4-5); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); overflow: hidden; isolation: isolate; color: var(--color-text); }
@@ -247,10 +247,10 @@ button { font: inherit; color: inherit; }
 .card--interactive:hover .card__go { transform: rotate(45deg); }
 .card__go .icon { width: 17px; height: 17px; }
 /* Feature fills (style-6 widgets). White text is AA only at 18px+ bold or 24px+ on blue/teal. */
-.card--blue  { background: var(--gradient-blue); color: #fff; box-shadow: none; }
-.card--teal  { background: var(--gradient-teal); color: #fff; box-shadow: none; }
-.card--green { background: var(--gradient-deep); color: #fff; box-shadow: none; }
-.card--mint  { background: var(--gradient-mint); color: #0E1512; box-shadow: none; }
+.card--blue  { background: var(--gradient-blue); color: var(--color-text-on-strong); box-shadow: none; }
+.card--teal  { background: var(--gradient-teal); color: var(--color-text-on-strong); box-shadow: none; }
+.card--green { background: var(--gradient-deep); color: var(--color-text-on-strong); box-shadow: none; }
+.card--mint  { background: var(--gradient-mint); color: var(--color-text-on-light-fill); box-shadow: none; }
 .card--strong { background-color: var(--color-surface-strong); background-image: var(--texture-rings); color: var(--color-text-on-strong); box-shadow: none; }
 .card--glow  { background: var(--gradient-glow), var(--color-surface); box-shadow: var(--shadow-hairline); }
 .card--aurora { background: var(--gradient-aurora), var(--color-surface-sunken); box-shadow: var(--shadow-hairline); }
@@ -362,12 +362,12 @@ button.row:hover, a.row:hover, label.row:hover { background: var(--color-surface
 .sidenav__item[aria-current="page"] { background: var(--color-accent-soft); color: var(--color-accent-text); font-weight: var(--weight-semibold); }
 .sidenav__item .count { margin-left: auto; }
 .sidenav__sep { height: 1px; margin: var(--space-2) var(--space-2); background: var(--color-border-subtle); }
-.sidenav--deep { background: var(--gradient-deep); color: #fff; }
+.sidenav--deep { background: var(--gradient-deep); color: var(--color-text-on-strong); }
 .sidenav--deep .sidenav__item { color: rgba(255, 255, 255, .82); }
-.sidenav--deep .sidenav__item:hover { background: rgba(255, 255, 255, .08); color: #fff; }
-.sidenav--deep .sidenav__item[aria-current="page"] { background: rgba(255, 255, 255, .16); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.sidenav--deep .sidenav__item:hover { background: rgba(255, 255, 255, .08); color: var(--color-text-on-strong); }
+.sidenav--deep .sidenav__item[aria-current="page"] { background: rgba(255, 255, 255, .16); color: var(--color-text-on-strong); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
 .sidenav--deep .sidenav__sep { background: rgba(255, 255, 255, .14); }
-.sidenav--deep :focus-visible { outline-color: #fff; }
+.sidenav--deep :focus-visible { outline-color: var(--color-text-on-strong); }
 
 /* ── Dock: frosted floating bar (style-6 .fabs) ────────────────────────── */
 .dock { display: inline-flex; align-items: center; gap: var(--space-2-5); padding: var(--space-1-5); border-radius: var(--radius-full); background: var(--color-glass); border: 1px solid var(--color-glass-border); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: var(--shadow-float); }

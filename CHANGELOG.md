@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Tokens: no hard-coded colours in the components
+- Two new semantic tokens (868 in all): `--color-control-thumb` (the switch knob, white in every mode) and `--color-text-on-light-fill` (dark text on the mint card, the same in every mode).
+- The 11 hex colours in `components.css` now use tokens: `--color-text-on-strong` for text and icons on dark fills and the deep side nav, `--color-media-text` on photos, and the two new tokens. Checked in Chrome in light and dark on eight pages: every affected element is unchanged.
+- Exception EXC-001 now covers 57 findings (was 68). A new test keeps hex colours out of `components.css`.
+
 ### Specs: the button spec matches the code
 - `specs/components/button.md` now lists all 18 variants and 4 sizes that exist, each marked **Core** (the product API: neutral, primary, secondary, outline, ghost, text, tertiary, danger), **Extended** (class-only: link, strong, secondary solid, caution, info, warning, review) or **Under review** (outline brand and line overlap; tint overlaps secondary; gradient contradicts "no gradients on buttons"). States now describe the real motion and the existing loading class.
 - A new test fails if a `.btn--*` class is added to the CSS without the spec, or specified without the CSS.

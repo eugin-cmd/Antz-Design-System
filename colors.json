@@ -2157,6 +2157,11 @@
       "$value": "#FFFFFFC7",
       "$description": "Muted text (IDs, meta) on dark fills and gradients. Same in every mode."
     },
+    "color-text-on-light-fill": {
+      "$type": "color",
+      "$value": "#0E1512",
+      "$description": "Dark text on light feature fills (the mint card gradient). The same in every mode, because the fill does not change with the theme."
+    },
     "color-border": {
       "$type": "color",
       "$value": "#E2EAE6"
@@ -2702,6 +2707,11 @@
       "$type": "color",
       "$value": "#574400",
       "$description": "Large figures only."
+    },
+    "color-control-thumb": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "The switch knob: white on the track in every mode."
     },
     "hue-green": {
       "$type": "color",
@@ -4968,6 +4978,11 @@
       "$value": "#FFFFFFC7",
       "$description": "Muted text (IDs, meta) on dark fills and gradients. Same in every mode."
     },
+    "color-text-on-light-fill": {
+      "$type": "color",
+      "$value": "#0E1512",
+      "$description": "Dark text on light feature fills (the mint card gradient). The same in every mode, because the fill does not change with the theme."
+    },
     "color-border": {
       "$type": "color",
       "$value": "#2A3832"
@@ -5513,6 +5528,11 @@
       "$type": "color",
       "$value": "#574400",
       "$description": "Large figures only."
+    },
+    "color-control-thumb": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "The switch knob: white on the track in every mode."
     },
     "hue-green": {
       "$type": "color",
@@ -7779,6 +7799,11 @@
       "$value": "#FFFFFFC7",
       "$description": "Muted text (IDs, meta) on dark fills and gradients. Same in every mode."
     },
+    "color-text-on-light-fill": {
+      "$type": "color",
+      "$value": "#0E1512",
+      "$description": "Dark text on light feature fills (the mint card gradient). The same in every mode, because the fill does not change with the theme."
+    },
     "color-border": {
       "$type": "color",
       "$value": "#879590"
@@ -8324,6 +8349,11 @@
       "$type": "color",
       "$value": "#574400",
       "$description": "Large figures only."
+    },
+    "color-control-thumb": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "The switch knob: white on the track in every mode."
     },
     "hue-green": {
       "$type": "color",
@@ -10590,6 +10620,11 @@
       "$value": "#FFFFFFC7",
       "$description": "Muted text (IDs, meta) on dark fills and gradients. Same in every mode."
     },
+    "color-text-on-light-fill": {
+      "$type": "color",
+      "$value": "#0E1512",
+      "$description": "Dark text on light feature fills (the mint card gradient). The same in every mode, because the fill does not change with the theme."
+    },
     "color-border": {
       "$type": "color",
       "$value": "#64756D"
@@ -11135,6 +11170,11 @@
       "$type": "color",
       "$value": "#574400",
       "$description": "Large figures only."
+    },
+    "color-control-thumb": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "The switch knob: white on the track in every mode."
     },
     "hue-green": {
       "$type": "color",
