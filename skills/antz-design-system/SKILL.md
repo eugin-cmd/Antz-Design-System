@@ -10,7 +10,7 @@ This skill became **/systemdesigner** in the **Antz Design System** Claude Code 
 and **/openvisualguide**. Install it once in your product repository, pinned to the release you build against:
 
 ```
-/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.12
+/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.13
 /plugin install antz-design-system@antz
 ```
 

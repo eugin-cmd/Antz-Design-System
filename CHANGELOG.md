@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.13 (3 December 2026)
+
+The Design System Agent catches up with the system: it knows Style 7 is the source of truth, sends Next.js work to the React package, builds headers, figures and states from the Hero, Stat and workflow states, and its searches no longer offer deprecated names. No change to tokens, components or the React package's components. 898 tokens, 804 contrast checks.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.13`. CSS, themes and React: change `v1.2.0-beta.12` to `v1.2.0-beta.13` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.13`). Nothing is removed.
 
 ### The agent knows today's system
 - **/systemdesigner** now says what sets the look (Style 7, DD-010) and which parts to reach for: the Hero for headers, Stat and Stat group for figures, the status badge with a workflow state for states, the three label jobs, and what to do with screens made outside the system (rebuild from system parts; send the originals to the design intake).
