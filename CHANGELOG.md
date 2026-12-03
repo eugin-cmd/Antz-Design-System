@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Governance: three consolidation proposals (drafts)
+- **RFC-003** One Hero instead of eight hero blocks (`.hero-photo` and `.band-hero` share their geometry line for line; four appear on no reference screen).
+- **RFC-004** One Stat inside the Widget frame, instead of nine figure blocks (`.stat`, `.stat-row` and `.stat-card` are documented but on no reference screen; the screens use `.widget`).
+- **RFC-005** Three label components with clear jobs: Status badge (system states), Chip (choices) and Tag chip (user tags, DD-009); `.tag` and `.prio-tag` become aliases.
+- Each starts as a minor change (new component, old classes kept as aliases and listed as deprecated), with removals only in 2.0. Awaiting the System Owner's decision.
+- Inventory corrected while measuring: `.priority` is the priority picker (selection), `.glass-chip` a figure on glass (stat), `.ac-pill` the animal card's pill (domain); `.page-head`, `.detail-head` and `.greeting` are headers, not heroes.
+
 ### Specs: six drafts for design review
 - Drafts written from the code for the most-used parts: icon button, search field, segmented control, status badge, text field and data table (`specs/components/`). Each follows the template (anatomy, variants, a shared props contract, states, themes, responsive, accessibility, platforms, testing) and ends with open questions for the design team. Linked from the inventory as `spec_draft`.
 - Found while writing them: the live status dot keeps blinking under reduced motion (`--duration-pulse` is not reset); the icon button's colours are not in the contrast gate; text fields use a literal 44px height, so compact density doesn't apply to them.
