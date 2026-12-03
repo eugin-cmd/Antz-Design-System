@@ -23,11 +23,11 @@ function App() {
       <div className="pg-top"><b>Antz React · playground</b><Mode /></div>
       <main className="pg">
         <h1>React components</h1>
-        <p className="lead">Every component here is the React version, rendering the system's own CSS. Try them with the mouse and the keyboard, in each colour mode.</p>
+        <p className="pg-lead">Every component here is the React version, rendering the system's own CSS. Try them with the mouse and the keyboard, in each colour mode.</p>
 
-        <section id="button"><h2>Button</h2><p className="lead">Core variants from the button spec. Clicked: <span data-testid="clicks">{clicks}</span></p>
-          <div className="panel">
-            <div className="row">
+        <section id="button"><h2>Button</h2><p className="pg-lead">Core variants from the button spec. Clicked: <span data-testid="clicks">{clicks}</span></p>
+          <div className="pg-panel">
+            <div className="pg-row">
               <Button variant="primary" onClick={() => setClicks((c) => c + 1)}>Approve</Button>
               <Button variant="secondary">See details</Button>
               <Button variant="outline" icon="pencil">Edit</Button>
@@ -37,7 +37,7 @@ function App() {
               <Button variant="tertiary">Done</Button>
               <Button variant="danger" icon="trash">Delete file</Button>
             </div>
-            <div className="row">
+            <div className="pg-row">
               <Button variant="primary" size="sm">Small</Button>
               <Button variant="primary" size="lg">Large</Button>
               <Button variant="primary" pill>Pill</Button>
@@ -49,7 +49,7 @@ function App() {
         </section>
 
         <section id="icon-button"><h2>Icon button</h2>
-          <div className="panel"><div className="row">
+          <div className="pg-panel"><div className="pg-row">
             <IconButton icon="bell" label="Notifications, 3 new" dot />
             <IconButton icon="pencil" label="Edit" variant="ghost" />
             <IconButton icon="plus" label="Add" variant="round" />
@@ -58,12 +58,12 @@ function App() {
             <IconButton icon="sliders" label="Settings" variant="line" />
             <IconButton icon="search" label="Search" size="sm" />
             <IconButton icon="trash" label="Delete" disabled />
-            <span className="band"><IconButton icon="more" label="More" variant="on-strong" /></span>
+            <span className="pg-band"><IconButton icon="more" label="More" variant="on-strong" /></span>
           </div></div>
         </section>
 
         <section id="text-field"><h2>Text field</h2>
-          <div className="panel grid2">
+          <div className="pg-panel pg-grid2">
             <TextField label="Weight" unit="kg" value={weight} onChange={setWeight} inputMode="decimal"
               error={weight && isNaN(Number(weight)) ? 'Enter a weight in kg, e.g. 42.5' : undefined} hint="As measured today." required />
             <TextField label="Display name" placeholder="e.g. Asha" hint="Shown to your team." optional />
@@ -75,30 +75,30 @@ function App() {
         </section>
 
         <section id="search-field"><h2>Search field</h2>
-          <div className="panel grid2">
+          <div className="pg-panel pg-grid2">
             <SearchField label="Search animals" placeholder="Search animals, IDs or enclosures" value={q} onChange={setQ} shortcut="/" />
             <SearchField label="Search requests" placeholder="Search requests" variant="pill" value={q} onChange={setQ} />
           </div>
-          <p className="out">Value: <span data-testid="search-value">{q || '(empty)'}</span></p>
+          <p className="pg-out">Value: <span data-testid="search-value">{q || '(empty)'}</span></p>
         </section>
 
-        <section id="segmented"><h2>Segmented control</h2><p className="lead">As tabs, the arrow keys move between them.</p>
-          <div className="panel">
+        <section id="segmented"><h2>Segmented control</h2><p className="pg-lead">As tabs, the arrow keys move between them.</p>
+          <div className="pg-panel">
             <SegmentedControl label="Requests" value={tab} onChange={setTab}
               options={[{ value: 'pending', label: 'Pending', count: 8 }, { value: 'shipped', label: 'Shipped' }, { value: 'disputes', label: 'Disputes' }]} />
             <SegmentedControl label="Period" role="buttons" variant="xs" value={period} onChange={setPeriod}
               options={[{ value: '7d', label: '7D' }, { value: '30d', label: '30D' }, { value: 'all', label: '30+' }]} />
             <SegmentedControl label="Section" variant="line" value={tab} onChange={setTab}
               options={[{ value: 'pending', label: 'Pending' }, { value: 'shipped', label: 'Shipped' }, { value: 'disputes', label: 'Disputes' }]} />
-            <p className="out">Selected: <span data-testid="tab-value">{tab}</span> · period <span data-testid="period-value">{period}</span></p>
+            <p className="pg-out">Selected: <span data-testid="tab-value">{tab}</span> · period <span data-testid="period-value">{period}</span></p>
           </div>
         </section>
 
         <section id="status"><h2>Status badge and workflow states</h2>
-          <div className="panel">
-            <div className="row">{states.map((s) => <StatusBadge key={s} state={s} icon />)}</div>
-            <div className="row">{states.map((s) => <StatusBadge key={s} state={s} />)}</div>
-            <div className="row">
+          <div className="pg-panel">
+            <div className="pg-row">{states.map((s) => <StatusBadge key={s} state={s} icon />)}</div>
+            <div className="pg-row">{states.map((s) => <StatusBadge key={s} state={s} />)}</div>
+            <div className="pg-row">
               <StatusBadge kind="success">Connected</StatusBadge><StatusBadge kind="info" live>Working</StatusBadge>
               <StatusBadge kind="warning">Waiting</StatusBadge><StatusBadge kind="danger">Failed</StatusBadge>
               <StatusBadge state="completed" icon>Dispensed</StatusBadge>
@@ -108,7 +108,7 @@ function App() {
         </section>
 
         <section id="chip"><h2>Chip</h2>
-          <div className="panel"><div className="row">
+          <div className="pg-panel"><div className="pg-row">
             {Object.keys(filters).map((f) => <Chip key={f} selected={filters[f]} onSelectedChange={(v) => setFilters({ ...filters, [f]: v })}>{f}</Chip>)}
             <Chip icon="plug" variant="outline" selected={false}>Integrations</Chip>
             <Chip disabled>Devices</Chip>
@@ -116,7 +116,7 @@ function App() {
         </section>
 
         <section id="tag-chip"><h2>Tag chip</h2>
-          <div className="panel"><div className="row">
+          <div className="pg-panel"><div className="pg-row">
             <TagChip label="Quarantine" />
             <TagChip label="Check weight" isPrivate />
             <TagChip label="Quarantine" priority="normal" />
