@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Governance: LIMS workflow states proposal (draft)
+- **RFC-006** One fixed vocabulary of ten workflow states (draft, submitted, in progress, on hold, awaiting review, approved, completed, overdue, rejected, cancelled), each with a status kind, an icon from the existing set and a word, plus semantic `--color-state-*` tokens that alias the existing status colours (no new hues). Open questions for the design team; awaiting the System Owner's decision.
+
 ### Governance: three consolidation proposals (drafts)
 - **RFC-003** One Hero instead of eight hero blocks (`.hero-photo` and `.band-hero` share their geometry line for line; four appear on no reference screen).
 - **RFC-004** One Stat inside the Widget frame, instead of nine figure blocks (`.stat`, `.stat-row` and `.stat-card` are documented but on no reference screen; the screens use `.widget`).
