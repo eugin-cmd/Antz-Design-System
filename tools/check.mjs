@@ -176,7 +176,11 @@ function jsObjectChunks(text) {
 }
 function checkDeprecations(file, text) {
   for (const d of deprecations) {
-    const re = d.type === 'token' ? new RegExp('var\\(\\s*' + d.name.replace(/[-]/g, '\\-') + '(?![\\w-])', 'g') : new RegExp('(?<![\\w-])' + d.name.replace(/[-]/g, '\\-') + '(?![\\w-])', 'g');
+    // A class counts only where it is used as one: in a class / className value or as a .selector, never in prose
+    // ("Stat figures" must not trip the deprecated class `figures`).
+    const n = d.name.replace(/[-]/g, '\\-');
+    const re = d.type === 'token' ? new RegExp('var\\(\\s*' + n + '(?![\\w-])', 'g')
+      : new RegExp('(?:(?<=\\.)|(?<=class(?:Name)?\\s*=\\s*\\{?\\s*[\'"`][^\'"`]*?(?<![\\w-])))' + n + '(?![\\w-])', 'g');
     for (const m of text.matchAll(re)) add(file, lineAt(text, m.index), 'ANTZ-DEP-01', `Deprecated ${d.type} ${d.name} (since ${d.since}): use ${d.replacement}`, text.slice(m.index, text.indexOf('\n', m.index) > 0 ? text.indexOf('\n', m.index) : undefined));
   }
 }

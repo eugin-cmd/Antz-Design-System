@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../tokens.css?v=35e11997d3">
-<link rel="stylesheet" href="../components.css?v=35e11997d3">
-<link rel="stylesheet" href="../assets/site.css?v=35e11997d3">
+<link rel="stylesheet" href="../tokens.css?v=70abfce3fd">
+<link rel="stylesheet" href="../components.css?v=70abfce3fd">
+<link rel="stylesheet" href="../assets/site.css?v=70abfce3fd">
 </head>
 <body data-page="site-card">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,11 +28,11 @@
         <p class="lead">One site per card: name and four figures on a feature fill, the site lead and quick contact below. A warning icon next to a label flags figures that need a look. The Figma file uses photos as covers; here the cover is the green or charcoal fill, and a photo can sit behind it later.</p>
         <div class="demo demo--canvas demo--grid">
           <div class="site-card">
-            <div class="site-card__cover"><h4 class="site-card__name">Elephant Camp</h4><div class="stat-row"><div class="stat"><span class="stat__value">14</span><span class="stat__label">Animals</span></div><div class="stat"><span class="stat__value">2</span><span class="stat__label">Species</span></div><div class="stat"><span class="stat__value">3</span><span class="stat__label">Sections</span></div><div class="stat"><span class="stat__value">6</span><span class="stat__label">Enclosures</span></div></div></div>
+            <div class="site-card__cover"><h4 class="site-card__name">Elephant Camp</h4><div class="stat-group stat-group--row"><div class="stat"><span class="stat__value">14</span><span class="stat__label">Animals</span></div><div class="stat"><span class="stat__value">2</span><span class="stat__label">Species</span></div><div class="stat"><span class="stat__value">3</span><span class="stat__label">Sections</span></div><div class="stat"><span class="stat__value">6</span><span class="stat__label">Enclosures</span></div></div></div>
             <div class="site-card__foot"><span><span class="avatar avatar--sm" style="--av-bg:var(--hue-teal-soft);--av-fg:var(--hue-teal-ink)">KR</span>Kiran · Site lead</span><button class="icon-btn icon-btn--tint" type="button" aria-label="Call Kiran" style="--c:var(--hue-teal-ink)"><svg class="icon"><use href="#i-phone"/></svg></button><button class="icon-btn icon-btn--tint" type="button" aria-label="Message Kiran" style="--c:var(--hue-sky-ink)"><svg class="icon"><use href="#i-chat"/></svg></button></div>
           </div>
           <div class="site-card" style="--site-bg:var(--color-surface-strong)">
-            <div class="site-card__cover"><h4 class="site-card__name">Bird Aviary</h4><div class="stat-row"><div class="stat"><span class="stat__value">1,224</span><span class="stat__label"><svg class="icon icon--xs"><use href="#i-alert"/></svg>Animals<span class="sr-only">, 3 need a check</span></span></div><div class="stat"><span class="stat__value">77</span><span class="stat__label">Species</span></div><div class="stat"><span class="stat__value">12</span><span class="stat__label">Enclosures</span></div></div></div>
+            <div class="site-card__cover"><h4 class="site-card__name">Bird Aviary</h4><div class="stat-group stat-group--row"><div class="stat"><span class="stat__value">1,224</span><span class="stat__label"><svg class="icon icon--xs"><use href="#i-alert"/></svg>Animals<span class="sr-only">, 3 need a check</span></span></div><div class="stat"><span class="stat__value">77</span><span class="stat__label">Species</span></div><div class="stat"><span class="stat__value">12</span><span class="stat__label">Enclosures</span></div></div></div>
             <div class="site-card__foot"><span><span class="avatar avatar--sm">SI</span>Sita · Site lead</span><button class="icon-btn icon-btn--tint" type="button" aria-label="Call Sita" style="--c:var(--hue-teal-ink)"><svg class="icon"><use href="#i-phone"/></svg></button><button class="icon-btn icon-btn--tint" type="button" aria-label="Message Sita" style="--c:var(--hue-sky-ink)"><svg class="icon"><use href="#i-chat"/></svg></button></div>
           </div>
         </div>
@@ -40,11 +40,11 @@
       </div></section><section class="tab-panel" id="panel-usage" data-tab="usage" role="tabpanel" aria-labelledby="tab-usage" hidden><div class="doc" id="s-site-usage"><h3>Site card</h3><div class="dd">
           <div class="do"><b><svg class="icon icon--sm"><use href="#i-check"/></svg>Do</b><ul><li>Flag a figure with the warning icon and a screen-reader note.</li><li>Name the person in the call and message buttons.</li></ul></div>
           <div class="dont"><b><svg class="icon icon--sm"><use href="#i-x"/></svg>Don't</b><ul><li>Put more than four figures on a cover.</li><li>Use the blue or teal fill as a cover; small white text fails there.</li></ul></div>
-        </div></div></section><section class="tab-panel" id="panel-code" data-tab="code" role="tabpanel" aria-labelledby="tab-code" hidden><div class="doc" id="s-site-code"><h3>Site card</h3><h4>Classes</h4><div class="chips"><code>.site-card</code><code>.site-card__cover</code><code>.site-card__name</code><code>.stat-row</code><code>.stat</code><code>.stat__value</code><code>.stat__label</code><code>.site-card__foot</code><code>.avatar</code><code>.avatar--sm</code><code>.icon-btn</code><code>.icon-btn--tint</code><code>.icon</code><code>.icon--xs</code><code>.sr-only</code></div><details class="code" open><summary>Example 1 markup</summary><pre><code>&lt;div class="demo demo--canvas demo--grid"&gt;
+        </div></div></section><section class="tab-panel" id="panel-code" data-tab="code" role="tabpanel" aria-labelledby="tab-code" hidden><div class="doc" id="s-site-code"><h3>Site card</h3><h4>Classes</h4><div class="chips"><code>.site-card</code><code>.site-card__cover</code><code>.site-card__name</code><code>.stat-group--row</code><code>.stat</code><code>.stat__value</code><code>.stat__label</code><code>.site-card__foot</code><code>.avatar</code><code>.avatar--sm</code><code>.icon-btn</code><code>.icon-btn--tint</code><code>.icon</code><code>.icon--xs</code><code>.sr-only</code></div><details class="code" open><summary>Example 1 markup</summary><pre><code>&lt;div class="demo demo--canvas demo--grid"&gt;
   &lt;div class="site-card"&gt;
     &lt;div class="site-card__cover"&gt;
       &lt;h4 class="site-card__name"&gt;Elephant Camp&lt;/h4&gt;
-      &lt;div class="stat-row"&gt;
+      &lt;div class="stat-group stat-group--row"&gt;
         &lt;div class="stat"&gt;
           &lt;span class="stat__value"&gt;14&lt;/span&gt;&lt;span class="stat__label"&gt;Animals&lt;/span&gt;
         &lt;/div&gt;
@@ -72,7 +72,7 @@
   &lt;div class="site-card" style="--site-bg:var(--color-surface-strong)"&gt;
     &lt;div class="site-card__cover"&gt;
       &lt;h4 class="site-card__name"&gt;Bird Aviary&lt;/h4&gt;
-      &lt;div class="stat-row"&gt;
+      &lt;div class="stat-group stat-group--row"&gt;
         &lt;div class="stat"&gt;
           &lt;span class="stat__value"&gt;1,224&lt;/span&gt;&lt;span class="stat__label"&gt;&lt;svg class="icon icon--xs"&gt;&lt;use href="#i-alert"/&gt;&lt;/svg&gt;Animals&lt;span class="sr-only"&gt;, 3 need a check&lt;/span&gt;&lt;/span&gt;
         &lt;/div&gt;
@@ -101,7 +101,7 @@
 </main>
 </div>
 <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
-<script src="../components.js?v=35e11997d3"></script>
-<script src="../assets/site.js?v=35e11997d3"></script>
+<script src="../components.js?v=70abfce3fd"></script>
+<script src="../assets/site.js?v=70abfce3fd"></script>
 </body>
 </html>

@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### One Stat and Stat group (RFC-004, first part)
+- **Stat** absorbs three figure blocks as surfaces: `stat--glass` (was `glass-chip`), `stat--tone` (`status-tile`, with `--caution`, `--danger`, `--success`, `--warning`) and `stat--chart` (`figure-block`). **Stat group** (new) absorbs three layouts: `stat-group--row` (`stat-row`), `--panel` (`figures`, and `--glass` on photos) and `--meters` (`glass-stats`).
+- Screens, docs, the generator, the home page and the example moved over. **Proven pixel by pixel** on 27 pages at 1280 and 390px, and again against the last commit: identical apart from renamed class names in the docs' text. The generator reproduces every page.
+- The old names still work and are deprecated (removed in 2.0). Spec draft: `specs/components/stat.md`.
+- **Not yet:** `stat-card` and the frame-only Widget. They're a redesign of the widget, not a rename, and need a visual review against Style 7 first.
+- **Checker fix:** deprecated class names are now reported only where they are used as classes, never in prose (the label "Stat figures" was tripping the deprecated `figures`). A self-test covers it.
+
 ### One Hero (RFC-003)
 - **`.hero` replaces eight hero blocks**, with one setting each: `hero--photo` (was `hero-photo`), `--band` (`band-hero`), `--split` (`hero-strip`), `--sheet` (`sheet-hero`), `--record` (`record-hero`), `--entity` (`entity-head`), `--row` (`hero-band`) and `--lg` (`hero-panel`). The parts share one set of names: `hero__title`, `hero__overline`, `hero__sub`, `hero__stats`, `hero__foot`… Options and tones follow as `hero--site`, `hero--navy`…
 - All 38 screens, the docs, the generator (`tools/style7.py`), the home page and the example prototype now use the Hero. **Proven pixel by pixel** in Chrome on all 37 pages that show a hero, at 1280 and 390px: identical, apart from renamed class names in the docs' text and one intended correction (the docs' own `.doc p` rule had been widening hero subtitles; they now keep their 46-character line, as in products). The generator reproduces every page exactly.

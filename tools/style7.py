@@ -138,7 +138,7 @@ def avatar_photo(src, name): return f'<span class="avatar"><img src="{IMG}{src}"
 # ── Browse panel pieces (DD-008) ──────────────────────────────────────────
 SP = IMG + 'species/'
 def figures(items, glass=False):
-    return f'<div class="figures{" figures--glass" if glass else ""}">' + ''.join(f'<div><b>{esc(v)}</b><small>{esc(t)}</small></div>' for v, t in items) + '</div>'
+    return f'<div class="stat-group stat-group--panel{" stat-group--glass" if glass else ""}">' + ''.join(f'<div><b>{esc(v)}</b><small>{esc(t)}</small></div>' for v, t in items) + '</div>'
 def contact_pill(name, glass=False):
     btn = 'icon-btn icon-btn--sm' + (' icon-btn--on-strong' if glass else ' icon-btn--ghost')
     return (f'<span class="contact contact--pill{" contact--glass" if glass else ""}">{I("user")}<b>{esc(name)}</b><span class="contact__end">'
@@ -305,7 +305,7 @@ pharmacy_home_main = (
     + list_card('Recent requests', ''.join(item(f'<span class="rec__icon">{I("send")}</span>', n, m, None, status(s, k), False) for n, m, s, k in [('Meloxivet, Ivermec', 'Dr. Neeta Rao · Bengal tiger · 10:40', 'New', 'info'), ('Enrofloxacin', 'Dr. Kunal Singh · Sloth bear · 10:05', 'New', 'info'), ('Ringer lactate × 2', 'Dr. Meera Iyer · Chital · 9:30', 'Dispensed', 'success')]))
     + '</div>'
     + f'<section class="list-card"><div class="list-card__head"><b>Received medicines</b>{seg(["Value", "Receipts"], label="Measure", xs=True)}</div>'
-      f'<div class="chart-card"><div class="figure-block"><b>₹62,500</b><small>worth of medicines received in 12 months</small><span class="tag tag--soft">Busiest month · Oct 2026</span></div>'
+      f'<div class="chart-card"><div class="stat stat--chart"><b>₹62,500</b><small>worth of medicines received in 12 months</small><span class="tag tag--soft">Busiest month · Oct 2026</span></div>'
       + colchart(PH_VALUES, PH_MONTHS, ['₹50k', '₹25k', '₹0'], {10: '₹38,000', 11: '₹14,600'}) + '</div></section>')
 pharmacy_home_side = (f'<div class="btn-split"><button class="btn btn--secondary-solid" type="button">{I("plus")}Add to pharmacy</button>'
                       f'<span class="pop-anchor"><button class="btn btn--secondary-solid" type="button" aria-label="More ways to add" aria-haspopup="menu" aria-expanded="false" data-popover="ph-add">{I("chevron-down")}</button>'
@@ -332,7 +332,7 @@ med_split = (
     + f'<article class="widget widget--photo"><img class="widget__img" src="{B}fur.webp" alt=""><div class="widget__head"><span class="widget__icon">{I("clipboard")}</span><span class="widget__title"><b>Hospital</b></span><a class="widget__go" href="#" aria-label="Open Hospital">{I("arrow-up-right")}</a></div><span class="widget__spacer"></span><b class="widget__figure">41</b><span class="widget__caption">Under care now · 29 ours · 12 from outside</span></article>'
     + '<div><div class="list-card__head"><b>Critical now</b><span class="t-small" style="--c:0">5 patients</span></div>'
     + ''.join(item(media(img, None), n, m, None, status(bed, 'danger'), False) for img, n, m, bed in [('tiger-coat.webp', 'Bengal tiger · Dheera', 'Post-op day 2 · laparotomy', 'ICU 2'), ('fur.webp', 'Sloth bear · Balu', 'Respiratory distress', 'Room 114'), ('giraffe.webp', 'Indian leopard · Veer', 'Bite wounds · septic', 'ICU 1')])
-    + '</div><div class="split-card__tiles"><div class="status-tile status-tile--danger"><small>Emergencies incoming</small><b>2</b><span>Waiting to be admitted</span></div><div class="status-tile status-tile--caution"><small>Prescriptions due today</small><b>98</b><span>30 overdue</span></div></div></section>')
+    + '</div><div class="split-card__tiles"><div class="stat stat--tone stat--danger"><small>Emergencies incoming</small><b>2</b><span>Waiting to be admitted</span></div><div class="stat stat--tone stat--caution"><small>Prescriptions due today</small><b>98</b><span>30 overdue</span></div></div></section>')
 focus = (f'<section class="card board__full"><div class="card__head"><span class="tile-icon" style="--c:var(--hue-amber-ink)">{I("zap")}</span><div><b class="card__title">Focus hub</b><span class="card__meta">Your recents and saved work</span></div>'
          f'<div class="icon-tabs" role="tablist" aria-label="Focus hub"><button type="button" role="tab" aria-selected="true" aria-label="Recents">{I("clock")}<span>Recents <i class="count">6</i></span></button><button type="button" role="tab" aria-selected="false" aria-label="Favourites">{I("heart")}<span>Favourites</span></button><button type="button" role="tab" aria-selected="false" aria-label="Bookmarks">{I("tag")}<span>Bookmarks</span></button><button type="button" role="tab" aria-selected="false" aria-label="Folders">{I("file")}<span>Folders</span></button></div></div><div class="photo-strip">'
          + ''.join(f'<a class="photo-tile" href="#"><img src="{B}{img}" alt=""><span class="{sexcls(s)}">{s}</span><span class="photo-tile__text"><b>{a}</b><small>{n}</small></span></a>' for img, s, a, n in [('giraffe.webp', 'F', 'AAID:190317', 'Slate Pangolin'), ('plumage.webp', 'UD', 'AAID:143944', 'Glacial Egret'), ('tiger-coat.webp', 'UD', 'AAID:172277', 'Russet Whipsnake'), ('fur.webp', 'F', 'AAID:169095', 'Marbled Phantom Saki')])
@@ -411,7 +411,7 @@ agenda = '<div class="agenda">' + ''.join(f'<div class="agenda__row"><span class
 hospital_main = (
     '<div class="board">'
     + f'<article class="widget widget--photo widget--hero board__wide"><img class="widget__img" src="{B}fur.webp" alt=""><div class="widget__head"><span class="tag tag--glass">Under care now · all hospitals</span><span class="widget__spacer"></span><a class="widget__go" href="#" aria-label="Open patients">{I("arrow-up-right")}</a></div><span class="widget__spacer"></span><b class="widget__figure">41</b><span class="widget__caption">animals · 3 admitted, 38 outpatients</span>'
-      '<div class="widget__chips"><div class="glass-chip"><b>29</b><small>Our collection</small></div><div class="glass-chip"><b>12</b><small>From outside</small></div></div></article>'
+      '<div class="widget__chips"><div class="stat stat--glass"><b>29</b><small>Our collection</small></div><div class="stat stat--glass"><b>12</b><small>From outside</small></div></div></article>'
     + widget('', 'alert', 'Critical', '5', '3 admitted · 2 incoming', pill='Needs constant attention', dot='danger')
     + widget('', 'medicine', 'Prescriptions due', '98', 'doses still to give today', pill='30 overdue', dot='caution')
     + widget('mint', 'arrow-up-right', 'Discharged', '15', 'went home today')
@@ -632,12 +632,12 @@ lc_demo = ('<div class="board board--2">'
            + list_card('Ending soon on the home screen', ''.join(f'<a class="item" href="#"><span class="item__body"><b>{t}</b><span>Until {u}</span></span><span class="item__end"><b class="{"is-soon" if d == "1d" else ""}">{d}</b>left</span>{I("chevron-right")}</a>' for t, u, d in [('Heavy rain alert', '12 Nov 2026', '1d'), ('Fire drill on Thursday', '13 Nov 2026', '2d')]))
            + list_card('Latest', ''.join(item(f'<span class="rec__icon">{I("megaphone")}</span>', t, m, None, f'<span class="meta-count">{I("heart")}{n}</span>') for t, m, n in [('New vet duty roster', 'Prajwal Shetty · 2 d ago', '9'), ('Fire drill on Thursday', 'Prajwal Shetty · 6 d ago', '12')]))
            + '</div>'
-           + f'<section class="list-card"><div class="list-card__head"><b>Received medicines</b>{seg(["Value", "Receipts"], label="Measure", xs=True)}</div><div class="chart-card"><div class="figure-block"><b>₹62,500</b><small>worth of medicines received in 12 months</small><span class="tag tag--soft">Busiest month · Oct 2026</span></div>{colchart(PH_VALUES, PH_MONTHS, ["₹50k", "₹25k", "₹0"], {10: "₹38,000", 11: "₹14,600"})}</div></section>'
+           + f'<section class="list-card"><div class="list-card__head"><b>Received medicines</b>{seg(["Value", "Receipts"], label="Measure", xs=True)}</div><div class="chart-card"><div class="stat stat--chart"><b>₹62,500</b><small>worth of medicines received in 12 months</small><span class="tag tag--soft">Busiest month · Oct 2026</span></div>{colchart(PH_VALUES, PH_MONTHS, ["₹50k", "₹25k", "₹0"], {10: "₹38,000", 11: "₹14,600"})}</div></section>'
            + list_card('Collections', thumbs([('macaw-blue.webp', 'Sarus crane'), ('tiger-coat.webp', 'Star tortoise'), ('plumage.webp', 'Hill myna')], 9), link='New species'))
 write_doc('lists-and-charts', {'title': 'Lists and charts', 'group': 'Stat cards', 'intro': 'Cards that list and chart: attention rows with actions, ranks with a subtitle, count-downs, reactions, a column chart with an axis and a figure, and photo thumbnails.', 'icon': 'bar-chart', 'hue': 'amber'},
           doc('lc-demo', 'Lists and charts', 'Each list sits in a <code>.list-card</code> with a head and a View all link. The <b>column chart</b> has a value axis, month labels and value labels on the bars that matter; it is a single colour, because it shows one measure.', lc_demo),
           usage('lc-usage', 'Lists and charts', ['Give attention rows one clear action each (Admit, Review, Book).', 'Label only the bars people need to read.'], ['Use a colour per bar in a single-measure chart.', 'Show more than six rows before View all.']),
-          code('lc-code', 'Lists and charts', ['.list-card', '.attn', '.rank', '.rank__label', '.meter', '.item__end .is-soon', '.meta-count', '.colchart', '.colchart__axis', '.colchart__plot', '.colchart__labels', '.figure-block', '.chart-card', '.thumbs', '.thumbs__more'],
+          code('lc-code', 'Lists and charts', ['.list-card', '.attn', '.rank', '.rank__label', '.meter', '.item__end .is-soon', '.meta-count', '.colchart', '.colchart__axis', '.colchart__plot', '.colchart__labels', '.stat--chart', '.chart-card', '.thumbs', '.thumbs__more'],
                colchart([3, 8, 5], ['Sep', 'Oct', 'Nov'], ['10', '5', '0'], {1: '8'})))
 
 # 4. Role homes and heroes (Pattern components)
@@ -682,7 +682,7 @@ def band_hero(tone, overline, figure, caption, slot='', cls='board__wide'):
 def banner_hero(img, overline, title, sub, chips, cls='board__full'):
     return (f'<section class="hero hero--photo hero--banner {cls}"><img class="hero__img" src="{B}{img}" alt=""><div><span class="tag tag--glass">{esc(overline)}</span>'
             f'<h2 class="hero__title">{esc(title)}</h2><p class="hero__sub">{esc(sub)}</p></div>'
-            '<div class="widget__chips">' + ''.join(f'<div class="glass-chip"><b>{v}</b><small>{esc(t)}</small></div>' for v, t in chips) + '</div></section>')
+            '<div class="widget__chips">' + ''.join(f'<div class="stat stat--glass"><b>{v}</b><small>{esc(t)}</small></div>' for v, t in chips) + '</div></section>')
 
 def glass_btn(text, toast=None, bright=False, icon='arrow-right'):
     t = f' data-toast="{esc(toast)}"' if toast else ''
@@ -1252,7 +1252,7 @@ def contact(ini, hue, label, name, on_strong=False, chat=True):
 def med_item(name, sub, qty):
     return f'<div class="item"><span class="item__media">{tile("medicine", "teal")}</span><span class="item__body"><b>{esc(name)}</b><span>{esc(sub)}</span></span><span class="item__end"><small>Qty</small><b>{qty}</b></span></div>'
 def dispense_sheet(sid, did, when, frm, meds, units, by, to, for_animal, items):
-    body = (f'<div class="hero hero--sheet"><small>From</small><b>{esc(frm)}</b><div class="glass-stats"><div class="glass-stat"><b>{meds}</b><small>medicine{"s" if meds != 1 else ""}</small></div><div class="glass-stat"><b>{units}</b><small>total quantity</small></div></div>'
+    body = (f'<div class="hero hero--sheet"><small>From</small><b>{esc(frm)}</b><div class="stat-group stat-group--meters"><div class="glass-stat"><b>{meds}</b><small>medicine{"s" if meds != 1 else ""}</small></div><div class="glass-stat"><b>{units}</b><small>total quantity</small></div></div>'
             + contact(by[0], by[1], 'Dispensed by', by[2], on_strong=True) + '</div>'
             + contact(to[0], to[1], 'Dispensed to', to[2])
             + (f'<div class="contact">{tile("paw", "amber")}<div><small>Dispensed for</small><b>{esc(for_animal)}</b></div></div>' if for_animal else f'<div class="contact">{tile("paw", "green")}<div><small>Dispensed for</small><b>No animal linked</b></div></div>')
@@ -1284,7 +1284,7 @@ write_doc('record-detail', {'title': 'Record detail', 'group': 'Pattern componen
           + doc('rd-tabs', 'Tabbed tables', 'Tabs with counts switch between the parts of a record (<code>data-tabs</code>): the requested medicines with tags, a note and shipped progress, and the shipments with vehicle and driver.', frame(detail_tabs('rd-doc', 'Requested items', 3, ITEMS_TABLE, 'Shipments', 2, SHIP_TABLE)))
           + doc('rd-sheet', 'Detail side sheet', 'Open both. The <b>hero card</b> (green gradient) says where it came from, with glass figures and the person who handed it out. <b>Contact rows</b> carry call and chat buttons. The animal it was for, or <b>No animal linked</b>. Then the items with their quantities, and two actions at the foot.', rd_sheets, canvas=False),
           usage('rd-usage', 'Record detail', ['Open a page for records people work on; a side sheet for records people check.', 'Keep at most two actions in the head or the foot.'], ['Repeat the status in the facts.', 'Edit in the detail: open a form.']),
-          code('rd-code', 'Record detail', ['.detail-head', '.detail-head__back', '.detail-head__title', '.detail-head__end', '.detail-facts', '.detail-facts__lead', '[data-tabs]', '.detail-tabs', '.table__name', '.table__note', '.table__progress', '.hero--sheet', '.glass-stats', '.contact', '.contact--selected', '.contact__end', '.sheet-items', '.drawer__foot--split'],
+          code('rd-code', 'Record detail', ['.detail-head', '.detail-head__back', '.detail-head__title', '.detail-head__end', '.detail-facts', '.detail-facts__lead', '[data-tabs]', '.detail-tabs', '.table__name', '.table__note', '.table__progress', '.hero--sheet', '.stat-group--meters', '.contact', '.contact--selected', '.contact__end', '.sheet-items', '.drawer__foot--split'],
                '<div class="detail-head">…</div>\n<div class="detail-facts"><div class="detail-facts__lead"><small>Requested to</small><b>Central pharmacy</b></div>…</div>'))
 add_link('Pattern components', 'record-detail.html', 'Record detail', 'module-bar.html')
 
@@ -1409,9 +1409,9 @@ write_doc('browse-panel', {'title': 'Browse panel', 'group': 'Pattern components
           doc('bp-demo', 'Browse panel', 'The <b>list pane</b> holds the sections with a photo (or a tile), their enclosures and a count; the chosen one is outlined (<code>row is-selected</code>). The <b>main pane</b> has the section\'s title and figures, the <b>person in charge</b>, a search, the <b>enclosure cards</b> and a foot with how many are shown and a View all button. Below 840px the panes stack.',
               frame(browse(SECTIONS, 15, 'Aviary section', '52 enclosures · 8,670 animals · 25 species', 'Ravi Kumar', [enclosure_card(*a) for a in AVIARIES], 12, 52)))
           + doc('bp-cards', 'Enclosure cards', 'A variant of the card (<code>card--enclosure</code>): the name and a chevron, the <b>species</b> as overlapping photos, the animals and species counts, and a <b>status pill</b> when something needs doing (Inspection due, 1 under treatment). The whole card is a link that opens the enclosure.', bp_cards, canvas=False)
-          + doc('bp-figures', 'Figures panel and compact contact', 'The <b>figures panel</b> (<code>figures</code>) sets two to four figures in one panel with dividers; a figure can be a name (Ravi, Keeper). On a photo use <code>figures--glass</code>; <code>record-hero__stats</code> is an alias of it, kept for existing record heroes. The <b>compact contact</b> (<code>contact--pill</code>, <code>contact--glass</code> on photos) is the person in charge with call and chat; each button names the person.', bp_fig, canvas=False),
+          + doc('bp-figures', 'Figures panel and compact contact', 'The <b>figures panel</b> (<code>figures</code>) sets two to four figures in one panel with dividers; a figure can be a name (Ravi, Keeper). On a photo use <code>stat-group--glass</code>; <code>record-hero__stats</code> is an alias of it, kept for existing record heroes. The <b>compact contact</b> (<code>contact--pill</code>, <code>contact--glass</code> on photos) is the person in charge with call and chat; each button names the person.', bp_fig, canvas=False),
           usage('bp-usage', 'Browse panel', ['Show the chosen section in the list and in the main pane title.', 'Say how many are shown and offer View all.'], ['Put more than four figures in one panel.', 'Use colour alone for a status: the pill has words.']),
-          code('bp-code', 'Browse panel', ['.browse', '.browse__list', '.browse__thumb', '.browse__count', '.browse__main', '.browse__head', '.browse__grid', '.browse__foot', '.card--enclosure', '.card__figure', '.figures', '.figures--glass', '.record-hero__stats (alias)', '.contact--pill', '.contact--glass'],
+          code('bp-code', 'Browse panel', ['.browse', '.browse__list', '.browse__thumb', '.browse__count', '.browse__main', '.browse__head', '.browse__grid', '.browse__foot', '.card--enclosure', '.card__figure', '.stat-group--panel', '.stat-group--glass', '.record-hero__stats (alias)', '.contact--pill', '.contact--glass'],
                enclosure_card(*AVIARIES[2])))
 
 # ═══ Housing · site: the site overview with the browse panel and the enclosure sheet (DD-008) ═══
@@ -1697,7 +1697,7 @@ tc_demo = ('<div class="board board--2">'
                     extra='<div class="trend" style="--n:14" aria-hidden="true">' + ''.join(f'<i{TODAY if k == 13 else ""} style="--v:{v}"></i>' for k, v in enumerate(egg_trend)) + '</div>')
            + '</div>'
            + f'<section class="hero hero--split"><img class="hero__img" src="{B}fur.webp" alt=""><div class="hero__text"><span class="t-overline">Hero strip</span><h2 class="hero__title">Today\'s egg collection: <em>0 eggs</em></h2><p>A photo beside a deep band with one headline.</p></div></section>'
-           + f'<section class="hero hero--photo"><img class="hero__img" src="{IMG}leopard.webp" alt=""><div><span class="tag tag--glass">{I("paw")}Glass stats with meters</span><h2 class="hero__title">26,214</h2><p class="hero__sub">animals on record</p></div><div class="glass-stats">'
+           + f'<section class="hero hero--photo"><img class="hero__img" src="{IMG}leopard.webp" alt=""><div><span class="tag tag--glass">{I("paw")}Glass stats with meters</span><h2 class="hero__title">26,214</h2><p class="hero__sub">animals on record</p></div><div class="stat-group stat-group--meters">'
            + ''.join(f'<div class="glass-stat"><small><i style="--dot:var(--hue-{h})"></i>{t}</small><b>{v}<span>{p}%</span></b><span class="meter" style="--v:{int(p) / 100};--bar:var(--hue-{h})"><i></i></span></div>' for t, v, p, h in [('Male', '9,804', '37', 'teal'), ('Female', '10,197', '39', 'coral'), ('Undetermined', '4,614', '18', 'green')])
            + '</div></section>')
 write_doc('timelines-and-charts', {'title': 'Timelines and charts', 'group': 'Stat cards', 'intro': 'The activity timeline, the donut with its legend, the 14-day trend, the hero strip and glass stats with meters.', 'icon': 'trend', 'hue': 'violet'},
@@ -1706,7 +1706,7 @@ write_doc('timelines-and-charts', {'title': 'Timelines and charts', 'group': 'St
               + hero_site('tiger.webp', 'All sites', 'Site', 'Adirampattinam', 'Kunal Singh', 'Aggressive', [('35', 'Species'), ('9,044', 'Animals'), ('15', 'Sections'), ('104', 'Enclosures')]), canvas=False)
           + doc('tc-demo', 'Timelines, charts and heroes', 'The <b>activity timeline</b> joins events with a line. The <b>donut</b> draws segments with strokes in status colours, because the segments are states. The <b>trend</b> shows slim columns with today outlined. The <b>hero strip</b> and <b>glass stats</b> head module homes.', tc_demo),
           usage('tc-usage', 'Timelines and charts', ['Use status colours in a donut only when the segments are states.', 'Outline today in a trend: it is not over yet.'], ['Show more than five donut segments.', 'Use a donut for a single figure.']),
-          code('tc-code', 'Timelines and charts', ['.activity', '.donut', '.donut__chart', '.legend', '.trend', '.trend-axis', '.hero--split', '.hero__img', '.hero__text', '.hero__title', '.glass-stats', '.glass-stat', '.meter'],
+          code('tc-code', 'Timelines and charts', ['.activity', '.donut', '.donut__chart', '.legend', '.trend', '.trend-axis', '.hero--split', '.hero__img', '.hero__text', '.hero__title', '.stat-group--meters', '.glass-stat', '.meter'],
                '<ul class="activity"><li><span class="tile-icon">…</span><div><b>Event</b><small>When · where</small></div></li></ul>'))
 
 add_link('Pattern components', 'widget-board.html', 'Widget board', 'role-homes.html')

@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const node = (...a) => { try { return { code: 0, out: execFileSync('node', a, { cwd: ROOT, stdio: 'pipe' }).toString() }; } catch (e) { return { code: e.status, out: e.stdout.toString() + e.stderr.toString() }; } };
@@ -169,6 +170,14 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
 }
 // Docs-site helpers (device frames, demo cells) stay in assets/site.css, out of the product stylesheet.
 ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')), 'components.css has no docs-site helpers (.device*, .demo-*)');
+// Deprecated classes are reported where they are used as classes, never in prose ("Stat figures").
+{
+  const tmp = path.join(os.tmpdir(), `antz-dep-${process.pid}.html`);
+  fs.writeFileSync(tmp, '<p>Stat figures and glass chips</p>\n<div class="card figures">x</div>\n<style>.glass-chip { color: inherit; }</style>\n');
+  const r = JSON.parse(node('tools/check.mjs', '--json', tmp).out); fs.unlinkSync(tmp);
+  const lines = r.findings.filter((f) => f.rule === 'ANTZ-DEP-01').map((f) => f.line).sort();
+  ok(lines.join() === '2,3', 'deprecated classes are flagged in class attributes and selectors, not in prose');
+}
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

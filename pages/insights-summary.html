@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../tokens.css?v=35e11997d3">
-<link rel="stylesheet" href="../components.css?v=35e11997d3">
-<link rel="stylesheet" href="../assets/site.css?v=35e11997d3">
+<link rel="stylesheet" href="../tokens.css?v=70abfce3fd">
+<link rel="stylesheet" href="../components.css?v=70abfce3fd">
+<link rel="stylesheet" href="../assets/site.css?v=70abfce3fd">
 </head>
 <body data-page="insights-summary">
 <a class="skip" href="#main">Skip to content</a>
@@ -30,17 +30,17 @@
           <div class="stat-card">
             <div class="stat-card__hero">
               <div class="card__head"><span class="tile-icon"><svg class="icon"><use href="#i-trend"/></svg></span><span><b class="card__title">Insights</b><span class="card__meta">Updated today, 7:00 am</span></span></div>
-              <div class="stat-row"><div class="stat stat--hero"><span class="stat__value">10.7K</span><span class="stat__label">Animals</span></div><div class="stat stat--hero"><span class="stat__value">412</span><span class="stat__label">Species</span></div></div>
+              <div class="stat-group stat-group--row"><div class="stat stat--hero"><span class="stat__value">10.7K</span><span class="stat__label">Animals</span></div><div class="stat stat--hero"><span class="stat__value">412</span><span class="stat__label">Species</span></div></div>
             </div>
             <div class="stat-card__body">
               <div class="stat-card__bar"><span>Last 6 months</span><button class="icon-btn icon-btn--ghost icon-btn--sm" type="button" aria-label="Change period"><svg class="icon"><use href="#i-filter"/></svg></button></div>
-              <div class="stat-row"><div class="stat stat--lg"><span class="stat__value">210</span><span class="stat__label">Accessions</span></div><div class="stat stat--lg"><span class="stat__value">75</span><span class="stat__label">Births</span></div></div>
+              <div class="stat-group stat-group--row"><div class="stat stat--lg"><span class="stat__value">210</span><span class="stat__label">Accessions</span></div><div class="stat stat--lg"><span class="stat__value">75</span><span class="stat__label">Births</span></div></div>
             </div>
           </div>
           <div class="stat-card">
             <div class="stat-card__hero">
               <div class="card__head"><span class="tile-icon"><svg class="icon"><use href="#i-trend"/></svg></span><span><b class="card__title">Housing</b><span class="card__meta">Updated today, 7:00 am</span></span></div>
-              <div class="stat-row stat-row--center"><div class="stat stat--lg"><span class="stat__value">658</span><span class="stat__label">Animals</span></div><div class="stat stat--lg"><span class="stat__value">80</span><span class="stat__label">Species</span></div><div class="stat stat--lg"><span class="stat__value">319</span><span class="stat__label">Enclosures</span></div></div>
+              <div class="stat-group stat-group--row stat-group--center"><div class="stat stat--lg"><span class="stat__value">658</span><span class="stat__label">Animals</span></div><div class="stat stat--lg"><span class="stat__value">80</span><span class="stat__label">Species</span></div><div class="stat stat--lg"><span class="stat__value">319</span><span class="stat__label">Enclosures</span></div></div>
             </div>
           </div>
         </div>
@@ -48,13 +48,13 @@
       </div></section><section class="tab-panel" id="panel-usage" data-tab="usage" role="tabpanel" aria-labelledby="tab-usage" hidden><div class="doc" id="s-summary-usage"><h3>Insights summary</h3><div class="dd">
           <div class="do"><b><svg class="icon icon--sm"><use href="#i-check"/></svg>Do</b><ul><li>Use one summary at the top of a screen.</li><li>Use highlight figures only on the green fill.</li></ul></div>
           <div class="dont"><b><svg class="icon icon--sm"><use href="#i-x"/></svg>Don't</b><ul><li>Put highlight or brand-green text on white.</li><li>Put more than three figures in the hero.</li></ul><div class="eg"><span class="t-overline">Wrong</span><span class="t-title-md" style="color:var(--color-accent-bright)">658</span></div></div>
-        </div></div></section><section class="tab-panel" id="panel-code" data-tab="code" role="tabpanel" aria-labelledby="tab-code" hidden><div class="doc" id="s-summary-code"><h3>Insights summary</h3><h4>Classes</h4><div class="chips"><code>.stat-card</code><code>.stat-card__hero</code><code>.card__head</code><code>.tile-icon</code><code>.icon</code><code>.card__title</code><code>.card__meta</code><code>.stat-row</code><code>.stat</code><code>.stat--hero</code><code>.stat__value</code><code>.stat__label</code><code>.stat-card__body</code><code>.stat-card__bar</code><code>.icon-btn</code><code>.icon-btn--ghost</code><code>.icon-btn--sm</code><code>.stat--lg</code><code>.stat-row--center</code></div><details class="code" open><summary>Example 1 markup</summary><pre><code>&lt;div class="demo demo--canvas demo--grid"&gt;
+        </div></div></section><section class="tab-panel" id="panel-code" data-tab="code" role="tabpanel" aria-labelledby="tab-code" hidden><div class="doc" id="s-summary-code"><h3>Insights summary</h3><h4>Classes</h4><div class="chips"><code>.stat-card</code><code>.stat-card__hero</code><code>.card__head</code><code>.tile-icon</code><code>.icon</code><code>.card__title</code><code>.card__meta</code><code>.stat-group--row</code><code>.stat</code><code>.stat--hero</code><code>.stat__value</code><code>.stat__label</code><code>.stat-card__body</code><code>.stat-card__bar</code><code>.icon-btn</code><code>.icon-btn--ghost</code><code>.icon-btn--sm</code><code>.stat--lg</code><code>.stat-group--center</code></div><details class="code" open><summary>Example 1 markup</summary><pre><code>&lt;div class="demo demo--canvas demo--grid"&gt;
   &lt;div class="stat-card"&gt;
     &lt;div class="stat-card__hero"&gt;
       &lt;div class="card__head"&gt;
         &lt;span class="tile-icon"&gt;&lt;svg class="icon"&gt;&lt;use href="#i-trend"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;&lt;b class="card__title"&gt;Insights&lt;/b&gt;&lt;span class="card__meta"&gt;Updated today, 7:00 am&lt;/span&gt;&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div class="stat-row"&gt;
+      &lt;div class="stat-group stat-group--row"&gt;
         &lt;div class="stat stat--hero"&gt;
           &lt;span class="stat__value"&gt;10.7K&lt;/span&gt;&lt;span class="stat__label"&gt;Animals&lt;/span&gt;
         &lt;/div&gt;
@@ -70,7 +70,7 @@
           &lt;svg class="icon"&gt;&lt;use href="#i-filter"/&gt;&lt;/svg&gt;
         &lt;/button&gt;
       &lt;/div&gt;
-      &lt;div class="stat-row"&gt;
+      &lt;div class="stat-group stat-group--row"&gt;
         &lt;div class="stat stat--lg"&gt;
           &lt;span class="stat__value"&gt;210&lt;/span&gt;&lt;span class="stat__label"&gt;Accessions&lt;/span&gt;
         &lt;/div&gt;
@@ -85,7 +85,7 @@
       &lt;div class="card__head"&gt;
         &lt;span class="tile-icon"&gt;&lt;svg class="icon"&gt;&lt;use href="#i-trend"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;&lt;b class="card__title"&gt;Housing&lt;/b&gt;&lt;span class="card__meta"&gt;Updated today, 7:00 am&lt;/span&gt;&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div class="stat-row stat-row--center"&gt;
+      &lt;div class="stat-group stat-group--row stat-group--center"&gt;
         &lt;div class="stat stat--lg"&gt;
           &lt;span class="stat__value"&gt;658&lt;/span&gt;&lt;span class="stat__label"&gt;Animals&lt;/span&gt;
         &lt;/div&gt;
@@ -105,7 +105,7 @@
 </main>
 </div>
 <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
-<script src="../components.js?v=35e11997d3"></script>
-<script src="../assets/site.js?v=35e11997d3"></script>
+<script src="../components.js?v=70abfce3fd"></script>
+<script src="../assets/site.js?v=70abfce3fd"></script>
 </body>
 </html>
