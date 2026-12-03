@@ -5,6 +5,7 @@ How the Antz Design System is owned, changed and kept consistent. The docs page 
 | File | What it is |
 | --- | --- |
 | `rules.json` | The rule register: every rule with id, severity, owner and how it is enforced. `tools/check.mjs` reads it. |
+| `components.json` | The component inventory: every block in `components.css` with its level (utility, atom, molecule, organism, template, domain, docs), family, lifecycle status (stable, beta, undocumented, docs-only, deprecated) and planned action. `tools/test.mjs` fails if a block is missing or listed but gone. |
 | `exceptions.json` | Approved deviations, each with files, rules, reason, approver and expiry. |
 | `decisions/` | Decision records (FD = foundational, DD = design, TD = technical). |
 | `rfc/` | Proposals for change. Start from `rfc/TEMPLATE.md`. |

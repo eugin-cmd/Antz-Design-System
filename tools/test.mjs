@@ -135,6 +135,20 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   const hasAll = r.files >= screens.length + 3 && /DEFAULT_TARGETS = \[[^\]]*'examples'/.test(src) && /screen-\.\+\\\.html/.test(src);
   ok(hasAll && r.findings.length === 0 && node('tools/check.mjs').code === 0, `default check covers components, ${screens.length} screens and the example prototype, with 0 findings`);
 }
+// Component inventory: every block in components.css is listed once, with a valid level and status, and nothing listed is gone.
+{
+  const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'governance', 'components.json'), 'utf8'));
+  const css = fs.readFileSync(path.join(ROOT, 'components.css'), 'utf8');
+  const blocks = new Set([...css.matchAll(/^\s*\.([a-z][a-z0-9-]*)/gm)].map((m) => m[1]).filter((b) => !b.includes('--') && !b.includes('__')));
+  const listed = inv.components.map((c) => c.block);
+  const missing = [...blocks].filter((b) => !listed.includes(b));
+  const gone = listed.filter((b) => !blocks.has(b));
+  const dupes = listed.filter((b, i) => listed.indexOf(b) !== i);
+  ok(!missing.length && !gone.length && !dupes.length, `inventory lists every components.css block once (${blocks.size})` + (missing.length ? ` · missing: ${missing.join(', ')}` : '') + (gone.length ? ` · gone: ${gone.join(', ')}` : '') + (dupes.length ? ` · twice: ${dupes.join(', ')}` : ''));
+  const bad = inv.components.filter((c) => !inv.levels.includes(c.level) || !inv.statuses.includes(c.status) || !c.family
+    || (c.spec && !fs.existsSync(path.join(ROOT, c.spec))) || (c.docs && !fs.existsSync(path.join(ROOT, c.docs))) || ((c.status === 'stable') !== !!c.spec));
+  ok(!bad.length, 'inventory entries have a level, family and status; spec and docs links exist; only specified blocks are stable' + (bad.length ? ` · check: ${bad.map((c) => c.block).join(', ')}` : ''));
+}
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

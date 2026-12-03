@@ -4,6 +4,10 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Governance: the component inventory
+- New `governance/components.json`: all 222 blocks in `components.css`, each with its level (30 utilities, 42 atoms, 78 molecules, 50 organisms, 6 templates, 13 domain, 3 docs-only), family, lifecycle status (3 stable, 199 beta, 17 undocumented, 3 docs-only), its spec and docs page, and planned actions (the hero, stat and label consolidations, splitting the widget, moving docs scaffolding).
+- A new test fails when a block is added to the CSS without an inventory entry, or an entry outlives its block.
+
 ### Gates: the default check covers the screens and the example
 - `node tools/check.mjs` with no arguments now scans `components.css`, `components.js`, all 38 reference screens (`pages/screen-*.html`) and the example prototype (`examples/`): 43 files instead of 2. It runs in the pre-commit hook and before every release.
 - Fixed the 3 literal spacings it found in the Task screen (`gap: 8px` → `--space-2`, `6px` → `--space-1-5`). Same size in Chrome, now on tokens.
