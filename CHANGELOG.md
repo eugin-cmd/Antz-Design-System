@@ -4,6 +4,10 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Specs: six drafts for design review
+- Drafts written from the code for the most-used parts: icon button, search field, segmented control, status badge, text field and data table (`specs/components/`). Each follows the template (anatomy, variants, a shared props contract, states, themes, responsive, accessibility, platforms, testing) and ends with open questions for the design team. Linked from the inventory as `spec_draft`.
+- Found while writing them: the live status dot keeps blinking under reduced motion (`--duration-pulse` is not reset); the icon button's colours are not in the contrast gate; text fields use a literal 44px height, so compact density doesn't apply to them.
+
 ### Docs-only styles leave the product stylesheet
 - The docs site's helpers (the demo-frame toast anchor and the demo cells) moved from `components.css` to `assets/site.css`. Checked in Chrome on all 49 pages that use them: unchanged. Half of one rule (`.device__frame { position: relative }`) never applied, because the docs make device frames absolute, so it was dropped.
 - Correction to the maturity assessment: `.shell-host` (the container that app layouts query) and `.widget-styles` (the widget gallery's style picker) are product parts, not docs scaffolding. They stay, and the inventory now says so.

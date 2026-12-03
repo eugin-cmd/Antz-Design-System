@@ -146,7 +146,7 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   const dupes = listed.filter((b, i) => listed.indexOf(b) !== i);
   ok(!missing.length && !gone.length && !dupes.length, `inventory lists every components.css block once (${blocks.size})` + (missing.length ? ` · missing: ${missing.join(', ')}` : '') + (gone.length ? ` · gone: ${gone.join(', ')}` : '') + (dupes.length ? ` · twice: ${dupes.join(', ')}` : ''));
   const bad = inv.components.filter((c) => !inv.levels.includes(c.level) || !inv.statuses.includes(c.status) || !c.family
-    || (c.spec && !fs.existsSync(path.join(ROOT, c.spec))) || (c.docs && !fs.existsSync(path.join(ROOT, c.docs))) || ((c.status === 'stable') !== !!c.spec));
+    || (c.spec && !fs.existsSync(path.join(ROOT, c.spec))) || (c.spec_draft && !fs.existsSync(path.join(ROOT, c.spec_draft))) || (c.docs && !fs.existsSync(path.join(ROOT, c.docs))) || ((c.status === 'stable') !== !!c.spec));
   ok(!bad.length, 'inventory entries have a level, family and status; spec and docs links exist; only specified blocks are stable' + (bad.length ? ` · check: ${bad.map((c) => c.block).join(', ')}` : ''));
 }
 // Spec parity: every .btn--* modifier in components.css is in the button spec's Variants section, and the reverse.
