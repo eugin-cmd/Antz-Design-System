@@ -10,4 +10,6 @@ export { SegmentedControl, type SegmentedControlProps, type SegmentOption } from
 export { StatusBadge, WORKFLOW_STATES, type StatusBadgeProps, type WorkflowState, type StatusKind } from './StatusBadge';
 export { Chip, type ChipProps } from './Chip';
 export { TagChip, type TagChipProps, type TagPriority } from './TagChip';
+export { Hero, type HeroProps, type HeroSetting, type HeroTone, type HeroFigure } from './Hero';
+export { Stat, StatGroup, type StatProps, type StatTone, type StatGroupProps, type StatGroupItem } from './Stat';
 export { cx } from './cx';

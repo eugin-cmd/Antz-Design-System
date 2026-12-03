@@ -81,7 +81,7 @@ The root is a `<section>` labelled by its title. The background image is decorat
 
 ## Platform differences
 - **Web (prototypes):** the classes above.
-- **React:** not yet in `@antz/react` (next set).
+- **React:** `<Hero setting="photo" image=… title=… figures={[…]} />` in `@antz/react` (from the release after 1.2.0-beta.11). It renders the structure each setting's CSS expects; tests compare it with the docs' CSS version for every setting. Band and sheet heroes get a screen-reader-only heading.
 - **React Native:** an `ImageBackground` with a scrim for photo; a `LinearGradient` for band.
 
 ## Usage

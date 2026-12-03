@@ -46,7 +46,8 @@ interface StatGroupProps { setting: 'row' | 'panel' | 'meters'; glass?: boolean;
 Static. A Stat that opens something is wrapped in a link or button.
 
 ## Theme behaviour
-Tone stats use the status pairs; glass stats use the media pairs. Both are in the contrast gate in four modes.
+Tone stats use the status pairs; glass stats use the media pairs. Glass surfaces (`stat--glass`, the glass panel and
+meters) take the text colour of what they sit on, so place them on a photo or a hero, which sets `--color-media-text`. Both are in the contrast gate in four modes.
 
 ## Accessibility
 Figures use tabular numbers. The figure and its label are one element in reading order. Deltas say their direction
@@ -54,7 +55,7 @@ Figures use tabular numbers. The figure and its label are one element in reading
 
 ## Platform differences
 - **Web (prototypes):** the classes above.
-- **React:** not yet in `@antz/react`.
+- **React:** `<Stat value=… label=… surface=… />` and `<StatGroup setting=… items=… />` in `@antz/react` (from the release after 1.2.0-beta.11), tested against the docs' CSS versions.
 - **React Native:** a `View` with two `Text`s; `fontVariant: ['tabular-nums']`.
 
 ## Notes on the migration

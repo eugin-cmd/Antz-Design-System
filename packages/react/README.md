@@ -34,6 +34,8 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `StatusBadge`, `WORKFLOW_STATES` | `specs/components/status-badge.md` (draft), RFC-006 workflow states |
 | `Chip` | RFC-005 |
 | `TagChip` | DD-009 |
+| `Hero` | `specs/components/hero.md` (draft), RFC-003: eight settings |
+| `Stat`, `StatGroup` | `specs/components/stat.md` (draft), RFC-004 |
 | `Icon` | The system's UI icon set, drawn inline (no sprite) |
 
 ## Working on it

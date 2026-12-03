@@ -10,6 +10,7 @@ test('button: clicks, primary colours, disabled and loading', async ({ page: tab
   const approve = tab.getByRole('button', { name: 'Approve' });
   await approve.click(); await approve.click();
   await expect(tab.getByTestId('clicks')).toHaveText('2');
+  await tab.mouse.move(0, 0); // off the button, so the resting colour is read, not the hover colour
   await expect(approve).toHaveCSS('background-color', rgb(token('--color-accent')));
   await expect(tab.getByRole('button', { name: 'Disabled' })).toBeDisabled();
   const save = tab.getByTestId('save');

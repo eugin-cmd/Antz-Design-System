@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, type WorkflowState } from '../src';
+
+const IMG = '../../../assets/img/';
 
 function Mode() {
   const [m, setM] = useState<'light' | 'dark' | 'hc'>('light');
@@ -113,6 +115,49 @@ function App() {
             <Chip icon="plug" variant="outline" selected={false}>Integrations</Chip>
             <Chip disabled>Devices</Chip>
           </div></div>
+        </section>
+
+
+        <section id="hero"><h2>Hero</h2><p className="pg-lead">One Hero, eight settings (RFC-003). Each example uses the same content as its docs page.</p>
+          <div className="pg-panel">
+            <div className="shell-host" data-hero="photo"><Hero setting="photo" image={IMG + 'banners/fur.webp'} title="Every species, every site" subtitle="Track every animal across all your sites"
+              overline={<span className="tag tag--glass"><Icon name="paw" />Species management</span>}
+              figures={[{ value: '2,411', label: 'Species', icon: 'paw' }, { value: '110,020', label: 'Animals', icon: 'paw' }, { value: '9', label: 'Sites', icon: 'pin' }]} /></div>
+            <div className="shell-host" data-hero="foot"><Hero setting="photo" variant="foot" image={IMG + 'banners/elephant.webp'} overline="All sites" title="All site insights" spread
+              figures={[{ value: '341', label: 'Sites' }, { value: '781', label: 'Sections' }, { value: '2,171', label: 'Enclosures' }, { value: '26,214', label: 'Animals' }]}
+              foot={{ icon: 'grid', text: '8 clusters', link: { label: 'View all sites', href: '#' } }} /></div>
+            <div className="shell-host" data-hero="banner"><Hero setting="photo" variant="banner" image={IMG + 'banners/tiger.webp'} title="Care for every animal, every day." subtitle="Live counts across all 10 sites"
+              overline={<span className="tag tag--glass">Medical · animal health</span>}>
+              <div className="widget__chips"><Stat surface="glass" value="2,904" label="Animals sick" /><Stat surface="glass" value="160" label="Species" /></div></Hero></div>
+            <div className="shell-host" data-hero="app"><Hero setting="photo" variant="app" image={IMG + 'banners/tiger.webp'} back={{ label: 'Animals', href: '#' }} barEnd={<IconButton icon="more" label="More" />}
+              overline="AAID 000482 · Male · 4 years" title="Sheru" subtitle="Bengal tiger · Tiger enclosure 2">
+              <div className="tag-strip"><Icon name="tag" /><TagChip label="Aggressive" priority="critical" /><TagChip label="In transit" isPrivate priority="high" /></div></Hero></div>
+            <div className="shell-host" data-hero="band"><Hero setting="band" tone="navy" title="Necropsy queue" overline="Waiting for necropsy · all centres" open={{ label: 'Open', href: '#' }}
+              figure={{ value: '67', caption: 'carcasses received · 27 high priority' }}
+              actions={<button type="button" className="glass-btn">Start the next one<Icon name="arrow-right" /></button>} /></div>
+            <div className="shell-host" data-hero="split"><Hero setting="split" image={IMG + 'banners/giraffe.webp'} overline="Today · 24 Nov 2026" title={<>Today's egg collection: <em>0 eggs</em></>} subtitle="Collected at Adirampattinam so far today" /></div>
+            <div className="shell-host" data-hero="record"><Hero setting="record" titleAs="h3" overline="From" title="Adirampattinam central pharmacy" figures={[{ value: '1', label: 'medicines' }, { value: '1', label: 'total quantity' }]} /></div>
+            <div className="shell-host" data-hero="entity"><Hero setting="entity" titleAs="h4" icon="paw" title="Indian Leopard" subtitle="Panthera pardus fusca" meta="Taxonomy ID: 63258"
+              figures={[{ value: '31', label: 'Animals held' }, { value: '6', label: 'Sites' }, { value: '4', label: 'Diets' }]}
+              actions={<><Button variant="ghost" size="sm" icon="image">Photos</Button><Button variant="ghost" size="sm" icon="history">Diet history</Button></>} /></div>
+            <div className="shell-host" data-hero="row"><Hero setting="row" titleAs="h4" className="wash wash--primary" overline="Good morning" title="Every species, every site" subtitle="Animal management across 9 sites"
+              figures={[{ value: '2,411', label: 'Species' }, { value: '110,020', label: 'Animals' }, { value: '9', label: 'Sites' }]} /></div>
+            <div className="shell-host" data-hero="lg"><Hero setting="lg" icon="medicine" title="Your pharmacy today" subtitle="Your shelf, your counter and your requests to Central."
+              figures={[{ value: '2', label: 'Expired medicines', icon: 'alert', danger: true }, { value: '12', label: 'Requests from doctors', icon: 'send' }, { value: '4', label: 'Medicines received', icon: 'package' }]} /></div>
+          </div>
+        </section>
+
+        <section id="stat"><h2>Stat and Stat group</h2><p className="pg-lead">One figure component and three layouts (RFC-004).</p>
+          <div className="pg-panel">
+            <div className="pg-row" data-stat="plain"><Stat value="658" label="across 4 sites" /><Stat size="lg" value="210" label="Accessions" /></div>
+            <div className="pg-row" data-stat="tone"><Stat surface="tone" tone="danger" label="Emergencies incoming" value="2" caption="Waiting to be admitted" /><Stat surface="tone" tone="caution" label="Prescriptions due" value="7" caption="Before 6 pm" /></div>
+            <div className="pg-row" data-stat="chart"><Stat surface="chart" value="₹62,500" label="worth of medicines received in 12 months"><span className="tag tag--soft">Busiest month · Oct 2026</span></Stat></div>
+            <div data-stat="row"><StatGroup setting="row" boxed center wash="primary"><Stat accent value="24" label="Births" /><Stat accent value="6" label="Transfers" /><Stat accent value="1" label="Deaths" /></StatGroup></div>
+            <div data-stat="panel"><StatGroup setting="panel" items={[{ value: '100', label: 'Animals' }, { value: '1', label: 'Species' }, { value: 'Ravi', label: 'Keeper' }]} /></div>
+            <div className="pg-band" data-stat="glass"><div className="pg-row"><Stat surface="glass" value="29" label="Our collection" /></div>
+              <StatGroup setting="panel" glass items={[{ value: '35', label: 'Species' }, { value: '9,044', label: 'Animals' }, { value: '15', label: 'Sections' }, { value: '104', label: 'Enclosures' }]} />
+              <StatGroup setting="meters" items={[{ value: '2', label: 'medicines' }, { value: '5', label: 'total quantity' }]} /></div>
+          </div>
         </section>
 
         <section id="tag-chip"><h2>Tag chip</h2>

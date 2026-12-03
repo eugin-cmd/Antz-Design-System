@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### React: Hero, Stat and StatGroup
+- `Hero` with all eight settings (photo with its site, foot, banner and app options; band with the module tones; split, sheet, record, entity, row, large), `Stat` (plain, glass, tone, chart; large and hero sizes) and `StatGroup` (row, panel, meters). One `setting` prop picks the structure each setting's CSS expects; overline, title, subtitle, figures and actions are the same props everywhere, and `children` takes extras (a tag strip, a contact, a period picker).
+- **Proven against the CSS:** for every Hero setting and every Stat variant, a browser test compares the React output with the docs' CSS version: the same Hero and Stat structure element by element, and the same colours, radius and layout. Band and sheet heroes get a screen-reader-only heading, so every hero has an accessible name. 20 new browser tests (95 in all).
+- They reach developers with the next release (the package version follows the system's).
+
 ### React components on GitHub Packages (TD-005)
 - `packages/react` publishes as **`@eugin-cmd/antz-react`** to GitHub Packages (apps import it as `@antz/react` through an npm alias), always at the system's version. It now ships `tokens.css` and `components.css` (copied at build time, with type declarations), so one install gives a product the components and their styles.
 - **GitHub Actions** (`.github/workflows/publish-react.yml`) publishes it on every release tag, after the system's gates, using GitHub's own token: no personal tokens stored. It can also be run by hand from the Actions tab, and skips a version that is already published.
