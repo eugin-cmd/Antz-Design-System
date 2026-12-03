@@ -1,0 +1,12 @@
+{
+  "name": "antz-browser-tests",
+  "private": true,
+  "description": "Antz Design System browser tests (TD-004). Development only: never released or installed by products.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

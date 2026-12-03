@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Governance: development-only dependencies (TD-004, amends TD-001)
+- **TD-004** accepted by the System Owner (3 December 2026): the shipped system (CSS, JS, themes, `package.json`) and its build stay zero-dependency. Development tools live in their own folders, pinned exactly and never released.
+- **Browser tests:** `tests/browser/` with Playwright 1.65.1, driving the installed Google Chrome (no browser downloads). Run with `cd tests/browser && npm ci && npx playwright test`. A first smoke test checks that a docs page loads with the system's tokens and components.
+- New self-tests keep the published `package.json` dependency-free, the test dependencies pinned and locked, and `tests/` out of releases.
+
 ### Docs: the Design System Agent on the website
 - New **Design System Agent** page (Getting started): the four commands with examples, install with a copy button (pinned to the release), the prototype sandbox with a **live example prototype** (Pharmacy, made with `/systemprototype`, in `examples/`), who does what, and how proposals reach the System Owner.
 - The **agent guide PDF** (five pages) is on the Downloads page and the agent page. Built from `docs/guide/agent-guide.html` by `node tools/guide.mjs`; the example by `node tools/example.mjs`. Both run before a release and a test fails if they are stale.

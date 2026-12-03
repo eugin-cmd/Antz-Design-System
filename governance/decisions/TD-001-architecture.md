@@ -6,7 +6,12 @@ status: accepted
 class: foundational
 owner: Platform leads
 versions: { introduced: 1.0.0-beta.1 }
+amended_by: TD-004 (2026-12-03, development-only dependencies)
 ---
+
+> **Amended by TD-004 (3 December 2026):** the shipped system and its build stay zero-dependency; development tools
+> (Playwright for browser tests, later React, MUI and React Native for component packages) live in their own folders
+> with pinned versions and never ship.
 
 ## Decision
 - Tokens are stored in **DTCG 2025.10** JSON in `tokens/src`: primitive, base (type, space, shape, motion, layout) and theme layers (light, dark, high contrast light and dark, compact). Semantic colours must reference primitives.

@@ -127,5 +127,16 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   ok(copyIds.length > 0 && copyIds.every((id) => (agentPage.match(new RegExp(`id="${id}"`, 'g')) || []).length === 1 && new RegExp(`<pre id="${id}"`).test(agentPage)), 'every copy button targets one unique <pre> (not a section with the same id)');
   ok(/'examples'/.test(fs.readFileSync(path.join(ROOT, 'tools', 'release.mjs'), 'utf8')), 'releases include the example prototype');
 }
+// TD-004: what ships stays dependency-free; development tools are pinned and never released.
+{
+  const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  ok(!rootPkg.dependencies && !rootPkg.devDependencies && !rootPkg.peerDependencies, 'TD-004: the published package.json has no dependencies');
+  const bt = path.join(ROOT, 'tests', 'browser', 'package.json');
+  const btPkg = fs.existsSync(bt) ? JSON.parse(fs.readFileSync(bt, 'utf8')) : {};
+  const deps = { ...(btPkg.dependencies || {}), ...(btPkg.devDependencies || {}) };
+  ok(btPkg.private === true && Object.keys(deps).length > 0 && Object.values(deps).every((v) => /^\d+\.\d+\.\d+$/.test(v)) && fs.existsSync(path.join(ROOT, 'tests', 'browser', 'package-lock.json')), 'TD-004: browser-test dependencies are private, pinned to exact versions and locked');
+  const inc = (fs.readFileSync(path.join(ROOT, 'tools', 'release.mjs'), 'utf8').match(/const INCLUDE = \[([^\]]*)\]/) || [])[1] || '';
+  ok(inc && !/'tests'|'node_modules'/.test(inc), 'TD-004: releases never include tests/ or node_modules');
+}
 console.log(fails ? `\n✗ ${fails} self-test failure(s)` : '\n✓ All guardrail self-tests pass.');
 process.exit(fails ? 1 : 0);
