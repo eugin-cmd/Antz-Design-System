@@ -60,10 +60,9 @@ button { font: inherit; color: inherit; }
   height: var(--size-control-md); padding: 0 var(--space-4-5); border: 0; border-radius: var(--radius-control);
   font-size: var(--text-md); font-weight: var(--weight-semibold); white-space: nowrap; text-decoration: none; cursor: pointer;
   color: var(--btn-fg); background: var(--btn-bg);
-  transition: background var(--duration-fast), color var(--duration-fast), box-shadow var(--duration-fast), transform var(--duration-fast) var(--ease-move);
+  /* Motion: one definition, in the motion section (transition, press scale, primary lift). */
 }
 .btn:hover { background: var(--btn-bg-hover); }
-.btn:active { transform: scale(.98); }
 .btn .icon { width: 18px; height: 18px; }
 .btn--primary { --btn-bg: var(--color-accent); --btn-fg: var(--color-text-on-accent); --btn-bg-hover: var(--color-accent-hover); }
 .btn--primary:active { background: var(--color-accent-pressed); }

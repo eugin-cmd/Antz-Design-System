@@ -149,6 +149,18 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
     || (c.spec && !fs.existsSync(path.join(ROOT, c.spec))) || (c.docs && !fs.existsSync(path.join(ROOT, c.docs))) || ((c.status === 'stable') !== !!c.spec));
   ok(!bad.length, 'inventory entries have a level, family and status; spec and docs links exist; only specified blocks are stable' + (bad.length ? ` · check: ${bad.map((c) => c.block).join(', ')}` : ''));
 }
+// Spec parity: every .btn--* modifier in components.css is in the button spec's Variants section, and the reverse.
+{
+  const css = fs.readFileSync(path.join(ROOT, 'components.css'), 'utf8');
+  const spec = fs.readFileSync(path.join(ROOT, 'specs', 'components', 'button.md'), 'utf8');
+  const section = spec.slice(spec.indexOf('## Variants'), spec.indexOf('## Properties'));
+  const inCss = new Set([...css.matchAll(/\.btn--([a-z][a-z0-9-]*)/g)].map((m) => m[1]));
+  const inSpec = new Set([...section.matchAll(/`\.btn--([a-z][a-z0-9-]*)`/g)].map((m) => m[1]));
+  const notSpecified = [...inCss].filter((v) => !inSpec.has(v));
+  const notBuilt = [...inSpec].filter((v) => !inCss.has(v));
+  ok(inCss.size > 0 && !notSpecified.length && !notBuilt.length, `button spec and CSS list the same ${inCss.size} modifiers` + (notSpecified.length ? ` · not in the spec: ${notSpecified.join(', ')}` : '') + (notBuilt.length ? ` · not in the CSS: ${notBuilt.join(', ')}` : ''));
+  ok(!/^\.btn:active \{ transform: scale\(\.98\)/m.test(css) && (css.match(/^\.btn \{ transition:/gm) || []).length === 1, 'button motion is defined once (the motion section), not three ways');
+}
 // TD-004: what ships stays dependency-free; development tools are pinned and never released.
 {
   const rootPkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));

@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Specs: the button spec matches the code
+- `specs/components/button.md` now lists all 18 variants and 4 sizes that exist, each marked **Core** (the product API: neutral, primary, secondary, outline, ghost, text, tertiary, danger), **Extended** (class-only: link, strong, secondary solid, caution, info, warning, review) or **Under review** (outline brand and line overlap; tint overlaps secondary; gradient contradicts "no gradients on buttons"). States now describe the real motion and the existing loading class.
+- A new test fails if a `.btn--*` class is added to the CSS without the spec, or specified without the CSS.
+- Button motion is defined once: two overridden rules were removed from `components.css`. Checked in Chrome on four pages: transitions, colours, sizes and the pressed scale are unchanged.
+
 ### Governance: the component inventory
 - New `governance/components.json`: all 222 blocks in `components.css`, each with its level (30 utilities, 42 atoms, 78 molecules, 50 organisms, 6 templates, 13 domain, 3 docs-only), family, lifecycle status (3 stable, 199 beta, 17 undocumented, 3 docs-only), its spec and docs page, and planned actions (the hero, stat and label consolidations, splitting the widget, moving docs scaffolding).
 - A new test fails when a block is added to the CSS without an inventory entry, or an entry outlives its block.
