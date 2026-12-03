@@ -777,6 +777,159 @@
         "$value": "{ink.0}",
         "$description": "The switch knob: white on the track in every mode."
       }
+    },
+    "state": {
+      "$description": "Workflow states (RFC-006, accepted 3 December 2026). Each aliases a status kind, so no new hues; screens name the state, never the colour.",
+      "draft": {
+        "$description": "Draft: the neutral kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}"
+        }
+      },
+      "submitted": {
+        "$description": "Submitted: the info kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.info.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.info.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.info.border}"
+        }
+      },
+      "in-progress": {
+        "$description": "In progress: the info kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.info.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.info.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.info.border}"
+        }
+      },
+      "on-hold": {
+        "$description": "On hold: the caution kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.caution.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.caution.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.caution.border}"
+        }
+      },
+      "awaiting-review": {
+        "$description": "Awaiting review: the caution kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.caution.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.caution.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.caution.border}"
+        }
+      },
+      "approved": {
+        "$description": "Approved: the success kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.success.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.success.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.success.border}"
+        }
+      },
+      "completed": {
+        "$description": "Completed: the success kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.success.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.success.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.success.border}"
+        }
+      },
+      "overdue": {
+        "$description": "Overdue: the warning kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.warning.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.warning.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.warning.border}"
+        }
+      },
+      "rejected": {
+        "$description": "Rejected: the danger kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.danger.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.danger.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.border}"
+        }
+      },
+      "cancelled": {
+        "$description": "Cancelled: the neutral kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}"
+        }
+      }
     }
   },
   "hue": {

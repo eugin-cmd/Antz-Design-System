@@ -895,6 +895,36 @@
   --color-butter-caption: var(--amber-30);
   --color-butter-figure: var(--amber-30);
   --color-control-thumb: var(--ink-0);
+  --color-state-draft-bg: var(--color-neutral-bg);
+  --color-state-draft-text: var(--color-neutral-text);
+  --color-state-draft-border: var(--color-border);
+  --color-state-submitted-bg: var(--color-info-bg);
+  --color-state-submitted-text: var(--color-info-text);
+  --color-state-submitted-border: var(--color-info-border);
+  --color-state-in-progress-bg: var(--color-info-bg);
+  --color-state-in-progress-text: var(--color-info-text);
+  --color-state-in-progress-border: var(--color-info-border);
+  --color-state-on-hold-bg: var(--color-caution-bg);
+  --color-state-on-hold-text: var(--color-caution-text);
+  --color-state-on-hold-border: var(--color-caution-border);
+  --color-state-awaiting-review-bg: var(--color-caution-bg);
+  --color-state-awaiting-review-text: var(--color-caution-text);
+  --color-state-awaiting-review-border: var(--color-caution-border);
+  --color-state-approved-bg: var(--color-success-bg);
+  --color-state-approved-text: var(--color-success-text);
+  --color-state-approved-border: var(--color-success-border);
+  --color-state-completed-bg: var(--color-success-bg);
+  --color-state-completed-text: var(--color-success-text);
+  --color-state-completed-border: var(--color-success-border);
+  --color-state-overdue-bg: var(--color-warning-bg);
+  --color-state-overdue-text: var(--color-warning-text);
+  --color-state-overdue-border: var(--color-warning-border);
+  --color-state-rejected-bg: var(--color-danger-bg);
+  --color-state-rejected-text: var(--color-danger-text);
+  --color-state-rejected-border: var(--color-danger-border);
+  --color-state-cancelled-bg: var(--color-neutral-bg);
+  --color-state-cancelled-text: var(--color-neutral-text);
+  --color-state-cancelled-border: var(--color-border);
 
   /* hue */
   --hue-green: var(--green-40);

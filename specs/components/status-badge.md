@@ -30,11 +30,19 @@ count badge).
 | Live | `.status--live` | any kind; the dot blinks (`--duration-pulse`) | Something happening now |
 | Plain | `.status--plain` | no dot | Dense tables |
 | Large | `.status--lg` | 28px, `--text-sm` | Record headers |
+| Workflow states | `.status--draft`, `--submitted`, `--in-progress`, `--on-hold`, `--awaiting-review`, `--approved`, `--completed`, `--overdue`, `--rejected`, `--cancelled` | `--color-state-<state>-bg` / `-text` (aliases of the status kinds, RFC-006) | Every module's workflow; cancelled is struck through |
+| Icon | `.status--icon` with an icon first | The state's icon replaces the dot | Lists and tables; icons: pencil, send, clock, pause, eye, check, lock, alert, x, minus |
+| Overline | `.status--overline` | `--text-2xs`, bold, uppercase, no dot (from `.tag`, RFC-005) | Highlights such as "New", "Template" |
+| Highlight | `.status--highlight` | `--color-accent-bright` / `--color-text-on-bright` | New content only; identity, never a status |
+| Glass | `.status--glass` | `--color-media-glass`, glass line, blur; no dot | Labels on photos (from `.tag--glass`) |
 
 ## Properties (shared contract)
 ```ts
 interface StatusBadgeProps {
-  kind?: 'neutral' | 'success' | 'caution' | 'warning' | 'danger' | 'info' | 'secondary' | 'tertiary';
+  kind?: 'neutral' | 'success' | 'caution' | 'warning' | 'danger' | 'info' | 'secondary' | 'tertiary' | 'highlight';
+  state?: WorkflowState;          // RFC-006: picks the colours, icon and word; overrides kind
+  icon?: boolean;                 // show the state's icon instead of the dot
+  variant?: 'pill' | 'overline' | 'glass';
   children: string;               // the state in words; colour is never the only signal
   dot?: boolean;                  // default true
   live?: boolean;
@@ -54,8 +62,7 @@ Never wraps; in narrow cells, prefer the plain variant or a shorter label.
 
 ## Accessibility
 The label carries the meaning; the dot is decorative. Live badges must not be the only alert for urgent events.
-**Known issue:** the live dot keeps blinking under reduced motion, because `--duration-pulse` is not among the
-durations that `tokens.css` resets for `prefers-reduced-motion` (open question 3).
+The live dot stands still under reduced motion (fixed 3 December 2026; a browser test checks it).
 
 ## Platform differences
 - **Web (prototypes):** `<span class="status status--success">Approved</span>`.
@@ -72,10 +79,8 @@ Each kind × themes; contrast of every pair (the gate); the live dot is still un
 ## Open questions for design review
 1. The label family overlaps: `.status`, `.tag`, `.chip`, `.prio-tag`, `.priority`, `.glass-chip`, `.ac-pill` (RFC
    pending). Confirm that the status badge owns system states.
-2. LIMS workflow states (draft, pending, in progress, awaiting review, approved, rejected, completed) need a fixed
-   mapping to kinds; see the workflow status proposal.
-3. Fix: stop `.status--live` blinking under `prefers-reduced-motion` (reset `--duration-pulse`, or turn the animation
-   off for the live dot), with a browser test that proves it. Verified in the code on 3 December 2026.
+2. ~~A fixed mapping of LIMS workflow states to kinds~~: RFC-006, accepted and built 3 December 2026.
+3. ~~Stop the live dot blinking under reduced motion~~: fixed 3 December 2026.
 
 ## Related
 Tag chip (DD-009), priority, count; FD-002 (status colours); ANTZ-COL-02.

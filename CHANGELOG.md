@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Status badge: workflow states, highlight and glass (RFC-006, RFC-005)
+- **30 workflow state tokens** (`--color-state-<state>-bg`, `-text`, `-border`) for draft, submitted, in progress, on hold, awaiting review, approved, completed, overdue, rejected and cancelled. Each aliases a status kind, so no new colours; 80 new contrast checks (804 in all) pass in four modes. 898 tokens.
+- The status badge takes a state (`.status--awaiting-review`), an icon version that replaces the dot with the state's icon (`.status--icon`), and two variants absorbed from `.tag`: `.status--overline` with `.status--highlight` ("New") and `.status--glass` (on photos), using tokens instead of `.tag`'s 10.5px and rgba values. Shown on the Badges page.
+- **Fixed:** the live status dot now stands still under reduced motion. The browser test that recorded the issue is now a normal test, with new tests for every state in three colour modes.
+
 ### Decisions: Style 7 is the source of truth; four proposals accepted
 - **DD-010** (System Owner, 3 December 2026): Antz Home Style 7 sets the look of components, templates and screens, as a dated snapshot (15 states captured on 3 December 2026), kept in `references-private/` (ignored by git: the repository is public). The system extends Style 7 where it is silent; its foundations (brand colour, accessibility, tokens) win where they conflict. Designers' module screens are evidence compared against it.
 - **RFC-003, RFC-004, RFC-005 and RFC-006 accepted** as recommended, after the visual review.

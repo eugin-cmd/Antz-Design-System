@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../tokens.css?v=98baeaf4fa">
-<link rel="stylesheet" href="../components.css?v=98baeaf4fa">
-<link rel="stylesheet" href="../assets/site.css?v=98baeaf4fa">
+<link rel="stylesheet" href="../tokens.css?v=96a8c24e4e">
+<link rel="stylesheet" href="../components.css?v=96a8c24e4e">
+<link rel="stylesheet" href="../assets/site.css?v=96a8c24e4e">
 </head>
 <body data-page="badges">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +31,16 @@
           <span class="tag">New</span><span class="tag tag--soft">Template</span>
           <span class="status status--success">Connected</span><span class="status status--info status--live">Working</span><span class="status status--warning">Waiting</span><span class="status status--danger">Failed</span><span class="status">Paused</span><span class="status status--plain status--info">Beta</span>
         </div>
+
+        <h4 id="workflow-states">Workflow states</h4>
+        <p>Ten states shared by every module (RFC-006). Each has one colour, one icon and one word; the colour comes from a status kind, so no new colours. Use the icon version in lists and tables.</p>
+        <div class="demo demo--col">
+          <div class="chips"><span class="status status--icon status--draft"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Draft</span><span class="status status--icon status--submitted"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Submitted</span><span class="status status--icon status--in-progress"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>In progress</span><span class="status status--icon status--on-hold"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>On hold</span><span class="status status--icon status--awaiting-review"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Awaiting review</span><span class="status status--icon status--approved"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Approved</span><span class="status status--icon status--completed"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Completed</span><span class="status status--icon status--overdue"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Overdue</span><span class="status status--icon status--rejected"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Rejected</span><span class="status status--icon status--cancelled"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg>Cancelled</span></div>
+          <div class="chips"><span class="status status--draft">Draft</span><span class="status status--submitted">Submitted</span><span class="status status--in-progress">In progress</span><span class="status status--on-hold">On hold</span><span class="status status--awaiting-review">Awaiting review</span><span class="status status--approved">Approved</span><span class="status status--completed">Completed</span><span class="status status--overdue">Overdue</span><span class="status status--rejected">Rejected</span><span class="status status--cancelled">Cancelled</span></div>
+        </div>
+        <h4 id="highlight-and-glass">Highlight and glass</h4>
+        <p>A bright highlight for new content, and a label on photos (RFC-005). Identity, never a status.</p>
+        <div class="demo"><span class="status status--overline status--highlight">New</span><span class="status status--overline">Template</span></div>
       
       </div></section><section class="tab-panel" id="panel-usage" data-tab="usage" role="tabpanel" aria-labelledby="tab-usage" hidden><div class="doc" id="badges-usage"><h3>Badges, tags and status</h3><div class="dd">
           <div class="do"><b><svg class="icon icon--sm"><use href="#i-check"/></svg>Do</b><ul><li>Pair every status colour with a word, such as "Failed".</li><li>Use a count only for a number.</li></ul></div>
@@ -44,7 +54,7 @@
 </main>
 </div>
 <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
-<script src="../components.js?v=98baeaf4fa"></script>
-<script src="../assets/site.js?v=98baeaf4fa"></script>
+<script src="../components.js?v=96a8c24e4e"></script>
+<script src="../assets/site.js?v=96a8c24e4e"></script>
 </body>
 </html>

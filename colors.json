@@ -2713,6 +2713,126 @@
       "$value": "#FFFFFF",
       "$description": "The switch knob: white on the track in every mode."
     },
+    "color-state-draft-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-draft-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-draft-border": {
+      "$type": "color",
+      "$value": "#E2EAE6"
+    },
+    "color-state-submitted-bg": {
+      "$type": "color",
+      "$value": "#E1F5FB"
+    },
+    "color-state-submitted-text": {
+      "$type": "color",
+      "$value": "#00677F"
+    },
+    "color-state-submitted-border": {
+      "$type": "color",
+      "$value": "#A8E2F0"
+    },
+    "color-state-in-progress-bg": {
+      "$type": "color",
+      "$value": "#E1F5FB"
+    },
+    "color-state-in-progress-text": {
+      "$type": "color",
+      "$value": "#00677F"
+    },
+    "color-state-in-progress-border": {
+      "$type": "color",
+      "$value": "#A8E2F0"
+    },
+    "color-state-on-hold-bg": {
+      "$type": "color",
+      "$value": "#FFF4D9"
+    },
+    "color-state-on-hold-text": {
+      "$type": "color",
+      "$value": "#745B00"
+    },
+    "color-state-on-hold-border": {
+      "$type": "color",
+      "$value": "#F2D58F"
+    },
+    "color-state-awaiting-review-bg": {
+      "$type": "color",
+      "$value": "#FFF4D9"
+    },
+    "color-state-awaiting-review-text": {
+      "$type": "color",
+      "$value": "#745B00"
+    },
+    "color-state-awaiting-review-border": {
+      "$type": "color",
+      "$value": "#F2D58F"
+    },
+    "color-state-approved-bg": {
+      "$type": "color",
+      "$value": "#E9F5DA"
+    },
+    "color-state-approved-text": {
+      "$type": "color",
+      "$value": "#324F00"
+    },
+    "color-state-approved-border": {
+      "$type": "color",
+      "$value": "#C5E3A0"
+    },
+    "color-state-completed-bg": {
+      "$type": "color",
+      "$value": "#E9F5DA"
+    },
+    "color-state-completed-text": {
+      "$type": "color",
+      "$value": "#324F00"
+    },
+    "color-state-completed-border": {
+      "$type": "color",
+      "$value": "#C5E3A0"
+    },
+    "color-state-overdue-bg": {
+      "$type": "color",
+      "$value": "#FFEBE5"
+    },
+    "color-state-overdue-text": {
+      "$type": "color",
+      "$value": "#A02104"
+    },
+    "color-state-overdue-border": {
+      "$type": "color",
+      "$value": "#FFBDA8"
+    },
+    "color-state-rejected-bg": {
+      "$type": "color",
+      "$value": "#FFEDEC"
+    },
+    "color-state-rejected-text": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-state-rejected-border": {
+      "$type": "color",
+      "$value": "#FFDADA"
+    },
+    "color-state-cancelled-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-cancelled-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-cancelled-border": {
+      "$type": "color",
+      "$value": "#E2EAE6"
+    },
     "hue-green": {
       "$type": "color",
       "$value": "#006D35"
@@ -5533,6 +5653,126 @@
       "$type": "color",
       "$value": "#FFFFFF",
       "$description": "The switch knob: white on the track in every mode."
+    },
+    "color-state-draft-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-draft-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-draft-border": {
+      "$type": "color",
+      "$value": "#2A3832"
+    },
+    "color-state-submitted-bg": {
+      "$type": "color",
+      "$value": "#0B2C35"
+    },
+    "color-state-submitted-text": {
+      "$type": "color",
+      "$value": "#51D5FE"
+    },
+    "color-state-submitted-border": {
+      "$type": "color",
+      "$value": "#164A57"
+    },
+    "color-state-in-progress-bg": {
+      "$type": "color",
+      "$value": "#0B2C35"
+    },
+    "color-state-in-progress-text": {
+      "$type": "color",
+      "$value": "#51D5FE"
+    },
+    "color-state-in-progress-border": {
+      "$type": "color",
+      "$value": "#164A57"
+    },
+    "color-state-on-hold-bg": {
+      "$type": "color",
+      "$value": "#33270B"
+    },
+    "color-state-on-hold-text": {
+      "$type": "color",
+      "$value": "#EEC126"
+    },
+    "color-state-on-hold-border": {
+      "$type": "color",
+      "$value": "#5A4416"
+    },
+    "color-state-awaiting-review-bg": {
+      "$type": "color",
+      "$value": "#33270B"
+    },
+    "color-state-awaiting-review-text": {
+      "$type": "color",
+      "$value": "#EEC126"
+    },
+    "color-state-awaiting-review-border": {
+      "$type": "color",
+      "$value": "#5A4416"
+    },
+    "color-state-approved-bg": {
+      "$type": "color",
+      "$value": "#1F2E0C"
+    },
+    "color-state-approved-text": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-approved-border": {
+      "$type": "color",
+      "$value": "#3A5216"
+    },
+    "color-state-completed-bg": {
+      "$type": "color",
+      "$value": "#1F2E0C"
+    },
+    "color-state-completed-text": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-completed-border": {
+      "$type": "color",
+      "$value": "#3A5216"
+    },
+    "color-state-overdue-bg": {
+      "$type": "color",
+      "$value": "#3A1A12"
+    },
+    "color-state-overdue-text": {
+      "$type": "color",
+      "$value": "#FFB4A4"
+    },
+    "color-state-overdue-border": {
+      "$type": "color",
+      "$value": "#6A2D1E"
+    },
+    "color-state-rejected-bg": {
+      "$type": "color",
+      "$value": "#3A1418"
+    },
+    "color-state-rejected-text": {
+      "$type": "color",
+      "$value": "#FFB3B6"
+    },
+    "color-state-rejected-border": {
+      "$type": "color",
+      "$value": "#6A1E28"
+    },
+    "color-state-cancelled-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-cancelled-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-cancelled-border": {
+      "$type": "color",
+      "$value": "#2A3832"
     },
     "hue-green": {
       "$type": "color",
@@ -8355,6 +8595,126 @@
       "$value": "#FFFFFF",
       "$description": "The switch knob: white on the track in every mode."
     },
+    "color-state-draft-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-draft-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-draft-border": {
+      "$type": "color",
+      "$value": "#879590"
+    },
+    "color-state-submitted-bg": {
+      "$type": "color",
+      "$value": "#E1F5FB"
+    },
+    "color-state-submitted-text": {
+      "$type": "color",
+      "$value": "#004E60"
+    },
+    "color-state-submitted-border": {
+      "$type": "color",
+      "$value": "#A8E2F0"
+    },
+    "color-state-in-progress-bg": {
+      "$type": "color",
+      "$value": "#E1F5FB"
+    },
+    "color-state-in-progress-text": {
+      "$type": "color",
+      "$value": "#004E60"
+    },
+    "color-state-in-progress-border": {
+      "$type": "color",
+      "$value": "#A8E2F0"
+    },
+    "color-state-on-hold-bg": {
+      "$type": "color",
+      "$value": "#FFF4D9"
+    },
+    "color-state-on-hold-text": {
+      "$type": "color",
+      "$value": "#574400"
+    },
+    "color-state-on-hold-border": {
+      "$type": "color",
+      "$value": "#F2D58F"
+    },
+    "color-state-awaiting-review-bg": {
+      "$type": "color",
+      "$value": "#FFF4D9"
+    },
+    "color-state-awaiting-review-text": {
+      "$type": "color",
+      "$value": "#574400"
+    },
+    "color-state-awaiting-review-border": {
+      "$type": "color",
+      "$value": "#F2D58F"
+    },
+    "color-state-approved-bg": {
+      "$type": "color",
+      "$value": "#E9F5DA"
+    },
+    "color-state-approved-text": {
+      "$type": "color",
+      "$value": "#2A4200"
+    },
+    "color-state-approved-border": {
+      "$type": "color",
+      "$value": "#C5E3A0"
+    },
+    "color-state-completed-bg": {
+      "$type": "color",
+      "$value": "#E9F5DA"
+    },
+    "color-state-completed-text": {
+      "$type": "color",
+      "$value": "#2A4200"
+    },
+    "color-state-completed-border": {
+      "$type": "color",
+      "$value": "#C5E3A0"
+    },
+    "color-state-overdue-bg": {
+      "$type": "color",
+      "$value": "#FFEBE5"
+    },
+    "color-state-overdue-text": {
+      "$type": "color",
+      "$value": "#8C1800"
+    },
+    "color-state-overdue-border": {
+      "$type": "color",
+      "$value": "#FFBDA8"
+    },
+    "color-state-rejected-bg": {
+      "$type": "color",
+      "$value": "#FFEDEC"
+    },
+    "color-state-rejected-text": {
+      "$type": "color",
+      "$value": "#920028"
+    },
+    "color-state-rejected-border": {
+      "$type": "color",
+      "$value": "#FFDADA"
+    },
+    "color-state-cancelled-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-cancelled-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-cancelled-border": {
+      "$type": "color",
+      "$value": "#879590"
+    },
     "hue-green": {
       "$type": "color",
       "$value": "#006D35"
@@ -11175,6 +11535,126 @@
       "$type": "color",
       "$value": "#FFFFFF",
       "$description": "The switch knob: white on the track in every mode."
+    },
+    "color-state-draft-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-draft-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-draft-border": {
+      "$type": "color",
+      "$value": "#64756D"
+    },
+    "color-state-submitted-bg": {
+      "$type": "color",
+      "$value": "#0B2C35"
+    },
+    "color-state-submitted-text": {
+      "$type": "color",
+      "$value": "#B7EAFF"
+    },
+    "color-state-submitted-border": {
+      "$type": "color",
+      "$value": "#164A57"
+    },
+    "color-state-in-progress-bg": {
+      "$type": "color",
+      "$value": "#0B2C35"
+    },
+    "color-state-in-progress-text": {
+      "$type": "color",
+      "$value": "#B7EAFF"
+    },
+    "color-state-in-progress-border": {
+      "$type": "color",
+      "$value": "#164A57"
+    },
+    "color-state-on-hold-bg": {
+      "$type": "color",
+      "$value": "#33270B"
+    },
+    "color-state-on-hold-text": {
+      "$type": "color",
+      "$value": "#FFE089"
+    },
+    "color-state-on-hold-border": {
+      "$type": "color",
+      "$value": "#5A4416"
+    },
+    "color-state-awaiting-review-bg": {
+      "$type": "color",
+      "$value": "#33270B"
+    },
+    "color-state-awaiting-review-text": {
+      "$type": "color",
+      "$value": "#FFE089"
+    },
+    "color-state-awaiting-review-border": {
+      "$type": "color",
+      "$value": "#5A4416"
+    },
+    "color-state-approved-bg": {
+      "$type": "color",
+      "$value": "#1F2E0C"
+    },
+    "color-state-approved-text": {
+      "$type": "color",
+      "$value": "#BBF467"
+    },
+    "color-state-approved-border": {
+      "$type": "color",
+      "$value": "#3A5216"
+    },
+    "color-state-completed-bg": {
+      "$type": "color",
+      "$value": "#1F2E0C"
+    },
+    "color-state-completed-text": {
+      "$type": "color",
+      "$value": "#BBF467"
+    },
+    "color-state-completed-border": {
+      "$type": "color",
+      "$value": "#3A5216"
+    },
+    "color-state-overdue-bg": {
+      "$type": "color",
+      "$value": "#3A1A12"
+    },
+    "color-state-overdue-text": {
+      "$type": "color",
+      "$value": "#FFDAD3"
+    },
+    "color-state-overdue-border": {
+      "$type": "color",
+      "$value": "#6A2D1E"
+    },
+    "color-state-rejected-bg": {
+      "$type": "color",
+      "$value": "#3A1418"
+    },
+    "color-state-rejected-text": {
+      "$type": "color",
+      "$value": "#FFDADA"
+    },
+    "color-state-rejected-border": {
+      "$type": "color",
+      "$value": "#6A1E28"
+    },
+    "color-state-cancelled-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-cancelled-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-cancelled-border": {
+      "$type": "color",
+      "$value": "#64756D"
     },
     "hue-green": {
       "$type": "color",

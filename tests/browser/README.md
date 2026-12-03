@@ -15,7 +15,7 @@ npx playwright test components/visual --update-snapshots   # after a deliberate 
 | `components/dialog.spec.mjs` | The modal keeps Tab inside, closes on Escape and returns focus to its trigger |
 | `components/table.spec.mjs` | Sorting sets `aria-sort` and reorders; selection drives the header checkbox and the bulk bar |
 | `components/segmented.spec.mjs` | Tabs select; arrow keys (known gap, expected to fail) |
-| `components/status.spec.mjs` | The live dot under reduced motion (known issue, expected to fail) |
+| `components/status.spec.mjs` | The live dot is still under reduced motion; every workflow state uses its state tokens in light, dark and high contrast; the icon version |
 | `components/responsive.spec.mjs` | Component pages never scroll sideways at 390px |
 | `components/visual.spec.mjs` | Screenshots of button, badge and text field demos: 4 widths × light, dark, high contrast (36 baselines in `__screenshots__/`) |
 

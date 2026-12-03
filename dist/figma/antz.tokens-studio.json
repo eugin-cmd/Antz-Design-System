@@ -3532,6 +3532,148 @@
           "$value": "{ink.0}",
           "$description": "The switch knob: white on the track in every mode."
         }
+      },
+      "state": {
+        "draft": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.neutral.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.neutral.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.border}"
+          }
+        },
+        "submitted": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.info.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.info.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.info.border}"
+          }
+        },
+        "in-progress": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.info.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.info.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.info.border}"
+          }
+        },
+        "on-hold": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.caution.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.caution.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.caution.border}"
+          }
+        },
+        "awaiting-review": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.caution.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.caution.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.caution.border}"
+          }
+        },
+        "approved": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.success.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.success.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.success.border}"
+          }
+        },
+        "completed": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.success.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.success.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.success.border}"
+          }
+        },
+        "overdue": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.warning.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.warning.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.warning.border}"
+          }
+        },
+        "rejected": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.danger.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.danger.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.danger.border}"
+          }
+        },
+        "cancelled": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.neutral.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.neutral.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.border}"
+          }
+        }
       }
     },
     "hue": {

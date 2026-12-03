@@ -3490,6 +3490,148 @@
             "$value": "#FFFFFF",
             "$description": "The switch knob: white on the track in every mode."
           }
+        },
+        "state": {
+          "draft": {
+            "bg": {
+              "$type": "color",
+              "$value": "#F2F5F4"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#44544A"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#E2EAE6"
+            }
+          },
+          "submitted": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E1F5FB"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#00677F"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#A8E2F0"
+            }
+          },
+          "in-progress": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E1F5FB"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#00677F"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#A8E2F0"
+            }
+          },
+          "on-hold": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFF4D9"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#745B00"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#F2D58F"
+            }
+          },
+          "awaiting-review": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFF4D9"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#745B00"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#F2D58F"
+            }
+          },
+          "approved": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E9F5DA"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#324F00"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#C5E3A0"
+            }
+          },
+          "completed": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E9F5DA"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#324F00"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#C5E3A0"
+            }
+          },
+          "overdue": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFEBE5"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#A02104"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#FFBDA8"
+            }
+          },
+          "rejected": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFEDEC"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#BD0538"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#FFDADA"
+            }
+          },
+          "cancelled": {
+            "bg": {
+              "$type": "color",
+              "$value": "#F2F5F4"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#44544A"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#E2EAE6"
+            }
+          }
         }
       },
       "hue": {
@@ -7358,6 +7500,148 @@
             "$type": "color",
             "$value": "#FFFFFF",
             "$description": "The switch knob: white on the track in every mode."
+          }
+        },
+        "state": {
+          "draft": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1E2B25"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6C4BD"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#2A3832"
+            }
+          },
+          "submitted": {
+            "bg": {
+              "$type": "color",
+              "$value": "#0B2C35"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#51D5FE"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#164A57"
+            }
+          },
+          "in-progress": {
+            "bg": {
+              "$type": "color",
+              "$value": "#0B2C35"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#51D5FE"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#164A57"
+            }
+          },
+          "on-hold": {
+            "bg": {
+              "$type": "color",
+              "$value": "#33270B"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#EEC126"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#5A4416"
+            }
+          },
+          "awaiting-review": {
+            "bg": {
+              "$type": "color",
+              "$value": "#33270B"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#EEC126"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#5A4416"
+            }
+          },
+          "approved": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1F2E0C"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#A0D74D"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#3A5216"
+            }
+          },
+          "completed": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1F2E0C"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#A0D74D"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#3A5216"
+            }
+          },
+          "overdue": {
+            "bg": {
+              "$type": "color",
+              "$value": "#3A1A12"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFB4A4"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#6A2D1E"
+            }
+          },
+          "rejected": {
+            "bg": {
+              "$type": "color",
+              "$value": "#3A1418"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFB3B6"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#6A1E28"
+            }
+          },
+          "cancelled": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1E2B25"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6C4BD"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#2A3832"
+            }
           }
         }
       },
@@ -11228,6 +11512,148 @@
             "$value": "#FFFFFF",
             "$description": "The switch knob: white on the track in every mode."
           }
+        },
+        "state": {
+          "draft": {
+            "bg": {
+              "$type": "color",
+              "$value": "#F2F5F4"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#44544A"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#879590"
+            }
+          },
+          "submitted": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E1F5FB"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#004E60"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#A8E2F0"
+            }
+          },
+          "in-progress": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E1F5FB"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#004E60"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#A8E2F0"
+            }
+          },
+          "on-hold": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFF4D9"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#574400"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#F2D58F"
+            }
+          },
+          "awaiting-review": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFF4D9"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#574400"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#F2D58F"
+            }
+          },
+          "approved": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E9F5DA"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#2A4200"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#C5E3A0"
+            }
+          },
+          "completed": {
+            "bg": {
+              "$type": "color",
+              "$value": "#E9F5DA"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#2A4200"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#C5E3A0"
+            }
+          },
+          "overdue": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFEBE5"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#8C1800"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#FFBDA8"
+            }
+          },
+          "rejected": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFEDEC"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#920028"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#FFDADA"
+            }
+          },
+          "cancelled": {
+            "bg": {
+              "$type": "color",
+              "$value": "#F2F5F4"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#44544A"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#879590"
+            }
+          }
         }
       },
       "hue": {
@@ -15096,6 +15522,148 @@
             "$type": "color",
             "$value": "#FFFFFF",
             "$description": "The switch knob: white on the track in every mode."
+          }
+        },
+        "state": {
+          "draft": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1E2B25"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6C4BD"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#64756D"
+            }
+          },
+          "submitted": {
+            "bg": {
+              "$type": "color",
+              "$value": "#0B2C35"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B7EAFF"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#164A57"
+            }
+          },
+          "in-progress": {
+            "bg": {
+              "$type": "color",
+              "$value": "#0B2C35"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B7EAFF"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#164A57"
+            }
+          },
+          "on-hold": {
+            "bg": {
+              "$type": "color",
+              "$value": "#33270B"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFE089"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#5A4416"
+            }
+          },
+          "awaiting-review": {
+            "bg": {
+              "$type": "color",
+              "$value": "#33270B"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFE089"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#5A4416"
+            }
+          },
+          "approved": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1F2E0C"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#BBF467"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#3A5216"
+            }
+          },
+          "completed": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1F2E0C"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#BBF467"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#3A5216"
+            }
+          },
+          "overdue": {
+            "bg": {
+              "$type": "color",
+              "$value": "#3A1A12"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFDAD3"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#6A2D1E"
+            }
+          },
+          "rejected": {
+            "bg": {
+              "$type": "color",
+              "$value": "#3A1418"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFDADA"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#6A1E28"
+            }
+          },
+          "cancelled": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1E2B25"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6C4BD"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#64756D"
+            }
           }
         }
       },

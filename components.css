@@ -211,6 +211,26 @@ button { font: inherit; color: inherit; }
 .status--danger  { --st-bg: var(--color-danger-bg);  --st-fg: var(--color-danger-text); }
 .status--info    { --st-bg: var(--color-info-bg);    --st-fg: var(--color-info-text); }
 .status--live::before { animation: ds-blink var(--duration-pulse) infinite; }
+/* Workflow states (RFC-006): the state picks its colours; the icon version replaces the dot with the state's icon */
+.status--draft { --st-bg: var(--color-state-draft-bg); --st-fg: var(--color-state-draft-text); }
+.status--submitted { --st-bg: var(--color-state-submitted-bg); --st-fg: var(--color-state-submitted-text); }
+.status--in-progress { --st-bg: var(--color-state-in-progress-bg); --st-fg: var(--color-state-in-progress-text); }
+.status--on-hold { --st-bg: var(--color-state-on-hold-bg); --st-fg: var(--color-state-on-hold-text); }
+.status--awaiting-review { --st-bg: var(--color-state-awaiting-review-bg); --st-fg: var(--color-state-awaiting-review-text); }
+.status--approved { --st-bg: var(--color-state-approved-bg); --st-fg: var(--color-state-approved-text); }
+.status--completed { --st-bg: var(--color-state-completed-bg); --st-fg: var(--color-state-completed-text); }
+.status--overdue { --st-bg: var(--color-state-overdue-bg); --st-fg: var(--color-state-overdue-text); }
+.status--rejected { --st-bg: var(--color-state-rejected-bg); --st-fg: var(--color-state-rejected-text); }
+.status--cancelled { --st-bg: var(--color-state-cancelled-bg); --st-fg: var(--color-state-cancelled-text); text-decoration: line-through; }
+.status--icon { gap: var(--space-1); padding-inline: var(--space-2) var(--space-2-5); }
+.status--icon::before { display: none; }
+.status--icon > .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); flex: none; }
+/* Absorbed from .tag (RFC-005): a bright highlight ("New") and a label on photos. Identity, never a status. */
+.status--overline { height: auto; padding: var(--space-0-5) var(--space-2); font-size: var(--text-2xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-overline); text-transform: uppercase; }
+.status--overline::before { display: none; }
+.status--highlight { --st-bg: var(--color-accent-bright); --st-fg: var(--color-text-on-bright); }
+.status--glass { --st-bg: var(--color-media-glass); --st-fg: var(--color-media-text); box-shadow: inset 0 0 0 var(--border-width) var(--color-media-glass-line); -webkit-backdrop-filter: blur(var(--size-blur-glass)); backdrop-filter: blur(var(--size-blur-glass)); }
+.status--glass::before { display: none; }
 .status--lg { height: 28px; font-size: var(--text-sm); padding: 0 var(--space-3) 0 var(--space-2-5); }
 @keyframes ds-blink { 50% { opacity: .25; } }
 
@@ -908,6 +928,7 @@ a.animal:hover { background: var(--color-surface-hover); }
 .collapse.is-open { grid-template-rows: 1fr; }
 @media (prefers-reduced-motion: reduce) {
   .anim-fade, .anim-rise, .anim-pop, .anim-check path, .dialog, .dialog-backdrop, .menu, .drawer, .drawer-backdrop { animation: none; }
+  .status--live::before { animation: none; } /* the live dot stays still; the word still says it */
 }
 
 /* Touch targets: at least 44px on coarse pointers (tablet and phone) */
