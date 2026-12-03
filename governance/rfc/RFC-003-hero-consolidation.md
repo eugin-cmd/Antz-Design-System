@@ -4,7 +4,7 @@ title: One Hero component instead of eight hero blocks
 author: Claude (Design System agent), from the maturity assessment of 2 December 2026
 date: 2026-12-03
 class: minor (deprecations with aliases); the removals are major
-status: draft
+status: accepted
 ---
 
 ## The need
@@ -66,4 +66,4 @@ Screens: 28 block uses across the reference screens (counted once per block per 
 Nothing breaks in step 1. Step 2 is breaking for products that copied the old classes.
 
 ## Decision
-To be filled in by the System Owner: accept, change or reject; target version.
+Accepted as recommended by the System Owner (Eugin Robinson), 3 December 2026, after the visual review. Target: 1.2.0-beta.11 for the minor step; the alias removals wait for 2.0.

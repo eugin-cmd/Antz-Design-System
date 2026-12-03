@@ -4,6 +4,10 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Decisions: Style 7 is the source of truth; four proposals accepted
+- **DD-010** (System Owner, 3 December 2026): Antz Home Style 7 sets the look of components, templates and screens, as a dated snapshot (15 states captured on 3 December 2026), kept in `references-private/` (ignored by git: the repository is public). The system extends Style 7 where it is silent; its foundations (brand colour, accessibility, tokens) win where they conflict. Designers' module screens are evidence compared against it.
+- **RFC-003, RFC-004, RFC-005 and RFC-006 accepted** as recommended, after the visual review.
+
 ### Tests: the browser test harness (TD-004)
 - `tests/browser/` now has 55 Playwright tests in real Chrome: button colours per colour mode, keyboard focus and disabled state; the dialog's focus trap, Escape and focus return; table sorting and selection with the bulk bar; tab selection; no sideways scrolling at phone width on eight component pages; and 36 visual baselines (button, badge and text field demos at 4 widths in light, dark and high contrast). Run with `cd tests/browser && npx playwright test`.
 - Two known problems are recorded as expected failures, so they stay visible: segmented tabs don't move with the arrow keys, and the live status dot keeps blinking under reduced motion.

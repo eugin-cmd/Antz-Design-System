@@ -4,7 +4,7 @@ title: LIMS workflow states: one fixed meaning, colour, icon and word for every 
 author: Claude (Design System agent), from the maturity assessment of 2 December 2026
 date: 2026-12-03
 class: minor (new semantic tokens that alias existing status colours; no new hues)
-status: draft
+status: accepted
 ---
 
 ## The need
@@ -70,4 +70,4 @@ keep working.
 3. Do the product's current operational colours need to be kept (see the first alternative)?
 
 ## Decision
-To be filled in by the System Owner: accept, change or reject; target version.
+Accepted as recommended by the System Owner (Eugin Robinson), 3 December 2026, after the visual review. Target: 1.2.0-beta.11 for the minor step; the alias removals wait for 2.0.

@@ -4,7 +4,7 @@ title: Three label components with clear jobs: Status badge, Chip and Tag chip
 author: Claude (Design System agent), from the maturity assessment of 2 December 2026
 date: 2026-12-03
 class: minor (deprecations with aliases); the removals are major
-status: draft
+status: accepted
 ---
 
 ## The need
@@ -60,4 +60,4 @@ scale; the overline variant should use `--text-2xs` with the contrast pairs chec
 mobile tags. The agent's guidance must name the three components and their jobs. Nothing breaks in the minor step.
 
 ## Decision
-To be filled in by the System Owner: accept, change or reject; target version.
+Accepted as recommended by the System Owner (Eugin Robinson), 3 December 2026, after the visual review. Target: 1.2.0-beta.11 for the minor step; the alias removals wait for 2.0.

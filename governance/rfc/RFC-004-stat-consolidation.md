@@ -4,7 +4,7 @@ title: One Stat inside the Widget frame, instead of nine figure blocks
 author: Claude (Design System agent), from the maturity assessment of 2 December 2026
 date: 2026-12-03
 class: minor (deprecations with aliases); the removals are major
-status: draft
+status: accepted
 ---
 
 ## The need
@@ -57,4 +57,4 @@ Dashboard widgets on 24 screens, module and role homes, record detail, the widge
 (`widget()`, `figures()`). Nothing breaks in the minor step.
 
 ## Decision
-To be filled in by the System Owner: accept, change or reject; target version.
+Accepted as recommended by the System Owner (Eugin Robinson), 3 December 2026, after the visual review. Target: 1.2.0-beta.11 for the minor step; the alias removals wait for 2.0.

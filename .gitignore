@@ -5,3 +5,6 @@
 node_modules/
 tests/browser/test-results/
 tests/browser/playwright-report/
+
+# Private reference material (Style 7 snapshots, designers' screens): never committed, the repository is public
+references-private/
