@@ -1,7 +1,15 @@
 {
   "$description": "Published Antz Design System versions. Written by tools/release.mjs. Never edit by hand.",
-  "latest": "1.2.0-beta.12",
+  "latest": "1.2.0-beta.13",
   "versions": [
+    {
+      "version": "1.2.0-beta.13",
+      "date": "2026-12-03",
+      "channel": "beta",
+      "commit": "f1afbd0",
+      "path": "releases/v1.2.0-beta.13/",
+      "manifestSha256": "717081fa2461acf3be4cdb3f30b21e219f58ee40d5246763d56d035062481574"
+    },
     {
       "version": "1.2.0-beta.12",
       "date": "2026-12-03",
