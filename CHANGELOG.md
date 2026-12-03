@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.12 (3 December 2026)
+
+The React components reach developers: **`@eugin-cmd/antz-react` on GitHub Packages** (TD-005), published automatically with each release, now with **Hero**, **Stat** and **StatGroup** alongside the first eight components, each proven against its CSS version in Chrome. The package ships its own CSS. 898 tokens, 804 contrast checks.
+
+Upgrade by changing `v1.2.0-beta.11` to `v1.2.0-beta.12` (CSS, themes, React Native package, and the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.12`). React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.12` (steps on the Developers page). Nothing is removed.
 
 ### React: Hero, Stat and StatGroup
 - `Hero` with all eight settings (photo with its site, foot, banner and app options; band with the module tones; split, sheet, record, entity, row, large), `Stat` (plain, glass, tone, chart; large and hero sizes) and `StatGroup` (row, panel, meters). One `setting` prop picks the structure each setting's CSS expects; overline, title, subtitle, figures and actions are the same props everywhere, and `children` takes extras (a tag strip, a contact, a period picker).

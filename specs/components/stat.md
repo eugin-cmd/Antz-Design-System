@@ -55,7 +55,7 @@ Figures use tabular numbers. The figure and its label are one element in reading
 
 ## Platform differences
 - **Web (prototypes):** the classes above.
-- **React:** `<Stat value=… label=… surface=… />` and `<StatGroup setting=… items=… />` in `@antz/react` (from the release after 1.2.0-beta.11), tested against the docs' CSS versions.
+- **React:** `<Stat value=… label=… surface=… />` and `<StatGroup setting=… items=… />` in `@antz/react` (from 1.2.0-beta.12), tested against the docs' CSS versions.
 - **React Native:** a `View` with two `Text`s; `fontVariant: ['tabular-nums']`.
 
 ## Notes on the migration
