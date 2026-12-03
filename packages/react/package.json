@@ -1,6 +1,6 @@
 {
   "name": "@antz/react",
-  "version": "1.2.0-beta.10",
+  "version": "1.2.0-beta.11",
   "private": true,
   "description": "Antz Design System React components (TD-004). They render the system's own CSS classes; load tokens.css and components.css from @antz/design-system.",
   "type": "module",

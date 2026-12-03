@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.11 (3 December 2026)
+
+Structure before intelligence: the maturity assessment's first steps. **Style 7 is the source of truth (DD-010)**; four accepted proposals give one **Hero** (RFC-003), one **Stat** and **Stat group** (RFC-004, first part), three clear labels (RFC-005) and ten **workflow states** (RFC-006); the first eight **React components** exist (`packages/react`, not yet published); a **browser test harness** (Playwright, TD-004) checks components in real Chrome; the guardrail check now covers every screen; a component inventory, six draft specs and a design intake process. 898 tokens, 804 contrast checks.
+
+Upgrade by changing `v1.2.0-beta.10` to `v1.2.0-beta.11` (CSS, themes, React Native package, and the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.11`). Nothing is removed: the old hero, figure and label class names still work and are deprecated (the check warns; they go in 2.0). See `governance/deprecations.json` for each replacement.
 
 ### Governance: the design intake process
 - Designers' screens now go through five steps (drop, inventory, decide, build, report), written in `governance/README.md`: Style 7 sets the look, the screens set the needs; each component on a screen is classified as same, drift or gap; the System Owner decides on one review page per batch. Coverage, not variety: one way per job, and a new variant only for a different job, with approval.
