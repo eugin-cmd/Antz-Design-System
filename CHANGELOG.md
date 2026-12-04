@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.16 (4 December 2026)
+
+Three more modules from the Antz Mobile handoff, all built in the Style 7 look. **Audits** (DD-014): the count check, the signed attestation, the state breakdown and the two-sided swipe, with two new states, *Discrepancy* (coral) and *Unverified* (grey) (RFC-008). **Treatments** (DD-015): the treatment card, the dose calculator, measure and rate fields, the dose rate, the date-from-now field and stock. **Hospital** (DD-016): the patient card with condition, visit type and length of stay, and the collapsible list group. Also the June 2025 revision of announcements (carousel counter on a fade, contain photos, audience summary). Six new screens and sixteen new React components.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.16`. CSS, themes and React: change `v1.2.0-beta.15` to `v1.2.0-beta.16` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.16 react`). Nothing changes in existing screens; the new parts are additions. Two new sets of state tokens (`--color-state-discrepancy-*`, `--color-state-unverified-*`): 938 tokens.
 
 ### Hospital (DD-016)
 From the Hospital section of the Antz Mobile handoff (24 tablet screens):
