@@ -107,3 +107,12 @@ test('the audience summary reads as one link with its counts', async ({ page: ta
   await tab.goto(DOCS);
   await expect(tab.locator('#an-audience .audience-summary')).toHaveText(/Announcement sent to\s*Sites 4\s*Roles 4\s*Users 256/);
 });
+
+test('a large photo never makes a carousel wider than its container', async ({ page: tab }) => {
+  await tab.setViewportSize({ width: 320, height: 700 });
+  await tab.goto(DOCS);
+  for (const c of await tab.locator('#an-carousel .carousel').all()) {
+    expect(await c.evaluate((e) => e.getBoundingClientRect().right <= window.innerWidth + 1)).toBe(true);
+  }
+  expect(await tab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});

@@ -8,6 +8,7 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 - **Carousel:** the counter and dots now sit on a fade at the foot of the photo, so they read on light images; new **contain** setting (`.carousel--contain`, React `contain`) shows portrait and landscape photos whole on a dark ground.
 - **Audience summary** (`.audience-summary`, React `AudienceSummary`): "Announcement sent to · Sites 4 · Roles 4 · Users 256", opening the full list.
 - The Announcement screen shows both, and marks an edited announcement "Edited".
+- **Fix:** a large photo no longer makes a carousel wider than its container on phones.
 
 ## 1.2.0-beta.15 (4 December 2026)
 
