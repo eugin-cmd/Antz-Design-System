@@ -2725,6 +2725,14 @@
       "$type": "color",
       "$value": "#E2EAE6"
     },
+    "color-state-draft-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-draft-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-submitted-bg": {
       "$type": "color",
       "$value": "#E1F5FB"
@@ -2737,41 +2745,73 @@
       "$type": "color",
       "$value": "#A8E2F0"
     },
-    "color-state-in-progress-bg": {
-      "$type": "color",
-      "$value": "#E1F5FB"
-    },
-    "color-state-in-progress-text": {
+    "color-state-submitted-solid": {
       "$type": "color",
       "$value": "#00677F"
     },
+    "color-state-submitted-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-in-progress-bg": {
+      "$type": "color",
+      "$value": "#FFF4D9"
+    },
+    "color-state-in-progress-text": {
+      "$type": "color",
+      "$value": "#745B00"
+    },
     "color-state-in-progress-border": {
       "$type": "color",
-      "$value": "#A8E2F0"
+      "$value": "#F2D58F"
+    },
+    "color-state-in-progress-solid": {
+      "$type": "color",
+      "$value": "#E4B819"
+    },
+    "color-state-in-progress-on-solid": {
+      "$type": "color",
+      "$value": "#241A00"
     },
     "color-state-on-hold-bg": {
       "$type": "color",
-      "$value": "#FFF4D9"
+      "$value": "#F2F5F4"
     },
     "color-state-on-hold-text": {
       "$type": "color",
-      "$value": "#745B00"
+      "$value": "#44544A"
     },
     "color-state-on-hold-border": {
       "$type": "color",
-      "$value": "#F2D58F"
+      "$value": "#E2EAE6"
+    },
+    "color-state-on-hold-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-on-hold-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-awaiting-review-bg": {
       "$type": "color",
-      "$value": "#FFF4D9"
+      "$value": "#E1F5FB"
     },
     "color-state-awaiting-review-text": {
       "$type": "color",
-      "$value": "#745B00"
+      "$value": "#00677F"
     },
     "color-state-awaiting-review-border": {
       "$type": "color",
-      "$value": "#F2D58F"
+      "$value": "#A8E2F0"
+    },
+    "color-state-awaiting-review-solid": {
+      "$type": "color",
+      "$value": "#00677F"
+    },
+    "color-state-awaiting-review-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-approved-bg": {
       "$type": "color",
@@ -2785,6 +2825,14 @@
       "$type": "color",
       "$value": "#C5E3A0"
     },
+    "color-state-approved-solid": {
+      "$type": "color",
+      "$value": "#446900"
+    },
+    "color-state-approved-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-completed-bg": {
       "$type": "color",
       "$value": "#E9F5DA"
@@ -2796,6 +2844,14 @@
     "color-state-completed-border": {
       "$type": "color",
       "$value": "#C5E3A0"
+    },
+    "color-state-completed-solid": {
+      "$type": "color",
+      "$value": "#446900"
+    },
+    "color-state-completed-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-overdue-bg": {
       "$type": "color",
@@ -2809,6 +2865,14 @@
       "$type": "color",
       "$value": "#FFBDA8"
     },
+    "color-state-overdue-solid": {
+      "$type": "color",
+      "$value": "#B12D10"
+    },
+    "color-state-overdue-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-rejected-bg": {
       "$type": "color",
       "$value": "#FFEDEC"
@@ -2821,6 +2885,14 @@
       "$type": "color",
       "$value": "#FFDADA"
     },
+    "color-state-rejected-solid": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-state-rejected-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-cancelled-bg": {
       "$type": "color",
       "$value": "#F2F5F4"
@@ -2832,6 +2904,54 @@
     "color-state-cancelled-border": {
       "$type": "color",
       "$value": "#E2EAE6"
+    },
+    "color-state-cancelled-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-cancelled-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-received-bg": {
+      "$type": "color",
+      "$value": "#E9F5DA"
+    },
+    "color-state-received-text": {
+      "$type": "color",
+      "$value": "#324F00"
+    },
+    "color-state-received-border": {
+      "$type": "color",
+      "$value": "#C5E3A0"
+    },
+    "color-state-received-solid": {
+      "$type": "color",
+      "$value": "#446900"
+    },
+    "color-state-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-not-received-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-not-received-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-not-received-border": {
+      "$type": "color",
+      "$value": "#E2EAE6"
+    },
+    "color-state-not-received-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-not-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "hue-green": {
       "$type": "color",
@@ -5666,6 +5786,14 @@
       "$type": "color",
       "$value": "#2A3832"
     },
+    "color-state-draft-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-draft-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-submitted-bg": {
       "$type": "color",
       "$value": "#0B2C35"
@@ -5678,41 +5806,73 @@
       "$type": "color",
       "$value": "#164A57"
     },
-    "color-state-in-progress-bg": {
-      "$type": "color",
-      "$value": "#0B2C35"
-    },
-    "color-state-in-progress-text": {
+    "color-state-submitted-solid": {
       "$type": "color",
       "$value": "#51D5FE"
     },
+    "color-state-submitted-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-state-in-progress-bg": {
+      "$type": "color",
+      "$value": "#33270B"
+    },
+    "color-state-in-progress-text": {
+      "$type": "color",
+      "$value": "#EEC126"
+    },
     "color-state-in-progress-border": {
       "$type": "color",
-      "$value": "#164A57"
+      "$value": "#5A4416"
+    },
+    "color-state-in-progress-solid": {
+      "$type": "color",
+      "$value": "#EEC126"
+    },
+    "color-state-in-progress-on-solid": {
+      "$type": "color",
+      "$value": "#241A00"
     },
     "color-state-on-hold-bg": {
       "$type": "color",
-      "$value": "#33270B"
+      "$value": "#1E2B25"
     },
     "color-state-on-hold-text": {
       "$type": "color",
-      "$value": "#EEC126"
+      "$value": "#B6C4BD"
     },
     "color-state-on-hold-border": {
       "$type": "color",
-      "$value": "#5A4416"
+      "$value": "#2A3832"
+    },
+    "color-state-on-hold-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-on-hold-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-awaiting-review-bg": {
       "$type": "color",
-      "$value": "#33270B"
+      "$value": "#0B2C35"
     },
     "color-state-awaiting-review-text": {
       "$type": "color",
-      "$value": "#EEC126"
+      "$value": "#51D5FE"
     },
     "color-state-awaiting-review-border": {
       "$type": "color",
-      "$value": "#5A4416"
+      "$value": "#164A57"
+    },
+    "color-state-awaiting-review-solid": {
+      "$type": "color",
+      "$value": "#51D5FE"
+    },
+    "color-state-awaiting-review-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
     },
     "color-state-approved-bg": {
       "$type": "color",
@@ -5726,6 +5886,14 @@
       "$type": "color",
       "$value": "#3A5216"
     },
+    "color-state-approved-solid": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-approved-on-solid": {
+      "$type": "color",
+      "$value": "#111F00"
+    },
     "color-state-completed-bg": {
       "$type": "color",
       "$value": "#1F2E0C"
@@ -5737,6 +5905,14 @@
     "color-state-completed-border": {
       "$type": "color",
       "$value": "#3A5216"
+    },
+    "color-state-completed-solid": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-completed-on-solid": {
+      "$type": "color",
+      "$value": "#111F00"
     },
     "color-state-overdue-bg": {
       "$type": "color",
@@ -5750,6 +5926,14 @@
       "$type": "color",
       "$value": "#6A2D1E"
     },
+    "color-state-overdue-solid": {
+      "$type": "color",
+      "$value": "#FF8A70"
+    },
+    "color-state-overdue-on-solid": {
+      "$type": "color",
+      "$value": "#3D0600"
+    },
     "color-state-rejected-bg": {
       "$type": "color",
       "$value": "#3A1418"
@@ -5762,6 +5946,14 @@
       "$type": "color",
       "$value": "#6A1E28"
     },
+    "color-state-rejected-solid": {
+      "$type": "color",
+      "$value": "#FF8790"
+    },
+    "color-state-rejected-on-solid": {
+      "$type": "color",
+      "$value": "#40000D"
+    },
     "color-state-cancelled-bg": {
       "$type": "color",
       "$value": "#1E2B25"
@@ -5773,6 +5965,54 @@
     "color-state-cancelled-border": {
       "$type": "color",
       "$value": "#2A3832"
+    },
+    "color-state-cancelled-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-cancelled-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-received-bg": {
+      "$type": "color",
+      "$value": "#1F2E0C"
+    },
+    "color-state-received-text": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-received-border": {
+      "$type": "color",
+      "$value": "#3A5216"
+    },
+    "color-state-received-solid": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-received-on-solid": {
+      "$type": "color",
+      "$value": "#111F00"
+    },
+    "color-state-not-received-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-not-received-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-not-received-border": {
+      "$type": "color",
+      "$value": "#2A3832"
+    },
+    "color-state-not-received-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-not-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "hue-green": {
       "$type": "color",
@@ -8607,6 +8847,14 @@
       "$type": "color",
       "$value": "#879590"
     },
+    "color-state-draft-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-draft-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-submitted-bg": {
       "$type": "color",
       "$value": "#E1F5FB"
@@ -8619,41 +8867,73 @@
       "$type": "color",
       "$value": "#A8E2F0"
     },
+    "color-state-submitted-solid": {
+      "$type": "color",
+      "$value": "#00677F"
+    },
+    "color-state-submitted-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-in-progress-bg": {
       "$type": "color",
-      "$value": "#E1F5FB"
+      "$value": "#FFF4D9"
     },
     "color-state-in-progress-text": {
       "$type": "color",
-      "$value": "#004E60"
+      "$value": "#574400"
     },
     "color-state-in-progress-border": {
       "$type": "color",
-      "$value": "#A8E2F0"
+      "$value": "#F2D58F"
+    },
+    "color-state-in-progress-solid": {
+      "$type": "color",
+      "$value": "#E4B819"
+    },
+    "color-state-in-progress-on-solid": {
+      "$type": "color",
+      "$value": "#241A00"
     },
     "color-state-on-hold-bg": {
       "$type": "color",
-      "$value": "#FFF4D9"
+      "$value": "#F2F5F4"
     },
     "color-state-on-hold-text": {
       "$type": "color",
-      "$value": "#574400"
+      "$value": "#44544A"
     },
     "color-state-on-hold-border": {
       "$type": "color",
-      "$value": "#F2D58F"
+      "$value": "#879590"
+    },
+    "color-state-on-hold-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-on-hold-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-awaiting-review-bg": {
       "$type": "color",
-      "$value": "#FFF4D9"
+      "$value": "#E1F5FB"
     },
     "color-state-awaiting-review-text": {
       "$type": "color",
-      "$value": "#574400"
+      "$value": "#004E60"
     },
     "color-state-awaiting-review-border": {
       "$type": "color",
-      "$value": "#F2D58F"
+      "$value": "#A8E2F0"
+    },
+    "color-state-awaiting-review-solid": {
+      "$type": "color",
+      "$value": "#00677F"
+    },
+    "color-state-awaiting-review-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-approved-bg": {
       "$type": "color",
@@ -8667,6 +8947,14 @@
       "$type": "color",
       "$value": "#C5E3A0"
     },
+    "color-state-approved-solid": {
+      "$type": "color",
+      "$value": "#446900"
+    },
+    "color-state-approved-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-completed-bg": {
       "$type": "color",
       "$value": "#E9F5DA"
@@ -8678,6 +8966,14 @@
     "color-state-completed-border": {
       "$type": "color",
       "$value": "#C5E3A0"
+    },
+    "color-state-completed-solid": {
+      "$type": "color",
+      "$value": "#446900"
+    },
+    "color-state-completed-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-overdue-bg": {
       "$type": "color",
@@ -8691,6 +8987,14 @@
       "$type": "color",
       "$value": "#FFBDA8"
     },
+    "color-state-overdue-solid": {
+      "$type": "color",
+      "$value": "#B12D10"
+    },
+    "color-state-overdue-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-rejected-bg": {
       "$type": "color",
       "$value": "#FFEDEC"
@@ -8703,6 +9007,14 @@
       "$type": "color",
       "$value": "#FFDADA"
     },
+    "color-state-rejected-solid": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-state-rejected-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-cancelled-bg": {
       "$type": "color",
       "$value": "#F2F5F4"
@@ -8714,6 +9026,54 @@
     "color-state-cancelled-border": {
       "$type": "color",
       "$value": "#879590"
+    },
+    "color-state-cancelled-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-cancelled-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-received-bg": {
+      "$type": "color",
+      "$value": "#E9F5DA"
+    },
+    "color-state-received-text": {
+      "$type": "color",
+      "$value": "#2A4200"
+    },
+    "color-state-received-border": {
+      "$type": "color",
+      "$value": "#C5E3A0"
+    },
+    "color-state-received-solid": {
+      "$type": "color",
+      "$value": "#446900"
+    },
+    "color-state-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-not-received-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-not-received-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-not-received-border": {
+      "$type": "color",
+      "$value": "#879590"
+    },
+    "color-state-not-received-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-not-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "hue-green": {
       "$type": "color",
@@ -11548,6 +11908,14 @@
       "$type": "color",
       "$value": "#64756D"
     },
+    "color-state-draft-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-draft-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "color-state-submitted-bg": {
       "$type": "color",
       "$value": "#0B2C35"
@@ -11560,41 +11928,73 @@
       "$type": "color",
       "$value": "#164A57"
     },
+    "color-state-submitted-solid": {
+      "$type": "color",
+      "$value": "#51D5FE"
+    },
+    "color-state-submitted-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
     "color-state-in-progress-bg": {
       "$type": "color",
-      "$value": "#0B2C35"
+      "$value": "#33270B"
     },
     "color-state-in-progress-text": {
       "$type": "color",
-      "$value": "#B7EAFF"
+      "$value": "#FFE089"
     },
     "color-state-in-progress-border": {
       "$type": "color",
-      "$value": "#164A57"
+      "$value": "#5A4416"
+    },
+    "color-state-in-progress-solid": {
+      "$type": "color",
+      "$value": "#EEC126"
+    },
+    "color-state-in-progress-on-solid": {
+      "$type": "color",
+      "$value": "#241A00"
     },
     "color-state-on-hold-bg": {
       "$type": "color",
-      "$value": "#33270B"
+      "$value": "#1E2B25"
     },
     "color-state-on-hold-text": {
       "$type": "color",
-      "$value": "#FFE089"
+      "$value": "#B6C4BD"
     },
     "color-state-on-hold-border": {
       "$type": "color",
-      "$value": "#5A4416"
+      "$value": "#64756D"
+    },
+    "color-state-on-hold-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-on-hold-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "color-state-awaiting-review-bg": {
       "$type": "color",
-      "$value": "#33270B"
+      "$value": "#0B2C35"
     },
     "color-state-awaiting-review-text": {
       "$type": "color",
-      "$value": "#FFE089"
+      "$value": "#B7EAFF"
     },
     "color-state-awaiting-review-border": {
       "$type": "color",
-      "$value": "#5A4416"
+      "$value": "#164A57"
+    },
+    "color-state-awaiting-review-solid": {
+      "$type": "color",
+      "$value": "#51D5FE"
+    },
+    "color-state-awaiting-review-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
     },
     "color-state-approved-bg": {
       "$type": "color",
@@ -11608,6 +12008,14 @@
       "$type": "color",
       "$value": "#3A5216"
     },
+    "color-state-approved-solid": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-approved-on-solid": {
+      "$type": "color",
+      "$value": "#111F00"
+    },
     "color-state-completed-bg": {
       "$type": "color",
       "$value": "#1F2E0C"
@@ -11619,6 +12027,14 @@
     "color-state-completed-border": {
       "$type": "color",
       "$value": "#3A5216"
+    },
+    "color-state-completed-solid": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-completed-on-solid": {
+      "$type": "color",
+      "$value": "#111F00"
     },
     "color-state-overdue-bg": {
       "$type": "color",
@@ -11632,6 +12048,14 @@
       "$type": "color",
       "$value": "#6A2D1E"
     },
+    "color-state-overdue-solid": {
+      "$type": "color",
+      "$value": "#FF8A70"
+    },
+    "color-state-overdue-on-solid": {
+      "$type": "color",
+      "$value": "#3D0600"
+    },
     "color-state-rejected-bg": {
       "$type": "color",
       "$value": "#3A1418"
@@ -11644,6 +12068,14 @@
       "$type": "color",
       "$value": "#6A1E28"
     },
+    "color-state-rejected-solid": {
+      "$type": "color",
+      "$value": "#FF8790"
+    },
+    "color-state-rejected-on-solid": {
+      "$type": "color",
+      "$value": "#40000D"
+    },
     "color-state-cancelled-bg": {
       "$type": "color",
       "$value": "#1E2B25"
@@ -11655,6 +12087,54 @@
     "color-state-cancelled-border": {
       "$type": "color",
       "$value": "#64756D"
+    },
+    "color-state-cancelled-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-cancelled-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-received-bg": {
+      "$type": "color",
+      "$value": "#1F2E0C"
+    },
+    "color-state-received-text": {
+      "$type": "color",
+      "$value": "#BBF467"
+    },
+    "color-state-received-border": {
+      "$type": "color",
+      "$value": "#3A5216"
+    },
+    "color-state-received-solid": {
+      "$type": "color",
+      "$value": "#A0D74D"
+    },
+    "color-state-received-on-solid": {
+      "$type": "color",
+      "$value": "#111F00"
+    },
+    "color-state-not-received-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-not-received-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-not-received-border": {
+      "$type": "color",
+      "$value": "#64756D"
+    },
+    "color-state-not-received-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-not-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "hue-green": {
       "$type": "color",

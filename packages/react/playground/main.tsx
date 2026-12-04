@@ -104,6 +104,7 @@ function App() {
           <div className="pg-panel">
             <div className="pg-row">{states.map((s) => <StatusBadge key={s} state={s} icon />)}</div>
             <div className="pg-row">{states.map((s) => <StatusBadge key={s} state={s} />)}</div>
+            <div className="pg-row" data-status="solid">{(['received', 'in-progress', 'not-received', 'rejected'] as WorkflowState[]).map((s) => <StatusBadge key={s} state={s} icon solid />)}</div>
             <div className="pg-row">
               <StatusBadge kind="success">Connected</StatusBadge><StatusBadge kind="info" live>Working</StatusBadge>
               <StatusBadge kind="warning">Waiting</StatusBadge><StatusBadge kind="danger">Failed</StatusBadge>

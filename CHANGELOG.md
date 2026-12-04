@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### LIMS state colours and sample states (RFC-007)
+The lab team's legend from the LIMS mobile screens, on the system's accessible colours (the legend's own colours failed contrast in 7 of 8 pairs).
+- **In progress is amber** (caution). So amber keeps one meaning, **awaiting review is blue** (info) and **on hold is neutral**.
+- **Sample states:** *received* (green, package icon) and *not received* (neutral, truck icon); *rejected* already existed.
+- **Solid badge** (`.status--solid`, React `solid`) for sample states, with new `--color-state-<state>-solid` and `-on-solid` tokens for all twelve states. 928 tokens, 868 contrast checks in four modes, all passing. No new primitives.
+- **Upgrade note:** screens showing *in progress*, *awaiting review* or *on hold* change colour; the words and icons don't.
+
 ### Phone home (DD-011)
 Every phone home page now uses the **launcher dock** instead of a bottom tab bar, from the designers' new mobile homepage (reviewed 4 December 2026; 21 parts: 7 the same, 9 drawn differently, 4 gaps, 1 held).
 - **Launcher dock** (`.quick-dock--home`): Modules, Quick actions and Chat, floating above the safe area; **Top** (`.quick-dock__top`, `data-to-top`) appears over it after one screen.

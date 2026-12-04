@@ -212,16 +212,20 @@ button { font: inherit; color: inherit; }
 .status--info    { --st-bg: var(--color-info-bg);    --st-fg: var(--color-info-text); }
 .status--live::before { animation: ds-blink var(--duration-pulse) infinite; }
 /* Workflow states (RFC-006): the state picks its colours; the icon version replaces the dot with the state's icon */
-.status--draft { --st-bg: var(--color-state-draft-bg); --st-fg: var(--color-state-draft-text); }
-.status--submitted { --st-bg: var(--color-state-submitted-bg); --st-fg: var(--color-state-submitted-text); }
-.status--in-progress { --st-bg: var(--color-state-in-progress-bg); --st-fg: var(--color-state-in-progress-text); }
-.status--on-hold { --st-bg: var(--color-state-on-hold-bg); --st-fg: var(--color-state-on-hold-text); }
-.status--awaiting-review { --st-bg: var(--color-state-awaiting-review-bg); --st-fg: var(--color-state-awaiting-review-text); }
-.status--approved { --st-bg: var(--color-state-approved-bg); --st-fg: var(--color-state-approved-text); }
-.status--completed { --st-bg: var(--color-state-completed-bg); --st-fg: var(--color-state-completed-text); }
-.status--overdue { --st-bg: var(--color-state-overdue-bg); --st-fg: var(--color-state-overdue-text); }
-.status--rejected { --st-bg: var(--color-state-rejected-bg); --st-fg: var(--color-state-rejected-text); }
-.status--cancelled { --st-bg: var(--color-state-cancelled-bg); --st-fg: var(--color-state-cancelled-text); text-decoration: line-through; }
+.status--draft { --st-bg: var(--color-state-draft-bg); --st-fg: var(--color-state-draft-text); --st-solid: var(--color-state-draft-solid); --st-on-solid: var(--color-state-draft-on-solid); }
+.status--submitted { --st-bg: var(--color-state-submitted-bg); --st-fg: var(--color-state-submitted-text); --st-solid: var(--color-state-submitted-solid); --st-on-solid: var(--color-state-submitted-on-solid); }
+.status--in-progress { --st-bg: var(--color-state-in-progress-bg); --st-fg: var(--color-state-in-progress-text); --st-solid: var(--color-state-in-progress-solid); --st-on-solid: var(--color-state-in-progress-on-solid); }
+.status--on-hold { --st-bg: var(--color-state-on-hold-bg); --st-fg: var(--color-state-on-hold-text); --st-solid: var(--color-state-on-hold-solid); --st-on-solid: var(--color-state-on-hold-on-solid); }
+.status--awaiting-review { --st-bg: var(--color-state-awaiting-review-bg); --st-fg: var(--color-state-awaiting-review-text); --st-solid: var(--color-state-awaiting-review-solid); --st-on-solid: var(--color-state-awaiting-review-on-solid); }
+.status--approved { --st-bg: var(--color-state-approved-bg); --st-fg: var(--color-state-approved-text); --st-solid: var(--color-state-approved-solid); --st-on-solid: var(--color-state-approved-on-solid); }
+.status--completed { --st-bg: var(--color-state-completed-bg); --st-fg: var(--color-state-completed-text); --st-solid: var(--color-state-completed-solid); --st-on-solid: var(--color-state-completed-on-solid); }
+.status--overdue { --st-bg: var(--color-state-overdue-bg); --st-fg: var(--color-state-overdue-text); --st-solid: var(--color-state-overdue-solid); --st-on-solid: var(--color-state-overdue-on-solid); }
+.status--rejected { --st-bg: var(--color-state-rejected-bg); --st-fg: var(--color-state-rejected-text); --st-solid: var(--color-state-rejected-solid); --st-on-solid: var(--color-state-rejected-on-solid); }
+.status--cancelled { --st-bg: var(--color-state-cancelled-bg); --st-fg: var(--color-state-cancelled-text); --st-solid: var(--color-state-cancelled-solid); --st-on-solid: var(--color-state-cancelled-on-solid); text-decoration: line-through; }
+.status--received { --st-bg: var(--color-state-received-bg); --st-fg: var(--color-state-received-text); --st-solid: var(--color-state-received-solid); --st-on-solid: var(--color-state-received-on-solid); }
+.status--not-received { --st-bg: var(--color-state-not-received-bg); --st-fg: var(--color-state-not-received-text); --st-solid: var(--color-state-not-received-solid); --st-on-solid: var(--color-state-not-received-on-solid); }
+/* Solid: the filled badge, for sample states in lists (RFC-007). Same word and icon; the fill says it is the sample, not the test. */
+.status--solid { --st-bg: var(--st-solid, var(--color-state-not-received-solid)); --st-fg: var(--st-on-solid, var(--color-state-not-received-on-solid)); }
 .status--icon { gap: var(--space-1); padding-inline: var(--space-2) var(--space-2-5); }
 .status--icon::before { display: none; }
 .status--icon > .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); flex: none; }

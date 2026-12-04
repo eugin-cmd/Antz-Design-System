@@ -67,7 +67,7 @@ test('segmented control: tabs move with arrow keys, Home and End; buttons use ar
 for (const mode of ['light', 'dark', 'high-contrast']) {
   test(`status badge: every workflow state uses its tokens in ${mode}`, async ({ page: tab }) => {
     await setMode(tab, mode);
-    for (const s of ['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled']) {
+    for (const s of ['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received']) {
       const b = tab.locator(`#status .status--icon.status--${s}`).first();
       await expect(b).toHaveCSS('background-color', rgb(token(`--color-state-${s}-bg`, mode)));
       await expect(b).toHaveCSS('color', rgb(token(`--color-state-${s}-text`, mode)));
@@ -110,4 +110,16 @@ for (const [docs, docsSel, reactSel] of PARITY) {
 test('the playground never scrolls sideways on a phone', async ({ page: tab }) => {
   await tab.setViewportSize({ width: 390, height: 844 });
   expect(await tab.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('React solid badges match the CSS solid badges (RFC-007)', async ({ page: tab, browser }) => {
+  await tab.goto(page('packages/react/playground/index.html'));
+  const other = await browser.newPage(); await other.goto(page('pages/badges.html'));
+  for (const s of ['received', 'in-progress', 'not-received', 'rejected']) {
+    const mine = tab.locator(`[data-status="solid"] .status--${s}`);
+    const theirs = other.locator(`.status--solid.status--${s}`).first();
+    await expect(mine).toHaveClass(/status--solid/);
+    for (const prop of ['background-color', 'color']) expect(await mine.evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), prop)).toBe(await theirs.evaluate((e, p) => getComputedStyle(e).getPropertyValue(p), prop));
+  }
+  await other.close();
 });

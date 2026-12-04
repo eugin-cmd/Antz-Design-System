@@ -779,7 +779,7 @@
       }
     },
     "state": {
-      "$description": "Workflow states (RFC-006, accepted 3 December 2026). Each aliases a status kind, so no new hues; screens name the state, never the colour.",
+      "$description": "Workflow states (RFC-006, accepted 3 December 2026; amended by RFC-007 on 4 December 2026: in progress is amber, awaiting review is info, on hold is neutral, and the sample states received and not received are added). Each aliases a status kind, so no new hues; screens name the state, never the colour. solid and on-solid are the filled badge (sample states).",
       "draft": {
         "$description": "Draft: the neutral kind.",
         "bg": {
@@ -793,6 +793,14 @@
         "border": {
           "$type": "color",
           "$value": "{color.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{ink.550}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{ink.0}"
         }
       },
       "submitted": {
@@ -808,10 +816,64 @@
         "border": {
           "$type": "color",
           "$value": "{color.info.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.info.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.info.on-solid}"
         }
       },
       "in-progress": {
-        "$description": "In progress: the info kind.",
+        "$description": "In progress: the caution kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.caution.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.caution.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.caution.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.caution.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.caution.on-solid}"
+        }
+      },
+      "on-hold": {
+        "$description": "On hold: the neutral kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{ink.550}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{ink.0}"
+        }
+      },
+      "awaiting-review": {
+        "$description": "Awaiting review: the info kind.",
         "bg": {
           "$type": "color",
           "$value": "{color.info.bg}"
@@ -823,36 +885,14 @@
         "border": {
           "$type": "color",
           "$value": "{color.info.border}"
-        }
-      },
-      "on-hold": {
-        "$description": "On hold: the caution kind.",
-        "bg": {
-          "$type": "color",
-          "$value": "{color.caution.bg}"
         },
-        "text": {
+        "solid": {
           "$type": "color",
-          "$value": "{color.caution.text}"
+          "$value": "{color.info.solid}"
         },
-        "border": {
+        "on-solid": {
           "$type": "color",
-          "$value": "{color.caution.border}"
-        }
-      },
-      "awaiting-review": {
-        "$description": "Awaiting review: the caution kind.",
-        "bg": {
-          "$type": "color",
-          "$value": "{color.caution.bg}"
-        },
-        "text": {
-          "$type": "color",
-          "$value": "{color.caution.text}"
-        },
-        "border": {
-          "$type": "color",
-          "$value": "{color.caution.border}"
+          "$value": "{color.info.on-solid}"
         }
       },
       "approved": {
@@ -868,6 +908,14 @@
         "border": {
           "$type": "color",
           "$value": "{color.success.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.success.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.success.on-solid}"
         }
       },
       "completed": {
@@ -883,6 +931,14 @@
         "border": {
           "$type": "color",
           "$value": "{color.success.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.success.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.success.on-solid}"
         }
       },
       "overdue": {
@@ -898,6 +954,14 @@
         "border": {
           "$type": "color",
           "$value": "{color.warning.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.warning.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.warning.on-solid}"
         }
       },
       "rejected": {
@@ -913,6 +977,14 @@
         "border": {
           "$type": "color",
           "$value": "{color.danger.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.danger.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.danger.on-solid}"
         }
       },
       "cancelled": {
@@ -928,6 +1000,60 @@
         "border": {
           "$type": "color",
           "$value": "{color.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{ink.550}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{ink.0}"
+        }
+      },
+      "received": {
+        "$description": "Received (a sample has reached the lab): the success kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.success.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.success.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.success.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.success.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.success.on-solid}"
+        }
+      },
+      "not-received": {
+        "$description": "Not received (a sample has not reached the lab yet): the neutral kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{ink.550}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{ink.0}"
         }
       }
     }

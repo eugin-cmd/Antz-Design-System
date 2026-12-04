@@ -10,9 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../tokens.css?v=7c030d9b97">
-<link rel="stylesheet" href="../components.css?v=7c030d9b97">
-<link rel="stylesheet" href="../assets/site.css?v=7c030d9b97">
+<link rel="stylesheet" href="../tokens.css?v=026831bacc">
+<link rel="stylesheet" href="../components.css?v=026831bacc">
+<link rel="stylesheet" href="../assets/site.css?v=026831bacc">
 </head>
 <body data-page="badges">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,10 +33,11 @@
         </div>
 
         <h4 id="workflow-states">Workflow states</h4>
-        <p>Ten states shared by every module (RFC-006). Each has one colour, one icon and one word; the colour comes from a status kind, so no new colours. Use the icon version in lists and tables.</p>
+        <p>Twelve states shared by every module (RFC-006, amended by RFC-007). Each has one colour, one icon and one word; the colour comes from a status kind, so no new colours. Amber means work is under way; blue means waiting for someone. <b>Received</b> and <b>Not received</b> are sample states. Use the icon version in lists and tables, and the <b>solid</b> version for sample states so they read apart from test states.</p>
         <div class="demo demo--col">
-          <div class="chips"><span class="status status--icon status--draft"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Draft</span><span class="status status--icon status--submitted"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Submitted</span><span class="status status--icon status--in-progress"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>In progress</span><span class="status status--icon status--on-hold"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>On hold</span><span class="status status--icon status--awaiting-review"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Awaiting review</span><span class="status status--icon status--approved"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Approved</span><span class="status status--icon status--completed"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Completed</span><span class="status status--icon status--overdue"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Overdue</span><span class="status status--icon status--rejected"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Rejected</span><span class="status status--icon status--cancelled"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg>Cancelled</span></div>
-          <div class="chips"><span class="status status--draft">Draft</span><span class="status status--submitted">Submitted</span><span class="status status--in-progress">In progress</span><span class="status status--on-hold">On hold</span><span class="status status--awaiting-review">Awaiting review</span><span class="status status--approved">Approved</span><span class="status status--completed">Completed</span><span class="status status--overdue">Overdue</span><span class="status status--rejected">Rejected</span><span class="status status--cancelled">Cancelled</span></div>
+          <div class="chips"><span class="status status--icon status--draft"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg>Draft</span><span class="status status--icon status--submitted"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Submitted</span><span class="status status--icon status--in-progress"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>In progress</span><span class="status status--icon status--on-hold"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>On hold</span><span class="status status--icon status--awaiting-review"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Awaiting review</span><span class="status status--icon status--approved"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Approved</span><span class="status status--icon status--completed"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Completed</span><span class="status status--icon status--overdue"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>Overdue</span><span class="status status--icon status--rejected"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Rejected</span><span class="status status--icon status--cancelled"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg>Cancelled</span><span class="status status--icon status--received"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Received</span><span class="status status--icon status--not-received"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Not received</span></div>
+          <div class="chips"><span class="status status--draft">Draft</span><span class="status status--submitted">Submitted</span><span class="status status--in-progress">In progress</span><span class="status status--on-hold">On hold</span><span class="status status--awaiting-review">Awaiting review</span><span class="status status--approved">Approved</span><span class="status status--completed">Completed</span><span class="status status--overdue">Overdue</span><span class="status status--rejected">Rejected</span><span class="status status--cancelled">Cancelled</span><span class="status status--received">Received</span><span class="status status--not-received">Not received</span></div>
+          <div class="chips" aria-label="Sample states, solid"><span class="status status--icon status--solid status--received"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg>Received</span><span class="status status--icon status--solid status--in-progress"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>In progress</span><span class="status status--icon status--solid status--not-received"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>Not received</span><span class="status status--icon status--solid status--rejected"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Rejected</span></div>
         </div>
         <h4 id="highlight-and-glass">Highlight and glass</h4>
         <p>A bright highlight for new content, and a label on photos (RFC-005). Identity, never a status.</p>
@@ -54,7 +55,7 @@
 </main>
 </div>
 <div class="toast-region" id="toasts" role="status" aria-live="polite"></div>
-<script src="../components.js?v=7c030d9b97"></script>
-<script src="../assets/site.js?v=7c030d9b97"></script>
+<script src="../components.js?v=026831bacc"></script>
+<script src="../assets/site.js?v=026831bacc"></script>
 </body>
 </html>

@@ -71,3 +71,5 @@ keep working.
 
 ## Decision
 Accepted as recommended by the System Owner (Eugin Robinson), 3 December 2026, after the visual review. Target: 1.2.0-beta.11 for the minor step; the alias removals wait for 2.0.
+
+**Amended by RFC-007 (4 December 2026):** in progress is amber (caution), awaiting review is info, on hold is neutral; the sample states received and not received are added; every state has a solid badge.

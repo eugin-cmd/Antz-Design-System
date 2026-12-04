@@ -62,7 +62,8 @@ Look things up rather than relying on memory: names and values change between re
   `component phone-home` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
-  overdue, rejected, cancelled. Name the state; never pick a status colour by hand. Labels have three jobs: the status
+  overdue, rejected, cancelled, and for samples received and not received (RFC-007; sample states use the solid badge,
+  `.status--solid`; a test's "pending" is the word for submitted). Name the state; never pick a status colour by hand. Labels have three jobs: the status
   badge for the system's state of a thing, the chip for choices and filters, the tag chip for labels people apply.
 - **Old names:** the hero, figure and label blocks they replaced (for example `hero-photo`, `figures`, `.tag`) still
   work in old screens but never go in new work. `classes` leaves them out and names the replacement; `deprecated`

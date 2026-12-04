@@ -3546,6 +3546,14 @@
           "border": {
             "$type": "color",
             "$value": "{color.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{ink.550}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
           }
         },
         "submitted": {
@@ -3560,9 +3568,61 @@
           "border": {
             "$type": "color",
             "$value": "{color.info.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.info.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.info.on-solid}"
           }
         },
         "in-progress": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.caution.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.caution.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.caution.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.caution.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.caution.on-solid}"
+          }
+        },
+        "on-hold": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.neutral.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.neutral.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{ink.550}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
+          }
+        },
+        "awaiting-review": {
           "bg": {
             "$type": "color",
             "$value": "{color.info.bg}"
@@ -3574,34 +3634,14 @@
           "border": {
             "$type": "color",
             "$value": "{color.info.border}"
-          }
-        },
-        "on-hold": {
-          "bg": {
-            "$type": "color",
-            "$value": "{color.caution.bg}"
           },
-          "text": {
+          "solid": {
             "$type": "color",
-            "$value": "{color.caution.text}"
+            "$value": "{color.info.solid}"
           },
-          "border": {
+          "on-solid": {
             "$type": "color",
-            "$value": "{color.caution.border}"
-          }
-        },
-        "awaiting-review": {
-          "bg": {
-            "$type": "color",
-            "$value": "{color.caution.bg}"
-          },
-          "text": {
-            "$type": "color",
-            "$value": "{color.caution.text}"
-          },
-          "border": {
-            "$type": "color",
-            "$value": "{color.caution.border}"
+            "$value": "{color.info.on-solid}"
           }
         },
         "approved": {
@@ -3616,6 +3656,14 @@
           "border": {
             "$type": "color",
             "$value": "{color.success.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.success.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.success.on-solid}"
           }
         },
         "completed": {
@@ -3630,6 +3678,14 @@
           "border": {
             "$type": "color",
             "$value": "{color.success.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.success.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.success.on-solid}"
           }
         },
         "overdue": {
@@ -3644,6 +3700,14 @@
           "border": {
             "$type": "color",
             "$value": "{color.warning.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.warning.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.warning.on-solid}"
           }
         },
         "rejected": {
@@ -3658,6 +3722,14 @@
           "border": {
             "$type": "color",
             "$value": "{color.danger.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.danger.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.danger.on-solid}"
           }
         },
         "cancelled": {
@@ -3672,6 +3744,58 @@
           "border": {
             "$type": "color",
             "$value": "{color.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{ink.550}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
+          }
+        },
+        "received": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.success.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.success.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.success.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.success.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.success.on-solid}"
+          }
+        },
+        "not-received": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.neutral.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.neutral.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{ink.550}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
           }
         }
       }
