@@ -335,6 +335,11 @@
           "isNew": true
         },
         {
+          "href": "screen-mobile-home.html",
+          "title": "Mobile home",
+          "isNew": true
+        },
+        {
           "href": "screen-home-pharmacy.html",
           "title": "Home · one module",
           "isNew": true

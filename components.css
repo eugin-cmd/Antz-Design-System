@@ -346,6 +346,11 @@ button.row:hover, a.row:hover, label.row:hover { background: var(--color-surface
   .dialog-backdrop { padding: 0; place-items: end stretch; }
   .dialog { width: 100%; max-height: 92vh; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
 }
+/* The same inside a phone-sized app frame (screen previews, embedded shells) */
+@container shell (max-width: 599.98px) {
+  .shell-host .dialog-backdrop { padding: 0; place-items: end stretch; }
+  .shell-host .dialog { width: 100%; max-height: 92%; border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+}
 
 /* ── Progress and stepper ─────────────────────────────────────────────── */
 .progress { height: 6px; border-radius: var(--radius-full); background: var(--color-surface-muted); overflow: hidden; }
@@ -2186,7 +2191,7 @@ a.rec:hover { background: var(--color-surface-hover); }
 .class-card > span:last-child { display: flex; flex-direction: column; gap: var(--space-1); }
 @container shell (max-width: 599.98px) {
   .modnav .modnav__sub, .modnav > .search { display: none; } /* the phone strip shows the pages only */
-  .quick-dock { display: none; } /* the tab bar carries these on phones */
+  .quick-dock:not(.quick-dock--home) { display: none; } /* the tab bar carries these on phones; a home keeps its launcher dock (DD-011) */
 }
 fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { min-width: 0; margin: 0; padding: 0; border: 0; }
 .dialog__tabs { width: auto; }
@@ -2503,6 +2508,7 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 .home-head.is-folded .home-head__fold { grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-bottom: calc(var(--space-3) * -1); }
 .home-head.is-folded .home-head__mini { display: inline-grid; }
 .home-head .search input { width: 0; } /* the search shrinks on narrow phones; flex fills the row */
+.screen__scroll > .home-head:first-child { top: calc(var(--space-3) * -1); margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) 0; } /* flush with the frame, so nothing shows above it */
 .home-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .home-head .chips > * { flex: none; }
 

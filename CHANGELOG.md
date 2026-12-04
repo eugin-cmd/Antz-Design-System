@@ -21,6 +21,7 @@ Every phone home page now uses the **launcher dock** instead of a bottom tab bar
 - `components.js`: the fold, Top, the grid/list switch and search filtering (`input[data-filter]`).
 - React: `QuickDock`, `Launcher`, `ActionGroups`, `HomeHeader` and `Observation`, each proven against its CSS version.
 - Docs: new page Pattern components › Phone home. Left out on purpose: the moving "climate" background.
+- **Mobile home screen** (Screens › Mobile home): the parts put together in four frames; the launcher dock on phones, the side rail from tablet up. Dialogs now open as bottom sheets inside phone-sized app frames too, and the home dock is no longer hidden on phones by the older quick-dock rule.
 
 ## 1.2.0-beta.13 (3 December 2026)
 

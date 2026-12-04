@@ -120,3 +120,17 @@ test('the header, dock and sheets fit a narrow 320px phone', async ({ page: tab 
     expect(fits, sel).toBe(true);
   }
 });
+
+test('Mobile home screen: the dock on phones, the rail from tablet up, sheets from the bottom', async ({ page: tab }) => {
+  await tab.goto(page('pages/screen-mobile-home.html'));
+  const phone = tab.locator('[data-device="mobile"] .device__frame'), tablet = tab.locator('[data-device="tablet-p"] .device__frame');
+  await expect(phone.locator('.quick-dock--home')).toBeVisible();
+  await expect(phone.locator('.tabbar')).toBeHidden();
+  await expect(tablet.locator('.quick-dock--home')).toBeHidden();
+  await expect(tablet.locator('.tabbar')).toBeVisible();
+  await tab.locator('.device-bar [data-view="mobile"]').click();
+  await phone.locator('.quick-dock--home [aria-label="Modules"]').click();
+  const sheet = phone.locator('.dialog-backdrop:not([hidden]) .dialog');
+  await expect(sheet).toBeVisible();
+  await expect.poll(async () => { const [s, f] = await Promise.all([sheet.boundingBox(), phone.boundingBox()]); return Math.abs((s.y + s.height) - (f.y + f.height)) < 2; }).toBe(true);
+});
