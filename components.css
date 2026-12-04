@@ -3353,8 +3353,10 @@ a.egg-card:hover { background: var(--color-surface-hover); }
 .slider { --lo: 0%; --hi: 100%; display: flex; flex-direction: column; gap: var(--space-1-5); }
 .slider__value { font-size: var(--text-lg); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .slider__track { position: relative; height: var(--space-6); }
-.slider__track::before { content: ''; position: absolute; inset: calc(50% - 3px) 0 auto; height: 6px; border-radius: var(--radius-full); background: linear-gradient(to right, var(--color-surface-muted) var(--lo), var(--color-accent-indicator) var(--lo) var(--hi), var(--color-surface-muted) var(--hi)); }
-.slider__track input { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.slider__track::before, .slider__track::after { content: ''; position: absolute; pointer-events: none; top: calc(50% - var(--space-0-5) * 1.5); height: calc(var(--space-0-5) * 3); border-radius: var(--radius-full); }
+.slider__track::before { left: 0; right: 0; background: var(--color-surface-muted); }
+.slider__track::after { left: var(--lo); right: calc(100% - var(--hi)); background: var(--color-accent-indicator); }
+.slider__track input { position: absolute; z-index: 1; inset: 0; width: 100%; margin: 0; background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; }
 .slider__track input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--space-6); height: var(--space-6); border-radius: var(--radius-full); background: var(--color-surface); box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent-indicator), var(--shadow-xs); pointer-events: auto; cursor: grab; }
 .slider__track input::-moz-range-thumb { width: var(--space-6); height: var(--space-6); border: 0; border-radius: var(--radius-full); background: var(--color-surface); box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent-indicator), var(--shadow-xs); pointer-events: auto; cursor: grab; }
 .slider__track input:focus-visible::-webkit-slider-thumb { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: 2px; }
