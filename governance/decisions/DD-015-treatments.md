@@ -32,3 +32,13 @@ The Deworming section of the Antz Mobile handoff (114 UI screens, 27 May 2025;
 ## Drift corrected as screens move onto the system
 A teal module home, navy choice cards and buttons, uppercase labels, yellow note fields, a red Pending count and the
 red "CS" tile.
+
+## Amendment, 4 December 2026: follow-ups
+From the Follow up section of the Antz Mobile handoff (8 Apr 2026; `references-private/designers/follow-up/`), approved by
+the System Owner with the recommended answers:
+1. The treatment card gains **Upcoming** (`.treatment--upcoming`, React state `upcoming`): the Submitted colour with the
+   calendar mark. A follow-up is a treatment card with its own actions (`.treatment__actions`, React `actions`).
+2. The action words are **Reschedule** and **Cancel follow-up**, the same on the card and in the selection bar.
+3. Due today, Overdue and Upcoming are filter tabs with counts, not large coloured numbers; only Overdue takes its colour.
+4. A follow-up can be for an animal, a group or an enclosure; the card's head takes any subject.
+5. Screen: Follow-up. No new tokens.

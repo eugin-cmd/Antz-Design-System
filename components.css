@@ -2896,6 +2896,7 @@ a.breakdown__row:hover { background: var(--color-surface-hover); }
 .treatment__record > div { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2); }
 .treatment__record .kv { font-size: var(--text-sm); }
 .treatment__by { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+.treatment--upcoming { --st: var(--color-state-submitted-text); }
 .treatment--due { --st: var(--color-state-in-progress-text); }
 .treatment--overdue { --st: var(--color-state-overdue-text); }
 .treatment--given { --st: var(--color-state-completed-text); }
@@ -3025,3 +3026,6 @@ svg.vital__trend { width: 100%; overflow: visible; }
 .precaution__by { font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .precaution__avoid { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--space-6); padding: 0 var(--space-2); border-radius: var(--radius-full); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-danger-on-solid); background: var(--color-danger-solid); }
 .precaution__avoid .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
+
+/* Follow-ups (DD-015 amendment): the card's own actions, Cancel follow-up and Reschedule */
+.treatment__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }

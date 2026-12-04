@@ -85,6 +85,8 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Follow-ups (DD-015 amendment):** a follow-up is a `.treatment` card; Upcoming is `.treatment--upcoming`; actions go in
+  `.treatment__actions` and read "Reschedule" and "Cancel follow-up"; counts are filter tabs, not big coloured numbers.
 - **Patient record (DD-017):** a column of `.record-section` cards (title, count, View all); vitals as `.vital` tiles in a
   `.scroll-row` (bars for amounts, a line for rates); symptoms as `.finding` rows with one `.severity` scale (Mild neutral,
   Moderate caution, Severe danger; never High or Medium) and the course in words; assessments carry a plain word

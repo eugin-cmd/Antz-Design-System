@@ -567,6 +567,10 @@
           "isNew": true
         },
         {
+          "href": "screen-follow-up.html",
+          "title": "Follow-up"
+        },
+        {
           "href": "screen-approvals.html",
           "title": "Approvals",
           "isNew": true

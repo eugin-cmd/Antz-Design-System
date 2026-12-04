@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Follow-ups (DD-015 amendment)
+From the Follow up section of the Antz Mobile handoff (8 Apr 2026):
+- The treatment card gains **Upcoming** (`.treatment--upcoming`, React `state="upcoming"`) and its own actions (`.treatment__actions`, React `actions`): Reschedule and Cancel follow-up.
+- Docs: Screens › Follow-up.
+
 ### Patient record (DD-017)
 From the 22 Sep 2026 revision of the Hospital section of the Antz Mobile handoff (8 new tablet screens; the other 17 were built in DD-016):
 - **Record section** (`.record-section`): a card with a title, a count and View all; **scroll row** (`.scroll-row`) for tiles that scroll sideways.

@@ -6,6 +6,7 @@ const PG = page('packages/react/playground/index.html');
 const DOCS = page('pages/treatment-parts.html');
 const CASES = [
   ['treatment · due', '#tr-card .treatment--due', '[data-tr="due"] .treatment'],
+  ['follow-up · upcoming', '#tr-card .treatment--upcoming', '[data-tr="upcoming"] .treatment'],
   ['dose calculator', '#tr-dose .dose-calc:not(.is-missing)', '[data-tr="calc"] .dose-calc'],
   ['rate field', '#tr-rate .rate-field', '[data-tr="rate"] .rate-field'],
   ['date from now', '#tr-fromnow .from-now', '[data-tr="fromnow"] .from-now'],

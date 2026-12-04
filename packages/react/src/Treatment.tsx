@@ -62,9 +62,9 @@ export function FromNowField({ label = 'Follow-up in', resultLabel = 'Next follo
   );
 }
 
-export type TreatmentState = 'due' | 'overdue' | 'given' | 'skipped' | 'stopped';
-const MARK: Record<TreatmentState, AntzIconName> = { due: 'clock', overdue: 'alert', given: 'check', skipped: 'pause', stopped: 'minus' };
-const WHEN: Record<TreatmentState, AntzIconName> = { due: 'calendar', overdue: 'calendar', given: 'check', skipped: 'pause', stopped: 'minus' };
+export type TreatmentState = 'upcoming' | 'due' | 'overdue' | 'given' | 'skipped' | 'stopped';
+const MARK: Record<TreatmentState, AntzIconName> = { upcoming: 'calendar', due: 'clock', overdue: 'alert', given: 'check', skipped: 'pause', stopped: 'minus' };
+const WHEN: Record<TreatmentState, AntzIconName> = { upcoming: 'calendar', due: 'calendar', overdue: 'calendar', given: 'check', skipped: 'pause', stopped: 'minus' };
 export interface TreatmentCardProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'onSelect'> {
   state: TreatmentState;
   animal: { id: string; species: string; detail?: string; image: string };
@@ -79,9 +79,11 @@ export interface TreatmentCardProps extends Omit<HTMLAttributes<HTMLElement>, 'c
   onAddWeight?(): void;
   /** The record of a given, skipped or stopped treatment. */
   record?: ReactNode;
+  /** Follow-ups: Cancel follow-up and Reschedule. */
+  actions?: ReactNode;
 }
-/** One animal's treatment: due, overdue, given, skipped or stopped (DD-015). */
-export function TreatmentCard({ state, animal, caseId, when, weight, dose, selected, onSelect, onAddWeight, record, className, ...rest }: TreatmentCardProps) {
+/** One animal's treatment or follow-up: upcoming, due, overdue, given, skipped or stopped (DD-015). */
+export function TreatmentCard({ state, animal, caseId, when, weight, dose, selected, onSelect, onAddWeight, record, actions, className, ...rest }: TreatmentCardProps) {
   return (
     <article className={cx('treatment', `treatment--${state}`, className)} {...rest}>
       <div className="treatment__head">
@@ -98,6 +100,7 @@ export function TreatmentCard({ state, animal, caseId, when, weight, dose, selec
         </div>
       </div>
       {record && <details className="treatment__record"><summary>Record <Icon name="chevron-down" /></summary><div>{record}</div></details>}
+      {actions && <div className="treatment__actions">{actions}</div>}
     </article>
   );
 }

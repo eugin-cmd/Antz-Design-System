@@ -68,3 +68,20 @@ test('Treatment record screen: given treatments keep Undo; the stopped one is no
   await expect(f.locator('.treatment--given').first().getByRole('button', { name: 'Undo' })).toBeVisible();
   await expect(f.locator('.treatment--stopped .treatment__mark')).toHaveCSS('background-color', rgb(token('--color-state-cancelled-text')));
 });
+
+test('follow-ups: Upcoming uses the Submitted colour; Cancel follow-up and Reschedule are named', async ({ page: tab }) => {
+  await tab.goto(page('pages/treatment-parts.html'));
+  const c = tab.locator('#tr-card .treatment--upcoming');
+  await expect(c.locator('.treatment__mark')).toHaveCSS('background-color', rgb(token('--color-state-submitted-text')));
+  for (const n of ['Cancel follow-up', 'Reschedule']) await expect(c.getByRole('button', { name: n })).toBeVisible();
+});
+
+test('Follow-up screen: counts as tabs, the module tab bar, the selection bar', async ({ page: tab }) => {
+  await tab.goto(page('pages/screen-follow-up.html'));
+  const f = tab.locator('[data-device="tablet-p"] .device__frame');
+  await expect(f.locator('.tabbar [aria-current="page"]')).toHaveText('Medical cases');
+  await expect(f.getByRole('tab', { name: /Overdue/ })).toContainText('543');
+  await expect(f.locator('.selection-bar').getByRole('button', { name: 'Reschedule' })).toBeVisible();
+  const m = tab.locator('[data-device="mobile"] .device__frame');
+  expect(await m.evaluate((x) => x.scrollWidth <= x.clientWidth + 1)).toBe(true);
+});
