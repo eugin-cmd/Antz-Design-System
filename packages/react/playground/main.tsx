@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -331,6 +331,17 @@ function App() {
               { name: 'Amoxicillin', sub: '250 mg', cells: ['given', 'missed', 'due', <span className="t-muted" aria-label="Not scheduled">—</span>, null] },
               { name: 'Meloxicam', sub: '1 ml', cells: ['skipped', null, 'due', null, null] }]} /></div>
             <div data-hd="note" style={{ maxWidth: 560 }}><NoteEditor initial="<p>Responded well to today’s fluid therapy.</p>" /></div>
+          </div>
+        </section>
+
+        <section id="species"><h2>Species</h2><p className="pg-lead">Taxonomy ladder and path, IUCN status, add-and-select list and hybrid parents.</p>
+          <div className="pg-panel">
+            <div data-sp="ladder" style={{ maxWidth: 390 }}><TaxonLadder levels={[{ rank: 'Class', common: 'Mammals', latin: 'Mammalia' }, { rank: 'Order', common: 'Carnivores', latin: 'Carnivora' }, { rank: 'Family', common: 'Cats', latin: 'Felidae' }, { rank: 'Genus', common: 'Big cats', latin: 'Panthera' }, { rank: 'Species', common: 'Leopard', latin: 'Panthera pardus' }]} /></div>
+            <div data-sp="path"><TaxonPath names={['Mammalia', 'Carnivora', 'Felidae', 'Panthera']} /></div>
+            <div data-sp="iucn" className="pg-row"><IucnStatus code="en" /><IucnStatus code="ex" /></div>
+            <div data-sp="picker" style={{ maxWidth: 390 }}><IucnPicker value="lc" onChange={() => undefined} /></div>
+            <div data-sp="morphs" style={{ maxWidth: 390 }}><AddSelect title="23 morphs" addLabel="Add a morph" items={['Albino', 'Melanistic', 'Leucistic', ...Array.from({ length: 20 }, (_, i) => `Morph ${i + 4}`)].map((name) => ({ name }))} /></div>
+            <div data-sp="hybrid" style={{ maxWidth: 390 }}><ParentPair parents={[1, 2, 3].map((i) => <div key={i} className="field"><label className="field__label" htmlFor={`pg-hy-${i}`}>Parent {i}</label><input className="input" id={`pg-hy-${i}`} placeholder="Choose a species" /></div>)} /></div>
           </div>
         </section>
 

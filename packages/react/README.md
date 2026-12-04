@@ -75,6 +75,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `MonitorCard` | DD-019: one monitored parameter: schedule, latest reading, normal range and trend |
 | `TimeGrid`, `Slot` | DD-019: a day by the hour; dose states Given, Due, Missed, Skipped |
 | `NoteEditor` | DD-019: a clinical note with bold, italic, lists, files and dictation |
+| `TaxonLadder`, `TaxonPath` | DD-020: taxonomy root first; the ranks above a species in one line |
+| `IucnStatus`, `IucnPicker` | DD-020: IUCN code and name; pick a status with its meaning |
+| `AddSelect` | DD-020: a counted list of chosen items with add, remove and +N more |
+| `ParentPair` | DD-020: a hybrid's parents joined by × |
 
 ## Working on it
 

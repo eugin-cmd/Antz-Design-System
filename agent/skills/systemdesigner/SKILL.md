@@ -85,6 +85,10 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Species (DD-020):** taxonomy is a `.taxon-ladder`, root first (never a pyramid), with `.taxon-path` in rows; IUCN is
+  `.iucn` (code and name, signal tones) picked from `.iucn-list`; breeds, morphs, localities and bodies use `.add-select`;
+  hybrids use `.parent-pair`; new taxa use `.taxon-form`. After saving a new record, stay on it with a message and Done.
+  `component species-parts` shows them.
 - **Hospital detail (DD-019):** many record sections use `.section-tabs` (a `.segmented--scroll` strip plus an all-sections
   menu); monitored parameters are `.monitor` cards (Overdue in words); readings and dose rounds by the hour are a `.time-grid`
   with `.slot--given|due|missed|skipped`; clinical notes are written in `.note-editor` (bold, italic, lists only) and shown as

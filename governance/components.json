@@ -2021,6 +2021,62 @@
       "family": "domain-medical",
       "status": "beta",
       "docs": "pages/hospital-detail-parts.html"
+    },
+    {
+      "block": "taxon-ladder",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "taxon-path",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "iucn",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "add-select",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "parent-pair",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "taxon-form",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "iucn-list",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "iucn-option",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/species-parts.html"
     }
   ]
 }

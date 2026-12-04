@@ -235,6 +235,10 @@
           "title": "Hospital detail"
         },
         {
+          "href": "species-parts.html",
+          "title": "Species"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -473,6 +477,14 @@
         {
           "href": "screen-hospital-monitoring.html",
           "title": "Patient monitoring"
+        },
+        {
+          "href": "screen-species-details.html",
+          "title": "Species details"
+        },
+        {
+          "href": "screen-species-add.html",
+          "title": "Add species"
         },
         {
           "href": "screen-hospital-incoming.html",

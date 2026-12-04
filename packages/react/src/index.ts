@@ -33,4 +33,5 @@ export { TreatmentCard, DoseCalc, MeasureField, RateField, DoseRate, FromNowFiel
 export { PatientCard, VisitType, Condition, Stay, ListGroup, type PatientCardProps, type VisitKind, type ConditionKind, type ListGroupProps } from './Hospital';
 export { RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, type RecordSectionProps, type VitalTileProps, type SeverityLevel, type FindingProps, type MedicationCourseProps, type PrecautionCardProps } from './Record';
 export { SectionTabs, MonitorCard, TimeGrid, Slot, NoteEditor, type SectionTabsProps, type MonitorCardProps, type TimeGridProps, type SlotState, type NoteEditorProps } from './HospitalDetail';
+export { TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, IUCN, type TaxonLevel, type IucnCode, type IucnPickerProps, type AddSelectProps, type ParentPairProps } from './Species';
 export { cx } from './cx';

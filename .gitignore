@@ -9,3 +9,6 @@ tests/browser/playwright-report/
 # Private reference material (Style 7 snapshots, designers' screens): never committed, the repository is public
 references-private/
 packages/react/dist/
+
+# Throwaway capture scripts written during design intake
+tests/browser/_*.mjs

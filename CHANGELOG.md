@@ -4,6 +4,16 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Species (DD-020)
+From the Species sections of the Antz Mobile handoff (Dec 2025 form and dashboard, Apr 2026 review notes):
+- **Taxonomy ladder** (`.taxon-ladder`), root first, and the one-line **taxonomy path** (`.taxon-path`).
+- **IUCN status** (`.iucn`, `.iucn-list`): code and name on the signal colours; the picker shows each meaning.
+- **Add-and-select list** (`.add-select`), **hybrid parents** (`.parent-pair`) and the **new taxon form** (`.taxon-form`).
+- Forms rule: a create flow stays on the record after saving, with a message and Done. One field style in every state.
+- Fix: photos in file tiles fill the tile.
+- React: `TaxonLadder`, `TaxonPath`, `IucnStatus`, `IucnPicker`, `AddSelect`, `ParentPair`.
+- Docs: Pattern components › Species; Screens › Species details, Add species.
+
 ### Hospital detail (DD-019)
 From the Hospital detail screen flow of the Antz Mobile handoff (22 Sep 2026):
 - **Section tabs** (`.section-tabs`, `.segmented--scroll`): many record sections in a strip that scrolls, with a menu of all sections.
