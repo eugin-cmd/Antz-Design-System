@@ -85,6 +85,12 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Patient record (DD-017):** a column of `.record-section` cards (title, count, View all); vitals as `.vital` tiles in a
+  `.scroll-row` (bars for amounts, a line for rates); symptoms as `.finding` rows with one `.severity` scale (Mild neutral,
+  Moderate caution, Severe danger; never High or Medium) and the course in words; assessments carry a plain word
+  (Tentative, Prognosis guarded), not a colour; medicines as `.course` (dose times, Day 3 of 7, dates, route, note;
+  Controlled in words); adverse effects as `.precaution` (Avoid); notes are comments; list beside a record is
+  `.split--list`. `component patient-record` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
   overdue, rejected, cancelled, and for samples received and not received, and for audits discrepancy and unverified (RFC-007, RFC-008; sample states use the solid badge,

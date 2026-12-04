@@ -227,6 +227,10 @@
           "isNew": true
         },
         {
+          "href": "patient-record.html",
+          "title": "Patient record"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -453,6 +457,14 @@
           "href": "screen-hospital-care.html",
           "title": "Hospital care",
           "isNew": true
+        },
+        {
+          "href": "screen-hospital-record.html",
+          "title": "Patient record"
+        },
+        {
+          "href": "screen-hospital-discharge.html",
+          "title": "Discharge details"
         },
         {
           "href": "screen-hospital-incoming.html",

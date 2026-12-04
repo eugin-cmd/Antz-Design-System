@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -299,6 +299,23 @@ function App() {
             <div data-ho="group" style={{ maxWidth: 810 }}><ListGroup open title="Leopard" subtitle="Panthera pardus" image={IMG + 'species/indian-leopard.webp'} count={3}>
               <PatientCard animal={{ tag: '123456', aid: '87546/24', species: 'Leopard', site: 'North camp', image: IMG + 'species/indian-leopard.webp' }} facts={<span className="patient__line"><VisitType kind="emergency" /><span>MED-12350</span></span>} />
             </ListGroup></div>
+          </div>
+        </section>
+
+        <section id="patient-record"><h2>Patient record</h2><p className="pg-lead">Record sections, vitals tiles, severity and findings, medication courses and the precaution card.</p>
+          <div className="pg-panel">
+            <div data-rec="vitals" style={{ maxWidth: 520 }}><RecordSection title="Monitoring" meta="8 parameters monitored" href="#"><ScrollRow label="Vital signs">
+              <li><VitalTile label="Weight" value="215.2" unit="kg" when="Today" readings={[214, 214.5, 214.2, 214.8, 215, 214.9, 215.1, 215.2]} href="#" /></li>
+              <li><VitalTile label="Temperature" value="38" unit="°C" when="1 h ago" readings={[38.6, 38.9, 38.4, 38.2, 38.3, 38.0]} trend="line" href="#" /></li>
+              <li><VitalTile label="Heart rate" value="72" unit="bpm" when="1 h ago" readings={[80, 78, 76, 74, 75, 72]} trend="line" href="#" /></li>
+              <li><VitalTile label="Food intake" value="6.5" unit="kg" when="Yesterday" readings={[3, 4, 4.5, 5, 6, 6.5]} href="#" /></li>
+            </ScrollRow></RecordSection></div>
+            <div data-rec="findings" style={{ maxWidth: 520 }}><div className="pg-row"><Severity level="mild" /><Severity level="moderate" /><Severity level="severe" /></div>
+              <Finding name="Reduced appetite" course={<>Day 2 · <em>new</em></>} severity="severe" />
+              <Finding name="Closed fracture, right radius" course="Since 14 Jun 2026" word="Prognosis guarded" /></div>
+            <div data-rec="course" style={{ maxWidth: 520 }}><MedicationCourse medicine="Ibuprofen" frequency="3 times a day · 3 doses" doses={[{ time: '07:00', amount: '500 mg' }, { time: '15:00', amount: '500 mg' }, { time: '23:00', amount: '500 mg' }]} day={3} days={7} from="18 Jun" to="24 Jun" href="#" /></div>
+            <div data-rec="followup" style={{ maxWidth: 520 }}><MedicationCourse medicine="Meloxicam 1.5 mg/ml" frequency="Every 3 days" controlled doses={[{ time: '10:00', amount: '1 ml' }, { time: '13:00', amount: '1 ml' }, { time: '20:00', amount: '1 ml' }, { time: '22:00', amount: '1 ml' }]} from="5 Feb" to="11 Feb" route="Oral" note="Give it with water" href="#" /></div>
+            <div data-rec="precaution" style={{ maxWidth: 520 }}><ScrollRow label="Precautions"><li><PrecautionCard medicine="Dolo 650 mg" generic="Paracetamol" by="MED-11876/24 · stopped 21 Mar 2024" /></li></ScrollRow></div>
           </div>
         </section>
 

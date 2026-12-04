@@ -66,6 +66,11 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `PatientCard` | DD-016: one patient row for every hospital stage, with a facts slot, actions and the reason |
 | `VisitType`, `Condition`, `Stay` | DD-016: visit category, health condition, length of stay |
 | `ListGroup` | DD-016: a title and a count that open to their rows |
+| `RecordSection`, `ScrollRow` | DD-017: a patient record section with View all; a row that scrolls sideways |
+| `VitalTile` | DD-017: one vital sign, the latest reading and a tiny trend (bars or line) |
+| `Severity`, `Finding` | DD-017: Mild, Moderate, Severe; a symptom or assessment with its course in words |
+| `MedicationCourse` | DD-017: how often, dose times, the day of the course, dates, route and note |
+| `PrecautionCard` | DD-017: a medicine that caused an adverse effect, to avoid |
 
 ## Working on it
 

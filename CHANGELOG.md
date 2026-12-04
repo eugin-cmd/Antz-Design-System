@@ -2,6 +2,19 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Patient record (DD-017)
+From the 22 Sep 2026 revision of the Hospital section of the Antz Mobile handoff (8 new tablet screens; the other 17 were built in DD-016):
+- **Record section** (`.record-section`): a card with a title, a count and View all; **scroll row** (`.scroll-row`) for tiles that scroll sideways.
+- **Vitals tile** (`.vital`): one reading with a tiny trend, bars for amounts and a line for rates; opens its history.
+- **Severity and findings** (`.severity`, `.finding`): one scale for symptoms, Mild (neutral), Moderate (caution), Severe (danger), with the course in words; assessments carry a plain word, not a colour. No new tokens.
+- **Medication course** (`.course`, `.dose-times`): how often, dose times (more than three fold into "+N more"), Day 3 of 7 with a meter, dates, route and note; Controlled in words.
+- **Precaution card** (`.precaution`): a medicine that caused an adverse effect, to avoid.
+- **List beside a record** (`.split--list`).
+- React: `RecordSection`, `ScrollRow`, `VitalTile`, `Severity`, `Finding`, `MedicationCourse`, `PrecautionCard`.
+- Docs: Pattern components › Patient record; Screens › Patient record, Discharge details.
+
 ## 1.2.0-beta.16 (4 December 2026)
 
 Three more modules from the Antz Mobile handoff, all built in the Style 7 look. **Audits** (DD-014): the count check, the signed attestation, the state breakdown and the two-sided swipe, with two new states, *Discrepancy* (coral) and *Unverified* (grey) (RFC-008). **Treatments** (DD-015): the treatment card, the dose calculator, measure and rate fields, the dose rate, the date-from-now field and stock. **Hospital** (DD-016): the patient card with condition, visit type and length of stay, and the collapsible list group. Also the June 2025 revision of announcements (carousel counter on a fade, contain photos, audience summary). Six new screens and sixteen new React components.
