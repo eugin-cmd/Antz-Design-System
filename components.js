@@ -244,6 +244,7 @@
    Outside click and Escape close it; focus returns to the trigger.
    Dialogs: data-dialog-open="<id>" shows <div class="dialog-backdrop" id hidden>;
    data-dialog-close, a click on the backdrop itself, or Escape close it. Focus stays inside while open.
+   data-dialog-required on the backdrop: only its data-dialog-close button closes it (acknowledgements).
    Pickers: .picker__opt marks the chosen option (aria-selected) and closes its popover.
             An option's data-icon also swaps the trigger's [data-pick-icon] (the sort menu).
    Choices: role="radio" chips in a group (.filter-panel fieldset) are single choice.
@@ -303,7 +304,7 @@
     }
     if ((t = e.target.closest('[data-dialog-open]'))) { var d = byId(t, t.getAttribute('data-dialog-open')); if (d) openDialog(d, t); return; }
     if ((t = e.target.closest('[data-dialog-close]'))) { closeDialog(t.closest('.dialog-backdrop')); return; }
-    if (e.target.classList && e.target.classList.contains('dialog-backdrop') && e.target.id) { closeDialog(e.target); return; }
+    if (e.target.classList && e.target.classList.contains('dialog-backdrop') && e.target.id && !e.target.hasAttribute('data-dialog-required')) { closeDialog(e.target); return; }
     if ((t = e.target.closest('.widget__remove'))) {
       var w = t.closest('.widget, .board > *'); if (w) { w.hidden = true; w.setAttribute('data-removed', ''); }
       return;
@@ -381,7 +382,7 @@
     if (e.key === 'Tab') { trap(e); return; }
     if (e.key !== 'Escape') return;
     if (openPop) { closePop(true); return; }
-    var d = (lastDialogTrigger && lastDialogTrigger.closest('.shell-host') || doc).querySelector('.dialog-backdrop[id]:not([hidden])') || doc.querySelector('.dialog-backdrop[id]:not([hidden])'); if (d) closeDialog(d);
+    var d = (lastDialogTrigger && lastDialogTrigger.closest('.shell-host') || doc).querySelector('.dialog-backdrop[id]:not([hidden])') || doc.querySelector('.dialog-backdrop[id]:not([hidden])'); if (d && !d.hasAttribute('data-dialog-required')) closeDialog(d); /* an acknowledgement only closes from its button */
   });
 
   /* Tables (DD-006): sortable headings and row selection */
@@ -519,4 +520,45 @@
     var x = drag.start + (e.clientX - drag.x0), open = drag.moved ? x < -width(s) / 2 : s.classList.contains('is-open');
     s.classList.toggle('is-open', open); s.style.setProperty('--swipe-x', open ? -width(s) + 'px' : '0px'); justDragged = drag.moved; drag = null;
   });
+})();
+
+/* ── Announcements (1.2, DD-013) ───────────────────────────────────────────────
+   .carousel                  the counter ("2 / 6") and dots follow the scroll; the arrows move one slide
+   .pick-group [data-select-all]  ticks or clears every box in its group; the summary counts what is ticked
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  function slides(c) { return c.querySelector('.carousel__track').children; }
+  function index(c) { var t = c.querySelector('.carousel__track'); var w = t.children[0] ? t.children[0].offsetWidth : 1; return Math.round(t.scrollLeft / Math.max(1, w)); }
+  function sync(c) {
+    var n = slides(c).length, i = Math.min(n - 1, index(c));
+    var cnt = c.querySelector('.carousel__count'); if (cnt) cnt.textContent = (i + 1) + ' / ' + n;
+    c.querySelectorAll('.dots i').forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+  }
+  doc.addEventListener('scroll', function (e) { var t = e.target; if (t.classList && t.classList.contains('carousel__track')) sync(t.closest('.carousel')); }, true);
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.carousel__prev, .carousel__next');
+    if (b) {
+      var c = b.closest('.carousel'), t = c.querySelector('.carousel__track'), w = t.children[0] ? t.children[0].offsetWidth : 0;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      t.scrollBy({ left: b.classList.contains('carousel__next') ? w : -w, behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    var a = e.target.closest && e.target.closest('.pick-group [data-select-all]');
+    if (a) {
+      var g = a.closest('.pick-group'), boxes = g.querySelectorAll('.pick-group__body input[type="checkbox"]');
+      var all = Array.prototype.every.call(boxes, function (x) { return x.checked; });
+      boxes.forEach(function (x) { x.checked = !all; });
+      a.setAttribute('aria-pressed', String(!all)); count(g);
+      boxes[0] && boxes[0].dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+  function count(g) {
+    var n = g.querySelectorAll('.pick-group__body input[type="checkbox"]:checked').length, s = g.querySelector('summary small');
+    if (s) s.textContent = n ? n + ' selected' : '';
+  }
+  doc.addEventListener('change', function (e) { var g = e.target.closest && e.target.closest('.pick-group'); if (g) count(g); });
+  function init() { doc.querySelectorAll('.carousel').forEach(sync); doc.querySelectorAll('.pick-group').forEach(count); }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();

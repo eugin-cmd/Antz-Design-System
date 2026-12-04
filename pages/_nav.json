@@ -260,6 +260,11 @@
           "title": "Post card"
         },
         {
+          "href": "announcements-parts.html",
+          "title": "Comments and announcements",
+          "isNew": true
+        },
+        {
           "href": "attachments.html",
           "title": "Attachments"
         },
@@ -432,6 +437,21 @@
         {
           "href": "screen-announcements.html",
           "title": "Announcements",
+          "isNew": true
+        },
+        {
+          "href": "screen-announcement-create.html",
+          "title": "New announcement",
+          "isNew": true
+        },
+        {
+          "href": "screen-announcement-details.html",
+          "title": "Announcement",
+          "isNew": true
+        },
+        {
+          "href": "screen-announcement-popup.html",
+          "title": "Pop-up announcement",
           "isNew": true
         },
         {

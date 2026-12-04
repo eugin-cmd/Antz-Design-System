@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -26,6 +26,9 @@ function App() {
   const [tubes, setTubes] = useState(2);
   const [picked, setPicked] = useState(2);
   const [labLog, setLabLog] = useState('');
+  const [draft, setDraft] = useState('');
+  const [annLog, setAnnLog] = useState('');
+  const [sites, setSites] = useState<Record<string, boolean>>({ 'North camp': true, 'River park': true, 'Wetland reserve': false, 'Hill station': false });
   const states = Object.keys(WORKFLOW_STATES) as WorkflowState[];
   return (
     <>
@@ -228,6 +231,24 @@ function App() {
             <div data-lab="swipe" style={{ maxWidth: 390 }}><SwipeRow actions={[{ label: 'Change', icon: 'swap', kind: 'change', onClick: () => setLabLog('change') }, { label: 'Delete', icon: 'trash', kind: 'delete', onClick: () => setLabLog('delete') }]}>
               <ContainerRow name="Plain red top tube" volume="5 ml" end={<IconButton icon="more-v" label="More for plain red top tube" variant="ghost" size="sm" />} /></SwipeRow></div>
             <div data-lab="codes"><Barcodes codes={['SMP-250042-1']} /></div>
+          </div>
+        </section>
+
+        <section id="announcements"><h2>Comments and announcements</h2><p className="pg-lead">Comments, the comment box, the audience, the acknowledgement and the carousel. Last action: <span data-testid="ann">{annLog}</span></p>
+          <div className="pg-panel">
+            <div data-ann="comments" style={{ maxWidth: 390 }}><Comments days={[{ day: 'Today', comments: <>
+              <Comment author={{ name: 'Meera Kulkarni', initials: 'MK' }} time="12:30" dateTime="2026-12-04T12:30" text="Thanks for the update. The keepers at the aviary have the new times." onReply={() => setAnnLog('reply')} menu={<IconButton icon="more-v" label="More for Meera Kulkarni's comment" variant="ghost" size="sm" />} />
+              <Comment author={{ name: 'Joel Bhatt', initials: 'JB' }} time="18:23" text="Meeting point for the walk:" attachments={<Place name="Sector 24, north gate" address="Near the elephant camp service road" href="#announcements" />} menu={<IconButton icon="more-v" label="More for Joel Bhatt's comment" variant="ghost" size="sm" />} />
+            </> }]} />
+              <Composer style={{ position: 'relative' }} value={draft} onChange={setDraft} onSend={(v) => { setAnnLog('sent: ' + v); setDraft(''); }} onAttach={() => setAnnLog('attach')} /></div>
+            <div data-ann="audience" style={{ maxWidth: 390 }}><Audience aria-label="Who can see this announcement">
+              <AudienceGroup title="Sites 23 · Roles 3" members={[{ name: 'North camp', detail: 'Site manager, Super admin', image: IMG + 'species/chital.webp' }, { name: 'River park', detail: 'Site manager, Super admin', image: IMG + 'species/gaur.webp' }, { name: 'Wetland reserve', detail: 'Site manager, Super admin', image: IMG + 'species/sarus-crane.webp' }]} more={20} moreLabel="more sites" onAdd={() => setAnnLog('add sites')} addLabel="Add sites and roles" onRemove={(m) => setAnnLog('remove ' + m.name)} />
+            </Audience>
+              <PickGroup open title="Choose sites" selected={Object.values(sites).filter(Boolean).length} total={4} onSelectAll={(all) => setSites(Object.fromEntries(Object.keys(sites).map((k) => [k, all])))}>
+                <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>{Object.keys(sites).map((k) => <li key={k} className="check-row"><label className="check"><input type="checkbox" checked={sites[k]} onChange={(e) => setSites({ ...sites, [k]: e.target.checked })} aria-label={k} /></label><span className="check-row__text"><b>{k}</b></span><span /></li>)}</ul>
+              </PickGroup></div>
+            <div data-ann="ack" style={{ maxWidth: 360 }}><div className="dialog"><Acknowledgement titleAs="h4" title="Animal health alert in enclosure B-12" text="A tiger in enclosure B-12 is having trouble breathing. Keep the service path closed and do not enter the night house until the vet team says so." postedBy={<><b>Asha Rao</b> · 4 Dec, 09:30</>} onAcknowledge={() => setAnnLog('acknowledged')} /></div></div>
+            <div data-ann="carousel" style={{ maxWidth: 390 }}><Carousel label="Photos"><img src={IMG + 'species/indian-leopard.webp'} alt="Leopard on a rock" /><img src={IMG + 'species/sloth-bear.webp'} alt="Sloth bear" /><img src={IMG + 'species/gaur.webp'} alt="Gaur herd" /></Carousel></div>
           </div>
         </section>
 

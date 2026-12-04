@@ -49,6 +49,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `SelectionBar` | DD-012: count and action under a multi-select list |
 | `LabCard` | DD-012: a request, package or sampling point in a list |
 | `SwipeRow` | DD-012: swipe actions, always also in the row's menu |
+| `Comment`, `Comments`, `Composer`, `Place` | DD-013: the comment thread, the comment box and a shared place |
+| `Audience`, `AudienceGroup`, `PickGroup` | DD-013: who will see something, and the picker group with Select all |
+| `Acknowledgement` | DD-013: an announcement people must acknowledge (Acknowledge or Got it) |
+| `Carousel` | DD-013: photos with a counter and dots; `cards` for the announcement deck |
 
 ## Working on it
 

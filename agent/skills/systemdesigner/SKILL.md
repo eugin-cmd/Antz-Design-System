@@ -65,6 +65,11 @@ Look things up rather than relying on memory: names and values change between re
   (`.sample`, `.container-row`, `.barcode`), scanning (`.scan`, typed entry in every slot), one selection bar for
   multi-select (`.selection-bar`), lab cards (`.lab-card`), repeatable groups (`.repeat`) and swipe rows (`.swipe`,
   actions also in the row's menu). `component lab-parts` shows them; never a legend sheet or a navy header.
+- **Announcements and comments (DD-013):** comments (`.comments`, `.comment`) with the comment box pinned at the foot
+  (`.composer`); a shared location is a place card (`.place`), never a map; who will see something is an audience
+  block (`.audience`, `+N more`) picked with `.pick-group` (Select all); a pop-up announcement is an acknowledgement
+  (`.ack` in `.dialog--ack` with `data-dialog-required`; Acknowledge or Got it, the main button, never red); photos
+  and the Home announcement deck use `.carousel`. `component announcements-parts` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
   overdue, rejected, cancelled, and for samples received and not received (RFC-007; sample states use the solid badge,

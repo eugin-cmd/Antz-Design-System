@@ -259,6 +259,14 @@
     {"block": "lab-card", "level": "domain", "family": "domain-lab", "status": "beta", "docs": "pages/lab-parts.html"},
     {"block": "repeat", "level": "organism", "family": "form", "status": "beta", "docs": "pages/lab-parts.html"},
     {"block": "field-head", "level": "molecule", "family": "form", "status": "beta", "docs": "pages/lab-parts.html"},
-    {"block": "swipe", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/lab-parts.html"}
+    {"block": "swipe", "level": "molecule", "family": "list", "status": "beta", "docs": "pages/lab-parts.html"},
+    {"block": "comments", "level": "organism", "family": "domain-posts", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "comment", "level": "molecule", "family": "domain-posts", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "composer", "level": "organism", "family": "form", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "place", "level": "molecule", "family": "domain-posts", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "audience", "level": "organism", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "pick-group", "level": "molecule", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "ack", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "carousel", "level": "organism", "family": "media", "status": "beta", "docs": "pages/announcements-parts.html"}
   ]
 }

@@ -4,6 +4,16 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Comments and announcements (DD-013)
+From the Announcements section of the Antz Mobile handoff (69 frames), approved with the recommended answers:
+- **Comments and the comment box** (`.comments`, `.comment`, `.composer`), with a **place card** for shared locations (`.place`; no map: the phone's own sharing).
+- **Audience** (`.audience`): who will see something, a few of each group and "+N more"; **picker group** with Select all (`.pick-group`).
+- **Acknowledgement** (`.ack`, `.dialog--ack`): a pop-up announcement only its button closes (`data-dialog-required`); Acknowledge or Got it, the main button.
+- **Carousel** (`.carousel`) with counter and dots, and the **announcement deck** for Home (`.carousel--cards`).
+- **Split filter panel** for phones (`.filter-panel--split`) and the attach sheet from quick add.
+- React: `Comment`, `Comments`, `Composer`, `Place`, `Audience`, `AudienceGroup`, `PickGroup`, `Acknowledgement`, `Carousel`.
+- Docs: Pattern components › Comments and announcements; Screens › New announcement, Announcement, Pop-up announcement.
+
 ### Decisions confirmed (System Owner, 4 December 2026)
 - **A module may have its own bottom tab bar** for its 3 to 5 main sections (DD-011 amendment); home pages keep the launcher dock, and a page never shows both.
 - **RFC-007 state moves confirmed:** awaiting review is blue (info) and on hold is grey (neutral).
