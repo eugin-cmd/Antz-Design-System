@@ -2210,6 +2210,76 @@
       "family": "domain-animals",
       "status": "beta",
       "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "route-steps",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "change-diff",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "order-lines",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "order-line",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "loc-picker",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "day-divider",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "rating",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "rating-show",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "slider",
+      "level": "organism",
+      "family": "workflow",
+      "status": "beta",
+      "docs": "pages/workflow-parts.html"
+    },
+    {
+      "block": "clutch-card",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
     }
   ]
 }

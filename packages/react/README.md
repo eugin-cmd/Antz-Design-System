@@ -87,6 +87,14 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `PedigreeNode`, `PedigreePlaceholder` | DD-018: one animal; an unknown parent to add |
 | `PedigreeStem`, `PedigreePill`, `PedigreePair`, `Litter`, `PedigreeRef` | DD-018: links, pairs, litters and references |
 | `Kinship` | DD-018: inbreeding and kinship figures |
+| `ClutchCard`, `EggState` | DD-021: a clutch that opens to egg rows; Fresh, Fertile, Discard, Hatched |
+| `RouteSteps` | DD-022: one stage tracker for routes, approvals, sign-off, levels, pipelines and wizards |
+| `ChangeDiff` | DD-022: what a request changes, Was → Now |
+| `OrderLine`, `OrderLines` | DD-022: items of a request with several |
+| `LocationPicker` | DD-022: Site › Section › Enclosure › Animal, stop at any level |
+| `DayDivider` | DD-022: a list grouped by day |
+| `Rating`, `RatingShow` | DD-022: one to five stars; Not rated in words |
+| `Slider` | DD-022: a value or a range on a track |
 
 ## Working on it
 

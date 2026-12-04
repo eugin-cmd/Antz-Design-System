@@ -85,6 +85,10 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Workflow parts (DD-022):** every approval route, sign-off chain, authorisation level, pipeline or wizard is one
+  `.route-steps` (done, current, returned, to come; who and when); "what changes" is a `.change-diff`; multi-item requests are
+  `.order-line`s with "This will create N requests"; places are picked with `.loc-picker` (stop at any level); lists by day use
+  `.day-divider`; ratings use `.rating` / `.rating-show` ("Not rated" in words); ranges use `.slider`. `component workflow-parts`.
 - **Pedigree (DD-018):** family trees use `.ped` (generations, `.ped-stem` solid/dashed for confirmed/probable, `.ped-pair` and
   `.ped-pill`, `.ped-litter`, `.ped-ref` for an animal drawn elsewhere); nodes are `.ped-node` with parentage as icon and word;
   sex only by the sex tag; inbreeding is caution "Inbred F x%"; phones open the list (`.ped-indent`). `component pedigree`.

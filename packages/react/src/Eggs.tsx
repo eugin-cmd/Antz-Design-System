@@ -145,3 +145,29 @@ export function LineChart({ label, actual, ideal, band = 0, scale, ticks, legend
     </figure>
   );
 }
+
+export type EggStateKind = 'fresh' | 'fertile' | 'discard' | 'hatched';
+const STATE: Record<EggStateKind, [string, string]> = { fresh: ['draft', 'Fresh'], fertile: ['approved', 'Fertile'], discard: ['awaiting-review', 'Discard'], hatched: ['completed', 'Hatched'] };
+/** An egg's state on workflow tokens (DD-021 amendment). */
+export function EggState({ kind }: { kind: EggStateKind }) { const [t, w] = STATE[kind]; return <span className={`status status--${t}`}>{w}</span>; }
+
+export interface ClutchCardProps extends HTMLAttributes<HTMLDetailsElement> {
+  id: string;
+  species: string;
+  enclosure: string;
+  laid: string;
+  /** Count per condition, said in words. */
+  counts: [string, number][];
+  open?: boolean;
+  children: ReactNode;
+}
+/** A clutch that opens to compact egg rows (DD-021 amendment). */
+export function ClutchCard({ id, species, enclosure, laid, counts, open, children, className, ...rest }: ClutchCardProps) {
+  const n = counts.reduce((t, [, c]) => t + c, 0);
+  return (
+    <details className={cx('clutch-card', className)} open={open} {...rest}>
+      <summary><span className="clutch-card__head"><b>Clutch {id} · {n} eggs</b><span>{species} · {enclosure}</span><span>Laid {laid}</span><span className="clutch-card__counts">{counts.map(([w, c]) => <span key={w} className="status status--plain">{w} {c}</span>)}</span></span><Icon name="chevron-down" /></summary>
+      <div className="clutch-card__body">{children}</div>
+    </details>
+  );
+}

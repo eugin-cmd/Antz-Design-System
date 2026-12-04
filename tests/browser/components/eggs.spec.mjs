@@ -8,7 +8,7 @@ test('condition and stage are words on their tones; discarded is not struck thro
   await tab.goto(DOCS);
   const row = tab.locator('#eg-states .chips');
   await expect(row.first().getByText('Cracked')).toHaveCSS('background-color', rgb(token('--color-caution-bg')));
-  const d = row.nth(1).getByText('Discarded', { exact: true });
+  const d = row.nth(2).getByText('Discarded', { exact: true });
   await expect(d).toHaveCSS('background-color', rgb(token('--color-state-cancelled-bg')));
   expect(await d.evaluate((e) => getComputedStyle(e).textDecorationLine)).toBe('none');
 });
@@ -51,4 +51,34 @@ test('the line chart has a text label and a legend in words; nothing widens a ph
   await expect(tab.locator('#eg-chart svg')).toHaveAttribute('aria-label', /actual against ideal/);
   await expect(tab.locator('#eg-chart .linechart__legend')).toContainText('Ideal weight');
   expect(await tab.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('v2: a clutch card counts conditions in words and opens to compact egg rows', async ({ page: tab }) => {
+  await tab.goto(DOCS);
+  const c = tab.locator('#eg-clutch .clutch-card').nth(1);
+  await expect(c.locator('.clutch-card__counts')).toContainText('Intact 2');
+  await expect(c.locator('.clutch-card__body')).toBeHidden();
+  await c.locator('> summary').click();
+  await expect(c.locator('.egg-card--compact')).toHaveCount(2);
+});
+
+test('v2: egg state words sit on workflow tokens; new discard reasons are neutral', async ({ page: tab }) => {
+  await tab.goto(DOCS);
+  const rows = tab.locator('#eg-states .chips');
+  await expect(rows.nth(1).getByText('Fresh', { exact: true })).toHaveCSS('background-color', rgb(token('--color-state-draft-bg')));
+  await expect(rows.first().getByText('Dead in shell')).toHaveCSS('background-color', rgb(token('--color-neutral-bg')));
+});
+
+test('Egg screens: nest by clutch with the selection bar; Add eggs names its total; transfer shows its stages', async ({ page: tab }) => {
+  await tab.goto(page('pages/screen-egg-nest.html'));
+  let f = tab.locator('[data-device="tablet-p"] .device__frame');
+  await expect(f.getByRole('tab', { name: 'In nest', selected: true })).toBeVisible();
+  await expect(f.locator('.selection-bar')).toContainText('2 selected');
+  await tab.goto(page('pages/screen-egg-collect.html'));
+  f = tab.locator('[data-device="tablet-p"] .device__frame');
+  await expect(f.locator('.actionbar .btn--primary')).toHaveText('Add 8 eggs');
+  await tab.goto(page('pages/screen-egg-transfer.html'));
+  f = tab.locator('[data-device="tablet-p"] .device__frame');
+  await expect(f.locator('.route-steps li[aria-current="step"]')).toContainText('Security checkout');
+  for (const d of ['mobile', 'tablet-p']) expect(await tab.locator(`[data-device="${d}"] .device__frame`).evaluate((x) => x.scrollWidth <= x.clientWidth + 1)).toBe(true);
 });

@@ -38,3 +38,17 @@ changes amend this record. The System Owner approved the recommendation.
 ## Drift corrected
 Navy fills, uppercase Cancel and Submit, colour per word (comments, chips, tiles, notes), the disc filled by condition, a
 maroon discard theme, a black Completed chip, "Rotton", "Egg state" (now Egg condition), a teal gradient FAB.
+
+## Amendment, 5 December 2026: egg module v2
+From the v2 prototype (`references-private/designers/eggs-v2/`), approved with the recommended answers:
+1. **Clutch card** (`.clutch-card`; React `ClutchCard`) opening to compact egg rows (`.egg-card--compact`); received eggs show
+   where from, the request and the purpose, with their allocation state.
+2. **Egg state**: Fresh (draft), Fertile (approved), Discard (awaiting review), Hatched (completed) (React `EggState`). Where an
+   egg is (received, in nest, to nursery, transferred, to be discarded, discarded, used) is the page or tab, not a badge.
+3. Request states: Waiting for allocation submitted, Security check pending awaiting review, In transit in progress, Received /
+   Security checked / Used completed.
+4. New discard reasons (Infertile, Old egg, Blood ring, Dead in shell) are neutral; "Cracked" and "Thin shelled" only.
+5. Purpose (exhibit, enrichment, feed, research) is a neutral fact.
+6. Parentage shares, the custody checklist and the weight chart stay, marked **awaiting design**.
+7. Collecting eggs starts with the location picker (DD-022); transfers show the stage tracker (DD-022).
+8. Screens: Eggs in nest, Add eggs, Egg transfer.

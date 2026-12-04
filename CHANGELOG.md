@@ -4,6 +4,20 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Workflow parts (DD-022)
+Parts many modules asked for, built once:
+- **Stage tracker** (`.route-steps`): done, current, returned and to come, with who and when; counts for pipelines; compact wizard steps; vertical on phones.
+- **Change diff** (`.change-diff`), **request lines** (`.order-line`, "This will create N requests"), **location picker** (`.loc-picker`), **day divider** (`.day-divider`).
+- **Rating** (`.rating`, `.rating-show`, "Not rated" in words) and **slider** (`.slider`, value or range).
+- React: `RouteSteps`, `ChangeDiff`, `OrderLine`, `OrderLines`, `LocationPicker`, `DayDivider`, `Rating`, `RatingShow`, `Slider`.
+- Docs: Pattern components › Workflow parts.
+
+### Eggs v2 (DD-021 amendment)
+- **Clutch card** (`.clutch-card`) with compact egg rows; received eggs; egg **state** Fresh, Fertile, Discard, Hatched on workflow tokens; new neutral discard reasons.
+- Parentage shares, custody checklist and weight chart marked "awaiting design".
+- React: `ClutchCard`, `EggState`.
+- Screens: Eggs in nest, Add eggs, Egg transfer.
+
 ### Pedigree (DD-018)
 From the Family tree section of the Antz Mobile handoff (Oct 2026) and its prototype:
 - **Family tree canvas** (`.ped`): generations, solid and dashed stems, pairs and pills, litters, references, highlight with a "Showing" bar, a dock for generations and zoom.

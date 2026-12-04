@@ -690,3 +690,21 @@
     }
   });
 })();
+
+/* Slider (DD-022): a .slider with one or two range inputs fills its track between the values and writes
+   "value unit" (or "low – high unit") into [data-slider-value]. Two inputs never cross. */
+(function () {
+  if (typeof document === 'undefined') return;
+  function sync(s, moved) {
+    var ins = s.querySelectorAll('input[type="range"]'); if (!ins.length) return;
+    var a = ins[0], b = ins[1], min = parseFloat(a.min || 0), max = parseFloat(a.max || 100), span = (max - min) || 1;
+    if (b && parseFloat(a.value) > parseFloat(b.value)) { if (moved === a) a.value = b.value; else b.value = a.value; }
+    var lo = b ? parseFloat(a.value) : min, hi = b ? parseFloat(b.value) : parseFloat(a.value);
+    s.style.setProperty('--lo', ((lo - min) / span * 100) + '%'); s.style.setProperty('--hi', ((hi - min) / span * 100) + '%');
+    var unit = s.getAttribute('data-unit') || '', out = s.querySelector('[data-slider-value]');
+    if (out) out.textContent = (b ? lo + ' – ' + hi : hi) + (unit ? ' ' + unit : '');
+  }
+  document.addEventListener('input', function (e) { var s = e.target.closest && e.target.closest('.slider'); if (s) sync(s, e.target); });
+  function init() { document.querySelectorAll('.slider').forEach(function (s) { sync(s); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

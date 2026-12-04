@@ -247,6 +247,10 @@
           "title": "Pedigree"
         },
         {
+          "href": "workflow-parts.html",
+          "title": "Workflow parts"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -497,6 +501,18 @@
         {
           "href": "screen-family-tree.html",
           "title": "Family tree"
+        },
+        {
+          "href": "screen-egg-nest.html",
+          "title": "Eggs in nest"
+        },
+        {
+          "href": "screen-egg-collect.html",
+          "title": "Add eggs"
+        },
+        {
+          "href": "screen-egg-transfer.html",
+          "title": "Egg transfer"
         },
         {
           "href": "screen-hospital-incoming.html",
