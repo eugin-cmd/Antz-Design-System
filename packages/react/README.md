@@ -95,6 +95,11 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `DayDivider` | DD-022: a list grouped by day |
 | `Rating`, `RatingShow` | DD-022: one to five stars; Not rated in words |
 | `Slider` | DD-022: a value or a range on a track |
+| `IncidentSeverityBadge`, `SeverityPick` | DD-023: Low, Medium, High, Critical in words |
+| `TypePick` | DD-023: category, then type |
+| `Involved`, `Statement` | DD-023: people and animals involved; witness statements |
+| `CapaItem` | DD-023: a corrective or preventive action |
+| `Lightbox` | DD-023: one photo at a time |
 
 ## Working on it
 

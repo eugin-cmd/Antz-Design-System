@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, EggCard, EggCondition, EggStage, CountGrid, ShareSplit, ParentSlot, LineChart, Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, RouteSteps, ChangeDiff, OrderLine, OrderLines, LocationPicker, DayDivider, Rating, RatingShow, Slider, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, EggCard, EggCondition, EggStage, CountGrid, ShareSplit, ParentSlot, LineChart, Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, RouteSteps, ChangeDiff, OrderLine, OrderLines, LocationPicker, DayDivider, Rating, RatingShow, Slider, IncidentSeverityBadge, SeverityPick, TypePick, Involved, Statement, CapaItem, Lightbox, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -380,6 +380,18 @@ function App() {
             <div data-wf="rating" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}><Rating name="pg-rate" label="Session" value={4} /><RatingShow label="Session" value={4} /><RatingShow label="Motivation" /></div>
             <div data-wf="slider" style={{ maxWidth: 390 }}><Slider label="Safe range" unit="°C" min={15} max={40} value={[24, 30]} /></div>
             <div data-wf="day"><DayDivider>Today, 5 Dec</DayDivider></div>
+          </div>
+        </section>
+
+        <section id="incidents"><h2>Incidents</h2><p className="pg-lead">Severity, type, involved, statements, actions and the photo viewer.</p>
+          <div className="pg-panel">
+            <div data-in="sev" style={{ maxWidth: 520 }}><SeverityPick name="pg-sev" value="high" /></div>
+            <div data-in="type" style={{ maxWidth: 520 }}><TypePick value="Fire / short circuit" groups={[{ name: 'People', icon: 'user', types: ['Injury', 'Near miss', 'Rule not followed'] }, { name: 'Animal', icon: 'paw', types: ['Bite or scratch', 'Escape', 'Injury'] }, { name: 'Fire and hazards', icon: 'alert', types: ['Fire / short circuit', 'Chemical spill'] }, { name: 'Site and equipment', icon: 'grid', types: ['Damage', 'Power failure'] }]} /></div>
+            <div data-in="involved" style={{ maxWidth: 420 }}><Involved items={[{ name: 'Anita Desai', role: 'Facility manager · reported it', initials: 'AD', onStatement: () => undefined }, { name: 'Raja · NZP-T-001', role: 'Lion · not hurt', image: IMG + 'species/asiatic-lion.webp' }, { name: 'Kiran Varma', role: 'Keeper · witness', initials: 'KV', onStatement: () => undefined }]} /></div>
+            <div data-in="statement"><Statement text="I saw sparks at the junction box near the water trough and switched off the main board straight away. The animals were moved to the back paddock." who="Kiran Varma" role="keeper" when="4 Nov, 16:40" takenBy="Anita Desai" /></div>
+            <div data-in="capa" style={{ maxWidth: 420 }}><CapaItem kind="Corrective action" what="Replace the junction box and seal the trough cable." owner={{ initials: 'AD', name: 'Anita Desai' }} due="8 Nov" state="overdue" stateText="Overdue by 6 days" /></div>
+            <div data-in="photo" style={{ maxWidth: 520 }}><Lightbox index={0} photos={[{ src: IMG + 'species/indian-leopard.webp', alt: 'Junction box near the water trough, scorched', caption: 'Junction box, Shelter A' }, { src: IMG + 'species/asiatic-lion.webp', alt: 'Trough', caption: 'Trough' }, { src: IMG + 'species/gaur.webp', alt: 'Shelter', caption: 'Shelter' }]} /></div>
+            <div className="pg-row"><IncidentSeverityBadge level="critical" /></div>
           </div>
         </section>
 

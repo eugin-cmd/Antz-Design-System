@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Incidents (DD-023)
+From the incident report prototype:
+- Four **severities** in words (`.severity--critical` added; `.severity-pick`); states on workflow tokens.
+- **Type picker** (`.type-pick`), **involved** (`.involved`), **statements** (`.statement`), **actions** (`.capa-item`), **photo viewer** (`.lightbox`).
+- React: `IncidentSeverityBadge`, `SeverityPick`, `TypePick`, `Involved`, `Statement`, `CapaItem`, `Lightbox`.
+- Docs: Pattern components › Incidents; Screens › Report an incident, Incident.
+
 ### Workflow parts (DD-022)
 Parts many modules asked for, built once:
 - **Stage tracker** (`.route-steps`): done, current, returned and to come, with who and when; counts for pipelines; compact wizard steps; vertical on phones.

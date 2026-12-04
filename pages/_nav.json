@@ -251,6 +251,10 @@
           "title": "Workflow parts"
         },
         {
+          "href": "incident-parts.html",
+          "title": "Incidents"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -513,6 +517,14 @@
         {
           "href": "screen-egg-transfer.html",
           "title": "Egg transfer"
+        },
+        {
+          "href": "screen-incident-report.html",
+          "title": "Report an incident"
+        },
+        {
+          "href": "screen-incident-detail.html",
+          "title": "Incident"
         },
         {
           "href": "screen-hospital-incoming.html",

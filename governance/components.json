@@ -2280,6 +2280,48 @@
       "family": "domain-animals",
       "status": "beta",
       "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "severity-pick",
+      "level": "domain",
+      "family": "domain-safety",
+      "status": "beta",
+      "docs": "pages/incident-parts.html"
+    },
+    {
+      "block": "type-pick",
+      "level": "domain",
+      "family": "domain-safety",
+      "status": "beta",
+      "docs": "pages/incident-parts.html"
+    },
+    {
+      "block": "involved",
+      "level": "domain",
+      "family": "domain-safety",
+      "status": "beta",
+      "docs": "pages/incident-parts.html"
+    },
+    {
+      "block": "statement",
+      "level": "domain",
+      "family": "domain-safety",
+      "status": "beta",
+      "docs": "pages/incident-parts.html"
+    },
+    {
+      "block": "capa-item",
+      "level": "domain",
+      "family": "domain-safety",
+      "status": "beta",
+      "docs": "pages/incident-parts.html"
+    },
+    {
+      "block": "lightbox",
+      "level": "domain",
+      "family": "domain-safety",
+      "status": "beta",
+      "docs": "pages/incident-parts.html"
     }
   ]
 }

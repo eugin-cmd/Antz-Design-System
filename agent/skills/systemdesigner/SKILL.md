@@ -85,6 +85,9 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Incidents (DD-023):** severity Low, Medium, High, Critical (`.severity`, `--moderate`, `--severe`, `--critical`), picked in
+  `.severity-pick`; type from `.type-pick`; people in `.involved`, statements in `.statement`; actions in `.capa-item`; the route
+  in `.route-steps`; photos in `.lightbox`. Show the state everywhere; no likes or views. `component incident-parts`.
 - **Workflow parts (DD-022):** every approval route, sign-off chain, authorisation level, pipeline or wizard is one
   `.route-steps` (done, current, returned, to come; who and when); "what changes" is a `.change-diff`; multi-item requests are
   `.order-line`s with "This will create N requests"; places are picked with `.loc-picker` (stop at any level); lists by day use
