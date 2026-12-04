@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, EggCard, EggCondition, EggStage, CountGrid, ShareSplit, ParentSlot, LineChart, Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -34,6 +34,7 @@ function App() {
   const [fnU, setFnU] = useState<FromNowUnit>('weeks');
   const [rate, setRate] = useState('10');
   const [picked1, setPicked1] = useState(false);
+  const [eggCounts, setEggCounts] = useState<Record<string, Record<string, number>>>({ Intact: { Warm: 2 }, Cracked: { Warm: 2 }, 'Thin shelled': { Warm: 2, Cold: 2 } });
   const [auNote, setAuNote] = useState('');
   const [sites, setSites] = useState<Record<string, boolean>>({ 'North camp': true, 'River park': true, 'Wetland reserve': false, 'Hill station': false });
   const states = Object.keys(WORKFLOW_STATES) as WorkflowState[];
@@ -342,6 +343,31 @@ function App() {
             <div data-sp="picker" style={{ maxWidth: 390 }}><IucnPicker value="lc" onChange={() => undefined} /></div>
             <div data-sp="morphs" style={{ maxWidth: 390 }}><AddSelect title="23 morphs" addLabel="Add a morph" items={['Albino', 'Melanistic', 'Leucistic', ...Array.from({ length: 20 }, (_, i) => `Morph ${i + 4}`)].map((name) => ({ name }))} /></div>
             <div data-sp="hybrid" style={{ maxWidth: 390 }}><ParentPair parents={[1, 2, 3].map((i) => <div key={i} className="field"><label className="field__label" htmlFor={`pg-hy-${i}`}>Parent {i}</label><input className="input" id={`pg-hy-${i}`} placeholder="Choose a species" /></div>)} /></div>
+          </div>
+        </section>
+
+        <section id="eggs"><h2>Eggs</h2><p className="pg-lead">Egg card, condition and stage, count grid, parentage shares, parent slot and line chart.</p>
+          <div className="pg-panel">
+            <div data-eg="card" style={{ maxWidth: 520 }}><EggCard id="EGG-2024-0123" species="Rainbow lorikeet" image={IMG + 'species/rose-ringed-parakeet.webp'} condition="intact" warmth="Warm" facts={['Laid 5 May 2024 · clutch 3A', 'Mother MAC226194 · Father MAC226195']} href="#" /></div>
+            <div data-eg="hatched" style={{ maxWidth: 520 }}><EggCard id="EGG-2024-0101" species="Hill myna" image={IMG + 'species/hill-myna.webp'} condition="intact" warmth="Warm" facts={['Hatched 2 Jun 2024']} stage="hatched" animalIds={['AID 2201/24', 'AID 2202/24']} /></div>
+            <div data-eg="states" className="pg-row"><EggCondition kind="cracked" /><EggStage kind="discarded" /></div>
+            <div data-eg="grid" style={{ maxWidth: 390 }}><CountGrid rows={['Intact', 'Cracked', 'Thin shelled']} columns={['Warm', 'Cold']} values={eggCounts} onChange={(r, c, v) => setEggCounts({ ...eggCounts, [r]: { ...eggCounts[r], [c]: v } })} /></div>
+            <div data-eg="share" style={{ maxWidth: 390 }}><ShareSplit who="mother" parents={[{ id: 'BI23000123', detail: 'Nanday conure · Aviary 2', sex: 'F' }, { id: 'BI23000124', detail: 'Nanday conure · Aviary 2', sex: 'F' }, { id: 'BI23000131', detail: 'Nanday conure · Aviary 4', sex: 'F' }]} /></div>
+            <div data-eg="slot" style={{ maxWidth: 390 }}><ParentSlot role="Mother" probable={5} animal={{ id: 'BI23000123', species: 'Nanday conure', image: IMG + 'species/rose-ringed-parakeet.webp' }} /></div>
+            <div data-eg="chart" className="card" style={{ maxWidth: 520 }}><LineChart label="Egg weight, actual against ideal" actual={[18, 17.6, 17.1, 16.5, 16.2, 15.6]} ideal={[18, 17.5, 17, 16.5, 16, 15.5]} band={0.4} scale={[14.5, 18.5]} ticks={['Day 1', 'Day 4', 'Day 7', 'Day 10', 'Day 13', 'Day 16']} legend={['Actual weight', 'Ideal weight']} /></div>
+          </div>
+        </section>
+
+        <section id="pedigree"><h2>Pedigree</h2><p className="pg-lead">Family tree with highlight, generations and zoom; nodes, pairs, litters, references and kinship.</p>
+          <div className="pg-panel">
+            <div data-pd="node" style={{ maxWidth: 320 }}><PedigreeNode name="Raja" aid="NZP-T-001" sex="M" origin="Captive" date="DOB 2 Mar 2004" image={IMG + 'species/asiatic-lion.webp'} parentage="confirmed" relation="Sire" onMenu={() => undefined} /></div>
+            <div data-pd="placeholder" style={{ maxWidth: 320 }}><PedigreePlaceholder role="Sire" note="Unresolved · 3 candidates" /></div>
+            <div data-pd="kin"><Kinship figures={[{ label: 'Inbreeding (F)', value: '6.25%', note: 'Pedigree known 72% · 4 generations' }, { label: 'Mean kinship', value: '12.1%', note: 'Over-represented in this population' }, { label: 'Pairing with Sundari', value: 'F 6.25%', note: <span className="status status--icon status--caution"><Icon name="alert" />Inbred: half cousins</span> }]} /></div>
+            <div data-pd="tree"><Pedigree label="Family tree of Prabhas" highlights={[{ key: 'parents', label: 'Parents' }, { key: 'litter-1', label: 'Litter' }]}
+              top={<><div className="ped-gen"><PedigreePair a={<PedigreeNode name="Raja" aid="NZP-T-001" sex="M" origin="Captive" date="DOB 2 Mar 2004" image={IMG + 'species/asiatic-lion.webp'} parentage="confirmed" relation="Sire" keys="parents" />} b={<PedigreeNode name="Rani" aid="NZP-T-002" sex="F" origin="Rescue" date="DOB 9 Aug 2005" image={IMG + 'species/indian-leopard.webp'} parentage="probable" relation="Dam" keys="parents" />} /><PedigreeStem /><PedigreePill label="Prabhas’s parents" /></div>
+                <div className="ped-gen"><PedigreeStem /><PedigreeNode name="Prabhas" aid="NZP-T-003" sex="M" origin="Captive" date="DOB 24 Sep 2011" image={IMG + 'species/asiatic-lion.webp'} kind="focus" keys="parents litter-1" /><PedigreeStem /></div></>}
+              generations={[<Litter key="1" date="24 Feb 2020" keys="litter-1"><PedigreeNode name="Santosh" aid="NZP-T-010" sex="M" origin="Zoo born" date="DOB 24 Feb 2020" image={IMG + 'species/asiatic-lion.webp'} parentage="confirmed" keys="litter-1" /><PedigreeNode name="Surya" aid="NZP-T-011" sex="M" origin="Zoo born" date="DOB 24 Feb 2020" image={IMG + 'species/asiatic-lion.webp'} parentage="confirmed" keys="litter-1" /></Litter>,
+                <div key="2" className="ped-row"><PedigreeRef name="Sundari" relation="Santosh’s cousin ↑" image={IMG + 'species/indian-leopard.webp'} /><PedigreePill label="with Sundari · Inbred F 6.25%" inbred /></div>]} /></div>
           </div>
         </section>
 

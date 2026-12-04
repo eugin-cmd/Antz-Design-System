@@ -79,6 +79,14 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `IucnStatus`, `IucnPicker` | DD-020: IUCN code and name; pick a status with its meaning |
 | `AddSelect` | DD-020: a counted list of chosen items with add, remove and +N more |
 | `ParentPair` | DD-020: a hybrid's parents joined by × |
+| `EggCard`, `EggCondition`, `EggStage` | DD-021: an egg; condition on signal tones; stage on workflow states |
+| `CountGrid` | DD-021: counts by condition and warmth; the total feeds the button |
+| `ShareSplit`, `ParentSlot` | DD-021: probable parents' shares (100%); Mother or Father, confirmed or probable |
+| `LineChart` | DD-021: actual against ideal, the ideal range shaded |
+| `Pedigree` | DD-018: a family tree with highlight, generations and zoom |
+| `PedigreeNode`, `PedigreePlaceholder` | DD-018: one animal; an unknown parent to add |
+| `PedigreeStem`, `PedigreePill`, `PedigreePair`, `Litter`, `PedigreeRef` | DD-018: links, pairs, litters and references |
+| `Kinship` | DD-018: inbreeding and kinship figures |
 
 ## Working on it
 

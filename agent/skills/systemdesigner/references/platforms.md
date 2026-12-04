@@ -26,7 +26,9 @@ Read the section for the platform you are working on.
   `VisitType`, `Condition`, `Stay` and `ListGroup`, and for the patient record (DD-017) `RecordSection`, `ScrollRow`,
   `VitalTile`, `Severity`, `Finding`, `MedicationCourse` and `PrecautionCard`, and for hospital detail (DD-019) `SectionTabs`,
   `MonitorCard`, `TimeGrid`, `Slot` and `NoteEditor`, and for species (DD-020) `TaxonLadder`, `TaxonPath`, `IucnStatus`,
-  `IucnPicker`, `AddSelect` and `ParentPair`. They render the system's own CSS, so never restyle them; their contracts are in
+  `IucnPicker`, `AddSelect` and `ParentPair`, for eggs (DD-021) `EggCard`, `EggCondition`, `EggStage`, `CountGrid`,
+  `ShareSplit`, `ParentSlot` and `LineChart`, and for pedigrees (DD-018) `Pedigree`, `PedigreeNode`, `PedigreePlaceholder`,
+  `PedigreeStem`, `PedigreePill`, `PedigreePair`, `Litter`, `PedigreeRef` and `Kinship`. They render the system's own CSS, so never restyle them; their contracts are in
   `releases/vX.Y.Z/specs/components/`.
 - Theme: `createTheme(antzThemeOptions({ mode, contrast }))` from `releases/vX.Y.Z/dist/mui/antz-mui-theme.js`. MUI components then pick up Antz colours, type, shape and motion. Don't override them per component.
 - `sx` props and styled components follow the same rules as CSS: theme values or `var(--…)` tokens only (with `tokens.css` loaded), no hex, no off-scale numbers. **Spacing:** the theme keeps MUI's 8px unit, and `antzSpacing` (exported with the theme) lists the factors that land on an Antz space step: `p: 2` = 16px = `--space-4`, `p: 1.5` = `--space-3`, `gap: 1` = `--space-2`. Use only those factors (or `var(--space-*)`); `p: 3.5` (28px) is off the scale.

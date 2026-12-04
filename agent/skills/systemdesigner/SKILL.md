@@ -85,6 +85,12 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Pedigree (DD-018):** family trees use `.ped` (generations, `.ped-stem` solid/dashed for confirmed/probable, `.ped-pair` and
+  `.ped-pill`, `.ped-litter`, `.ped-ref` for an animal drawn elsewhere); nodes are `.ped-node` with parentage as icon and word;
+  sex only by the sex tag; inbreeding is caution "Inbred F x%"; phones open the list (`.ped-indent`). `component pedigree`.
+- **Eggs (DD-021):** eggs are `.egg-card` (condition and warmth in words, disc never coloured); condition on signal tones, stage
+  on workflow states (Discarded without strike, `.status--ended`); counts in `.count-grid`; probable parents in `.share-split`
+  (total 100%) and `.parent-slot`; hand-overs in `.checklist` with one primary button. `component egg-parts`.
 - **Species (DD-020):** taxonomy is a `.taxon-ladder`, root first (never a pyramid), with `.taxon-path` in rows; IUCN is
   `.iucn` (code and name, signal tones) picked from `.iucn-list`; breeds, morphs, localities and bodies use `.add-select`;
   hybrids use `.parent-pair`; new taxa use `.taxon-form`. After saving a new record, stay on it with a message and Done.

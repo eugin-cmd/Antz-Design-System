@@ -34,4 +34,6 @@ export { PatientCard, VisitType, Condition, Stay, ListGroup, type PatientCardPro
 export { RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, type RecordSectionProps, type VitalTileProps, type SeverityLevel, type FindingProps, type MedicationCourseProps, type PrecautionCardProps } from './Record';
 export { SectionTabs, MonitorCard, TimeGrid, Slot, NoteEditor, type SectionTabsProps, type MonitorCardProps, type TimeGridProps, type SlotState, type NoteEditorProps } from './HospitalDetail';
 export { TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, IUCN, type TaxonLevel, type IucnCode, type IucnPickerProps, type AddSelectProps, type ParentPairProps } from './Species';
+export { EggCard, EggCondition, EggStage, CountGrid, ShareSplit, ParentSlot, LineChart, type EggCardProps, type EggConditionKind, type EggStageKind, type CountGridProps, type ShareSplitProps, type ParentSlotProps, type LineChartProps } from './Eggs';
+export { Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, type Parentage, type PedigreeNodeProps, type PedigreePillProps, type LitterProps, type KinshipProps, type PedigreeProps } from './Pedigree';
 export { cx } from './cx';

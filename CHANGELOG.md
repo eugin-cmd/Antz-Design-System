@@ -4,6 +4,23 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Pedigree (DD-018)
+From the Family tree section of the Antz Mobile handoff (Oct 2026) and its prototype:
+- **Family tree canvas** (`.ped`): generations, solid and dashed stems, pairs and pills, litters, references, highlight with a "Showing" bar, a dock for generations and zoom.
+- **Node** (`.ped-node`): parentage as icon and word; focus, died, restricted and placeholder variants; sex only by the sex tag.
+- **Inbreeding and kinship** (`.kinship`, `.ped-pill--inbred`): caution with "Inbred F x%".
+- List view by generation (`.ped-indent`).
+- React: `Pedigree`, `PedigreeNode`, `PedigreePlaceholder`, `PedigreeStem`, `PedigreePill`, `PedigreePair`, `Litter`, `PedigreeRef`, `Kinship`.
+- Docs: Pattern components › Pedigree; Screens › Family tree.
+
+### Eggs (DD-021)
+From the Egg module of the Antz Mobile handoff (2024):
+- **Egg card** (`.egg-card`), egg **condition** (signal tones) and **stage** (workflow states; Discarded without strike-through, `.status--ended`).
+- **Count grid** (`.count-grid`), **parentage shares** (`.share-split`, total 100%), **parent slot** (`.parent-slot`).
+- **Custody checklist** (`.checklist`) and **line chart** (`.linechart`, actual against ideal).
+- React: `EggCard`, `EggCondition`, `EggStage`, `CountGrid`, `ShareSplit`, `ParentSlot`, `LineChart`.
+- Docs: Pattern components › Eggs. Screens follow after the v2 comparison.
+
 ### Species (DD-020)
 From the Species sections of the Antz Mobile handoff (Dec 2025 form and dashboard, Apr 2026 review notes):
 - **Taxonomy ladder** (`.taxon-ladder`), root first, and the one-line **taxonomy path** (`.taxon-path`).

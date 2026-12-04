@@ -627,3 +627,66 @@
     var ed = el && el.closest && el.closest('.note-editor'); if (ed) sync(ed);
   });
 })();
+
+/* Count grid and parentage share (DD-021). [data-count-grid] sums its inputs into [data-count-total] and the button's
+   [data-count-label] ("Add 8 eggs"). [data-share-split] sums the % inputs; [data-share-go] is enabled only at 100%. */
+(function () {
+  if (typeof document === 'undefined') return;
+  function num(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
+  function grid(g) {
+    var t = 0; g.querySelectorAll('input').forEach(function (i) { t += num(i.value); });
+    g.querySelectorAll('[data-count-total]').forEach(function (o) { o.textContent = t; });
+    var b = document.querySelector('[data-count-label="' + g.id + '"]');
+    if (b) { b.textContent = 'Add ' + t + (t === 1 ? ' egg' : ' eggs'); b.disabled = t === 0; }
+  }
+  function share(s) {
+    var t = 0; s.querySelectorAll('input[type="number"]').forEach(function (i) { t += num(i.value); });
+    var o = s.querySelector('.share-split__total output');
+    var left = 100 - t;
+    if (o) o.textContent = 'Total ' + t + '%' + (left > 0 ? ', ' + left + '% left' : left < 0 ? ', ' + (-left) + '% too many' : '');
+    s.classList.toggle('is-off', t !== 100);
+    var go = s.querySelector('[data-share-go]'); if (go) go.disabled = t !== 100;
+  }
+  document.addEventListener('input', function (e) {
+    var g = e.target.closest && e.target.closest('[data-count-grid]'); if (g) grid(g);
+    var s = e.target.closest && e.target.closest('[data-share-split]'); if (s) share(s);
+  });
+  function init() { document.querySelectorAll('[data-count-grid]').forEach(grid); document.querySelectorAll('[data-share-split]').forEach(share); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* Pedigree (DD-018). Inside a .ped:
+   [data-ped-zoom="in|out|fit"]  zoom the stage (50–150%, shown in [data-ped-zoom-value]);
+   [data-ped-gens="+|-"]         show more or fewer descendant generations (.ped-gen[data-gen="n"]; count in [data-ped-gens-value]);
+   [data-ped-highlight="key"]    keep nodes whose data-ped-keys include key, fade the rest, and say so in .ped-showing;
+   [data-ped-clear]              show everything again. */
+(function () {
+  if (typeof document === 'undefined') return;
+  function host(el) { var c = el.closest('[data-ped-host]'); return c || el.closest('.ped'); }
+  function ped(h) { return h.classList.contains('ped') ? h : h.querySelector('.ped'); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ped-zoom],[data-ped-gens],[data-ped-highlight],[data-ped-clear]'); if (!b) return;
+    var h = host(b); if (!h) return; var p = ped(h); if (!p) return;
+    if (b.hasAttribute('data-ped-zoom')) {
+      var z = parseFloat(getComputedStyle(p).getPropertyValue('--ped-zoom')) || 1, a = b.getAttribute('data-ped-zoom');
+      z = a === 'in' ? Math.min(1.5, z + 0.1) : a === 'out' ? Math.max(0.5, z - 0.1) : 1;
+      p.style.setProperty('--ped-zoom', z.toFixed(2));
+      h.querySelectorAll('[data-ped-zoom-value]').forEach(function (o) { o.textContent = Math.round(z * 100) + '%'; });
+      if (a === 'fit') { var f = p.querySelector('.ped-node--focus'); if (f) f.scrollIntoView({ block: 'center', inline: 'center' }); }
+    } else if (b.hasAttribute('data-ped-gens')) {
+      var gens = p.querySelectorAll('.ped-gen[data-gen]'), max = gens.length, n = parseInt(p.getAttribute('data-gens') || String(max), 10);
+      n = b.getAttribute('data-ped-gens') === '+' ? Math.min(max, n + 1) : Math.max(0, n - 1);
+      p.setAttribute('data-gens', n);
+      gens.forEach(function (g) { g.hidden = parseInt(g.getAttribute('data-gen'), 10) > n; });
+      h.querySelectorAll('[data-ped-gens-value]').forEach(function (o) { o.textContent = n; });
+    } else if (b.hasAttribute('data-ped-highlight')) {
+      var k = b.getAttribute('data-ped-highlight'), count = 0;
+      p.setAttribute('data-highlight', k);
+      p.querySelectorAll('[data-ped-keys]').forEach(function (n2) { var on = (' ' + n2.getAttribute('data-ped-keys') + ' ').indexOf(' ' + k + ' ') > -1; n2.classList.toggle('is-highlight', on); if (on && n2.classList.contains('ped-node')) count++; });
+      var s = h.querySelector('.ped-showing'); if (s) { s.hidden = false; var t = s.querySelector('[data-ped-showing-text]'); if (t) t.textContent = 'Showing: ' + (b.getAttribute('data-ped-label') || k) + ' · ' + count; }
+    } else {
+      p.removeAttribute('data-highlight'); p.querySelectorAll('.is-highlight').forEach(function (n3) { n3.classList.remove('is-highlight'); });
+      var s2 = h.querySelector('.ped-showing'); if (s2) s2.hidden = true;
+    }
+  });
+})();

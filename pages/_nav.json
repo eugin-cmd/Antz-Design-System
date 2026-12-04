@@ -239,6 +239,14 @@
           "title": "Species"
         },
         {
+          "href": "egg-parts.html",
+          "title": "Eggs"
+        },
+        {
+          "href": "pedigree.html",
+          "title": "Pedigree"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -485,6 +493,10 @@
         {
           "href": "screen-species-add.html",
           "title": "Add species"
+        },
+        {
+          "href": "screen-family-tree.html",
+          "title": "Family tree"
         },
         {
           "href": "screen-hospital-incoming.html",

@@ -2077,6 +2077,139 @@
       "family": "domain-animals",
       "status": "beta",
       "docs": "pages/species-parts.html"
+    },
+    {
+      "block": "egg-card",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "count-grid",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "share-split",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "parent-slot",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "checklist",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "linechart",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/egg-parts.html"
+    },
+    {
+      "block": "ped",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-gen",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-row",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-stem",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-pair",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-pill",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-node",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-litter",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-ref",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-showing",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-dock",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "kinship",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
+    },
+    {
+      "block": "ped-indent",
+      "level": "domain",
+      "family": "domain-animals",
+      "status": "beta",
+      "docs": "pages/pedigree.html"
     }
   ]
 }

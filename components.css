@@ -3144,3 +3144,130 @@ svg.vital__trend { width: 100%; overflow: visible; }
 .taxon-form { display: flex; flex-direction: column; gap: var(--space-3); }
 .taxon-form__rank { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
 .taxon-form__rank > legend { display: flex; align-items: center; gap: var(--space-2); padding: 0; margin-bottom: var(--space-2); font-weight: var(--weight-semibold); }
+
+/* ── Eggs (1.2, DD-021): egg card, count grid, parentage share, parent slot, custody checklist, line chart ─────────── */
+/* Egg card: one egg; condition and warmth under its disc in words, then its facts */
+.egg-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-lg); color: var(--color-text); text-decoration: none; background: var(--color-surface); box-shadow: var(--shadow-xs); }
+a.egg-card:hover { background: var(--color-surface-hover); }
+.egg-card__media { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.egg-card__disc { display: grid; grid-template-columns: 1fr 1fr; width: calc(var(--size-control-lg) * 1.6); height: calc(var(--size-control-lg) * 0.9); overflow: hidden; border-radius: var(--radius-full); background: var(--color-surface-sunken); box-shadow: inset 0 0 0 var(--border-width) var(--color-border); }
+.egg-card__disc img { width: 100%; height: 100%; object-fit: cover; }
+.egg-card__disc > span { display: grid; place-items: center; color: var(--color-text-muted); }
+.egg-card__disc svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+.egg-card__warmth { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.egg-card__warmth .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-text-muted); }
+.egg-card__body { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.egg-card__body > b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.egg-card__id { font-weight: var(--weight-semibold); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.egg-card__ids { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+
+/* Count grid: how many eggs per condition and warmth; the total feeds the button */
+.count-grid { contain: inline-size; overflow-x: auto; }
+.count-grid table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.count-grid th, .count-grid td { padding: var(--space-1-5) var(--space-2); text-align: center; }
+.count-grid thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-secondary); }
+.count-grid tbody th { text-align: start; font-weight: var(--weight-regular); }
+.count-grid input { width: 100%; min-width: calc(var(--size-control-md) * 1.4); min-height: var(--size-control-md); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); font: inherit; font-variant-numeric: tabular-nums; text-align: center; color: var(--color-text); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border); }
+.count-grid input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus); outline-offset: 1px; }
+.count-grid tfoot td, .count-grid tfoot th { border-top: var(--border-width) solid var(--color-border-subtle); font-weight: var(--weight-semibold); }
+
+/* Parentage share: each probable parent's chance, totalling 100% */
+.share-split { display: flex; flex-direction: column; gap: var(--space-2); }
+.share-split__row { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--size-control-lg) * 2); align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.share-split__row > span { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-xs); color: var(--color-text-secondary); }
+.share-split__row b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.share-split__total { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.share-split__total output { font-weight: var(--weight-semibold); }
+.share-split.is-off .share-split__total output { color: var(--color-warning-text); }
+
+/* Parent slot: Mother or Father, confirmed or probable with candidates */
+.parent-slot { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.parent-slot__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.parent-slot__animal { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.parent-slot__animal img { width: var(--size-control-md); height: var(--size-control-md); border-radius: var(--radius-full); object-fit: cover; }
+.parent-slot__animal span { display: flex; flex-direction: column; min-width: 0; }
+.parent-slot__animal small { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* Custody checklist: items grouped, each checked off; the count and any mismatch in words (builds on DD-014) */
+.checklist { display: flex; flex-direction: column; gap: var(--space-2); }
+.checklist__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); font-variant-numeric: tabular-nums; }
+.checklist__head b { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+
+/* Line chart: actual against an ideal, with the ideal band behind */
+.linechart { display: flex; flex-direction: column; gap: var(--space-1-5); }
+.linechart svg { width: 100%; height: calc(var(--space-16) * 1.75); overflow: visible; }
+.linechart__band { fill: var(--color-accent-soft); }
+.linechart__ideal { fill: none; stroke: var(--color-text-muted); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.linechart__actual { fill: none; stroke: var(--color-accent-indicator); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.linechart__axis { display: flex; justify-content: space-between; font-size: var(--text-2xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.linechart__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.linechart__legend span { display: inline-flex; align-items: center; gap: var(--space-1-5); }
+.linechart__legend i { display: inline-block; width: var(--space-4); border-top: 2.5px solid var(--color-accent-indicator); }
+.linechart__legend i.is-ideal { border-top: 1.5px dashed var(--color-text-muted); }
+/* A discarded egg is an end state, not a struck-out record: cancelled colours, no strike-through */
+.status--cancelled.status--ended { text-decoration: none; }
+.share-split__pct { display: flex; align-items: center; gap: var(--space-1); }
+.share-split__pct .input { text-align: end; font-variant-numeric: tabular-nums; }
+.share-split__pct > span { color: var(--color-text-secondary); }
+
+/* ── Pedigree (1.2, DD-018): family tree canvas, nodes, stems, pairs, litters, references, kinship ─────────── */
+/* Canvas: generations top to bottom; scrolls both ways; zoom with --ped-zoom */
+.ped { --ped-zoom: 1; position: relative; contain: inline-size; overflow: auto; min-height: calc(var(--space-16) * 5); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface-sunken); }
+.ped__stage { display: flex; flex-direction: column; align-items: center; width: max-content; min-width: 100%; zoom: var(--ped-zoom); }
+.ped-gen { display: flex; flex-direction: column; align-items: center; }
+.ped-gen[hidden] { display: none; }
+.ped-row { display: flex; align-items: center; justify-content: center; gap: var(--space-4); }
+/* Stems: the lines between generations; dashed when the link is probable */
+.ped-stem { width: 0; height: var(--space-6); border-inline-start: calc(var(--border-width) * 2) solid var(--color-border-strong, var(--color-text-muted)); }
+.ped-stem--probable { border-inline-start-style: dashed; }
+/* A pair: two animals joined at a junction dot */
+.ped-pair { display: flex; align-items: center; }
+.ped-pair__line { position: relative; width: var(--space-8); border-top: calc(var(--border-width) * 2) solid var(--color-border-strong, var(--color-text-muted)); }
+.ped-pair__line::after { content: ''; position: absolute; left: 50%; top: 50%; width: var(--space-2-5); height: var(--space-2-5); border-radius: var(--radius-full); background: var(--color-surface); box-shadow: 0 0 0 calc(var(--border-width) * 2) var(--color-border-strong, var(--color-text-muted)); transform: translate(-50%, calc(-50% - var(--border-width))); }
+.ped-pill { display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--space-6); padding: 0 var(--space-2-5); border: 0; border-radius: var(--radius-full); font: inherit; font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border); cursor: pointer; }
+.ped-pill .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
+.ped-pill--inbred { color: var(--color-caution-text); background: var(--color-caution-bg); box-shadow: inset 0 0 0 var(--border-width) var(--color-caution-border); }
+/* Node: one animal, compact */
+.ped-node { position: relative; display: grid; grid-template-columns: var(--size-control-md) minmax(0, 1fr) auto; align-items: start; gap: var(--space-0-5) var(--space-2); width: calc(var(--size-popover) * 0.74); padding: var(--space-2-5); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface); box-shadow: var(--shadow-xs); transition: opacity var(--duration-base) var(--ease-move), box-shadow var(--duration-base) var(--ease-move); }
+.ped-node > img, .ped-node__avatar { grid-row: span 2; width: var(--size-control-md); height: var(--size-control-md); border-radius: var(--radius-sm); object-fit: cover; background: var(--color-surface-muted); }
+.ped-node__tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.ped-node__name { display: flex; flex-direction: column; grid-column: 2 / 4; min-width: 0; }
+.ped-node__name b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.ped-node__name span { font-variant-numeric: tabular-nums; }
+.ped-node__menu { grid-column: 3; grid-row: 1; }
+.ped-node__rel { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: var(--space-1); font-weight: var(--weight-semibold); }
+.ped-node__rel .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
+.ped-node__rel--confirmed { color: var(--color-success-text); }
+.ped-node__rel--probable { color: var(--color-caution-text); }
+.ped-node__rel--unknown { color: var(--color-text-muted); }
+.ped-node--focus { background: var(--color-surface-selected); box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent-indicator), var(--shadow-xs); }
+.ped-node--placeholder { background: transparent; box-shadow: none; }
+.ped-node--placeholder::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-border-input); -webkit-mask: var(--mask-dash-outline) 0 0 / 100% 100% no-repeat; mask: var(--mask-dash-outline) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.ped-node--died > img { filter: grayscale(1); opacity: .7; }
+.ped-node--restricted { color: var(--color-text-muted); }
+/* Litter: siblings grouped under a head */
+.ped-litter { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-2-5) var(--space-3) var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-muted); }
+.ped-litter__head { display: inline-flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.ped-litter__head .status { font-size: var(--text-2xs); }
+.ped-litter > .ped-row { align-items: stretch; flex-wrap: nowrap; }
+/* Reference: an animal drawn elsewhere in the tree */
+.ped-ref { position: relative; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1-5) var(--space-2-5); border: 0; border-radius: var(--radius-md); font: inherit; font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface); cursor: pointer; text-align: start; }
+.ped-ref::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--color-border-input); -webkit-mask: var(--mask-dash-outline) 0 0 / 100% 100% no-repeat; mask: var(--mask-dash-outline) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.ped-ref img { width: var(--space-6); height: var(--space-6); border-radius: var(--radius-full); object-fit: cover; }
+.ped-ref b { display: block; color: var(--color-text); }
+/* Highlight: the chosen relations stay, the rest fade; a bar says what is shown */
+.ped[data-highlight] .ped-node:not(.is-highlight), .ped[data-highlight] .ped-litter:not(.is-highlight) .ped-node:not(.is-highlight) { opacity: .35; }
+.ped[data-highlight] .ped-node.is-highlight { box-shadow: inset 0 0 0 calc(var(--border-width) * 2) var(--color-accent-indicator), var(--shadow-sm); }
+.ped-showing { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.ped-showing[hidden] { display: none; }
+/* Dock of tree controls: generations and zoom */
+.ped-dock { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); margin-top: var(--space-3); }
+.ped-dock .dock { padding: var(--space-1) var(--space-2); }
+.ped-dock output { min-width: var(--space-10); text-align: center; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+/* Kinship figures: inbreeding and mean kinship with how complete the pedigree is */
+.kinship { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.kinship > div { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: calc(var(--size-popover) * 0.4); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md); font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface-sunken); }
+.kinship b { font-size: var(--text-xl); font-weight: var(--weight-semibold); color: var(--color-text); font-variant-numeric: tabular-nums; }
+/* List view by generation: the name indents per generation */
+.ped-indent.ped-indent { padding-inline-start: calc(var(--space-3) + var(--gen, 0) * var(--space-4)); }
+@media (prefers-reduced-motion: reduce) { .ped-node { transition: none; } }
