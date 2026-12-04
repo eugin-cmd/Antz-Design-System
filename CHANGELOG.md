@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.15 (4 December 2026)
+
+Announcements and comments, from the Antz Mobile handoff: the **comment thread and comment box**, **place cards** for shared locations (no map: the phone's own sharing), the **audience** of an announcement with a picker group and Select all, the **acknowledgement** for pop-up announcements (Acknowledge or Got it; only its button closes it), the **carousel** and the Home **announcement deck**, and the split filter panel for phones (DD-013). Three new screens and nine new React components. Also recorded: a module may have its own bottom tab bar (DD-011 amendment), and the RFC-007 state moves are confirmed.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.15`. CSS, themes and React: change `v1.2.0-beta.14` to `v1.2.0-beta.15` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.15 react`). Nothing changes in existing screens; the new parts are additions.
 
 ### Comments and announcements (DD-013)
 From the Announcements section of the Antz Mobile handoff (69 frames), approved with the recommended answers:
