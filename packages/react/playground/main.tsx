@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -23,6 +23,9 @@ function App() {
   const [modQ, setModQ] = useState('');
   const [actQ, setActQ] = useState('');
   const [dockClicks, setDockClicks] = useState('');
+  const [tubes, setTubes] = useState(2);
+  const [picked, setPicked] = useState(2);
+  const [labLog, setLabLog] = useState('');
   const states = Object.keys(WORKFLOW_STATES) as WorkflowState[];
   return (
     <>
@@ -200,6 +203,31 @@ function App() {
                 text="Slight thinning on four of the herd, most likely the seasonal moult. Skin is clean with no scratching. A photo each week will tell a moult from a problem."
                 author={{ name: 'Joel Bhatt', initials: 'JB' }} likes={5} comments={2} />
             </div>
+          </div>
+        </section>
+
+        <section id="lab"><h2>Lab parts</h2><p className="pg-lead">Results, samples, scanning, selection, lab cards and swipe rows. Last action: <span data-testid="lab">{labLog}</span></p>
+          <div className="pg-panel">
+            <div data-lab="results" style={{ maxWidth: 420 }}><Results aria-label="Results">
+              <Result name="pH" reference="6.5–8.5" value="7.1" flag="normal" />
+              <Result name="Total dissolved solids" reference="< 500 mg/L" value="612" unit="mg/L" flag="high" />
+              <Result name="Total dissolved solids" reference="< 500 mg/L" value="612" unit="mg/L" flag="high" trend={{ values: [380, 410, 450, 520, 612], low: 0, high: 500 }} />
+            </Results></div>
+            <div data-lab="sample" style={{ maxWidth: 420 }}><Sample title="Whole blood" subtitle="3 tests" state={<StatusBadge state="in-progress" />}
+              facts={[<>Tests <b>0/3</b> completed</>, <><b>2</b> departments</>]}>
+              <ContainerRow name="Lavender top tube" volume="2 ml" quantity={tubes} onQuantityChange={setTubes} scanned={{ done: 2, codes: ['SMP-250043-1', 'SMP-250043-2'] }} />
+              <ContainerRow name="Blood culture bottle" volume="10 ml" onAdd={() => setLabLog('add container')} />
+            </Sample></div>
+            <div data-lab="scan" style={{ maxWidth: 390 }}><ScanSheet group="Whole blood" item="Blood culture bottle · 10 ml" slots={[{ code: 'SMP-250102-1' }, {}]} onEdit={(i) => setLabLog(`edit ${i + 1}`)} /></div>
+            <div data-lab="select" style={{ maxWidth: 390 }}><SelectionBar style={{ position: 'relative' }} count={picked} actionLabel="Add tests" onAction={() => setLabLog('add tests')} />
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => setPicked(0)}>Clear picks</button></div>
+            <div data-lab="card" style={{ maxWidth: 420 }}><LabCard priority="high" kind="Clinical" title="LT11-00023" meta="Central lab · Asha Rao · 6 Oct 2026, 12:24"
+              end={<><StatusBadge state="in-progress" /><IconButton icon="more-v" label="More for LT11-00023" variant="ghost" size="sm" /></>}
+              subject={{ media: <img src={IMG + 'species/indian-leopard.webp'} alt="" />, title: 'AID 1182/24 · Leopard', detail: 'Big cat enclosure 2' }}
+              foot={<><span>Tests <b>2/13</b> completed</span><span>Samples <b>1/4</b> received</span></>} /></div>
+            <div data-lab="swipe" style={{ maxWidth: 390 }}><SwipeRow actions={[{ label: 'Change', icon: 'swap', kind: 'change', onClick: () => setLabLog('change') }, { label: 'Delete', icon: 'trash', kind: 'delete', onClick: () => setLabLog('delete') }]}>
+              <ContainerRow name="Plain red top tube" volume="5 ml" end={<IconButton icon="more-v" label="More for plain red top tube" variant="ghost" size="sm" />} /></SwipeRow></div>
+            <div data-lab="codes"><Barcodes codes={['SMP-250042-1']} /></div>
           </div>
         </section>
 

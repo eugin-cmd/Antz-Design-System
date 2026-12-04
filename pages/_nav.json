@@ -207,6 +207,11 @@
           "isNew": true
         },
         {
+          "href": "lab-parts.html",
+          "title": "Lab parts",
+          "isNew": true
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -477,6 +482,11 @@
         {
           "href": "screen-lab.html",
           "title": "Lab",
+          "isNew": true
+        },
+        {
+          "href": "screen-lab-request.html",
+          "title": "Lab request",
           "isNew": true
         },
         {

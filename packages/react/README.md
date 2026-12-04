@@ -42,6 +42,13 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `ActionGroups` | DD-011: quick actions grouped by module, for a dialog |
 | `HomeHeader` | DD-011: the phone home header that folds its greeting on scroll |
 | `Observation` | DD-011: an observation note with photo, priority and reactions |
+| `Result`, `Results` | DD-012: a value against its reference range, High or Low in words, optional trend |
+| `Barcode`, `Barcodes` | DD-012: sample, container and package codes |
+| `Sample`, `ContainerRow` | DD-012: a sample type with its containers, quantity and scan progress |
+| `ScanSheet` | DD-012: scanning view and slots, with typed entry |
+| `SelectionBar` | DD-012: count and action under a multi-select list |
+| `LabCard` | DD-012: a request, package or sampling point in a list |
+| `SwipeRow` | DD-012: swipe actions, always also in the row's menu |
 
 ## Working on it
 

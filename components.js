@@ -462,3 +462,61 @@
     var empty = box.querySelector('[data-filter-empty]') || (box.parentElement && box.parentElement.querySelector('[data-filter-empty]')); if (empty) empty.hidden = shown > 0;
   });
 })();
+
+/* ── Lab parts (1.2) ────────────────────────────────────────────────────────────
+   [data-qty]                 − and + buttons (data-step="-1|1") change the <output>; never below 0
+   [data-select="list id"]    on a .selection-bar: counts the list's checked boxes, says "N selected",
+                              and disables the bar's action at 0
+   [data-move="up|down"]      moves its .reorder-row within the list, and keeps focus on the button
+   .swipe                     drag the .swipe__row sideways to show the actions; tap elsewhere to close
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-qty] [data-step]');
+    if (b) {
+      var out = b.closest('[data-qty]').querySelector('output');
+      out.value = String(Math.max(0, (parseInt(out.value, 10) || 0) + parseInt(b.getAttribute('data-step'), 10)));
+      return;
+    }
+    var m = e.target.closest && e.target.closest('[data-move]');
+    if (m) {
+      var row = m.closest('.reorder-row') || m.closest('li'), up = m.getAttribute('data-move') === 'up';
+      var item = row.closest('li') || row, sib = up ? item.previousElementSibling : item.nextElementSibling;
+      if (sib) { item.parentNode.insertBefore(item, up ? sib : sib.nextElementSibling); m.focus(); }
+      return;
+    }
+    if (justDragged) { justDragged = false; return; } // the click that ends a drag is not a tap outside
+    doc.querySelectorAll('.swipe.is-open').forEach(function (s) { if (!s.contains(e.target)) close(s); });
+  });
+  function count(bar) {
+    var list = doc.getElementById(bar.getAttribute('data-select')); if (!list) return;
+    var n = list.querySelectorAll('input[type="checkbox"]:checked').length;
+    var c = bar.querySelector('[data-select-count]'); if (c) c.textContent = n + ' selected';
+    var go = bar.querySelector('[data-select-go]'); if (go) go.disabled = n === 0;
+  }
+  doc.addEventListener('change', function (e) {
+    if (!e.target.matches || !e.target.matches('input[type="checkbox"]')) return;
+    doc.querySelectorAll('.selection-bar[data-select]').forEach(function (bar) { var l = doc.getElementById(bar.getAttribute('data-select')); if (l && l.contains(e.target)) count(bar); });
+  });
+  function init() { doc.querySelectorAll('.selection-bar[data-select]').forEach(count); }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+  function width(s) { var a = s.querySelector('.swipe__actions'); return a ? a.offsetWidth : 0; }
+  function close(s) { s.classList.remove('is-open'); s.style.setProperty('--swipe-x', '0px'); }
+  var drag = null, justDragged = false;
+  doc.addEventListener('pointerdown', function (e) {
+    justDragged = false;
+    var row = e.target.closest && e.target.closest('.swipe__row'); if (!row || e.target.closest('button, a, input')) return;
+    var s = row.closest('.swipe'); drag = { s: s, x0: e.clientX, start: s.classList.contains('is-open') ? -width(s) : 0, moved: false };
+  });
+  doc.addEventListener('pointermove', function (e) {
+    if (!drag) return; var dx = e.clientX - drag.x0; if (Math.abs(dx) > 4) { drag.moved = true; drag.s.classList.add('is-dragging'); }
+    if (drag.moved) drag.s.style.setProperty('--swipe-x', Math.min(0, Math.max(-width(drag.s), drag.start + dx)) + 'px');
+  });
+  doc.addEventListener('pointerup', function (e) {
+    if (!drag) return; var s = drag.s; s.classList.remove('is-dragging');
+    var x = drag.start + (e.clientX - drag.x0), open = drag.moved ? x < -width(s) / 2 : s.classList.contains('is-open');
+    s.classList.toggle('is-open', open); s.style.setProperty('--swipe-x', open ? -width(s) + 'px' : '0px'); justDragged = drag.moved; drag = null;
+  });
+})();

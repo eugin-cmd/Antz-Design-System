@@ -60,6 +60,10 @@ Look things up rather than relying on memory: names and values change between re
   (`.launcher--sheet`) and Quick actions opens `.action-groups`, both in the dialog (a bottom sheet on phones). The
   header is `.home-head` (greeting folds away on scroll); notes are `.observation` cards in `.observations`.
   `component phone-home` shows them.
+- **Lab work (DD-012):** results with their range (`.result`, High or Low in words), samples and containers
+  (`.sample`, `.container-row`, `.barcode`), scanning (`.scan`, typed entry in every slot), one selection bar for
+  multi-select (`.selection-bar`), lab cards (`.lab-card`), repeatable groups (`.repeat`) and swipe rows (`.swipe`,
+  actions also in the row's menu). `component lab-parts` shows them; never a legend sheet or a navy header.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
   overdue, rejected, cancelled, and for samples received and not received (RFC-007; sample states use the solid badge,

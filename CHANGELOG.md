@@ -4,6 +4,17 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Lab parts (DD-012)
+The gaps from the LIMS mobile review (159 screens), built once for every lab module, in CSS, React and with tests:
+- **Result with reference range** (`.result`): High or Low in words beside the value; optional trend over the normal band.
+- **Samples, containers and barcodes** (`.sample`, `.container-row`, `.qty`, `.barcode`).
+- **Scan sheet** (`.scan`, `.scan-slot`): typed entry in every slot.
+- **Selection bar, check rows and reorder rows** for picking tests, items and sampling points.
+- **Lab cards** (`.lab-card`) for requests, packages and sampling points.
+- **Repeatable group** (`.repeat`), **field scope menu** (`.field-head`) and **swipe row** (`.swipe`).
+- React: `Result`, `Results`, `Barcode`, `Barcodes`, `Sample`, `ContainerRow`, `ScanSheet`, `SelectionBar`, `LabCard`, `SwipeRow`.
+- Docs: Pattern components › Lab parts, and Screens › Lab request (the Lab module's tab bar on phones, pending the System Owner's confirmation).
+
 ### LIMS state colours and sample states (RFC-007)
 The lab team's legend from the LIMS mobile screens, on the system's accessible colours (the legend's own colours failed contrast in 7 of 8 pairs).
 - **In progress is amber** (caution). So amber keeps one meaning, **awaiting review is blue** (info) and **on hold is neutral**.

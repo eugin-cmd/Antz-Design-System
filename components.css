@@ -2543,3 +2543,128 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 @media (prefers-reduced-motion: reduce) {
   .home-head, .home-head__fold, .launcher--sheet .launcher__item, .action-group__item { transition: none; }
 }
+
+/* ── Lab parts (1.2, LIMS mobile review 4 Dec 2026) ─────────────────────────────
+   Results with a reference range, samples and containers, barcodes, scanning, selection, lab cards,
+   repeatable groups, a field's scope menu and swipe actions. States come from RFC-006/007. */
+/* Result: a measured value against its reference range. Out of range says so in words, never colour alone. */
+.results { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); overflow: hidden; }
+.result { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-3); min-height: var(--size-row-comfortable); padding: var(--space-2-5) var(--space-4); }
+.results > .result + .result { box-shadow: inset 0 var(--border-width) 0 var(--color-border-subtle); }
+.result--trend { grid-template-columns: minmax(0, 1fr) var(--size-thumb) auto; }
+.result__name { display: flex; flex-direction: column; min-width: 0; }
+.result__name b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.result__name small { font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.result__value { display: flex; flex-direction: column; align-items: flex-end; text-align: end; font-variant-numeric: tabular-nums; }
+.result__value b { font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-text); }
+.result__value small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.result__flag { font-weight: var(--weight-semibold); }
+.result--high .result__value b, .result--low .result__value b, .result--high .result__flag, .result--low .result__flag { color: var(--color-danger-text); }
+.result--normal .result__flag { color: var(--color-success-text); }
+.result__trend { width: var(--size-thumb); height: var(--space-6); overflow: visible; color: var(--color-text-muted); }
+.result__trend polyline { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.result__trend circle { fill: var(--color-surface); stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.result__trend .result__band { fill: var(--color-success-bg); stroke: none; }
+.result--high .result__trend circle, .result--low .result__trend circle { stroke: var(--color-danger-text); }
+
+/* Lists inside these parts set their own spacing; the doubled class outranks page styles for plain lists */
+.results.results, .barcodes.barcodes, .scan__slots.scan__slots { margin: 0; padding: 0; }
+.results.results > li, .barcodes.barcodes > li, .scan__slots.scan__slots > li { margin: 0; max-width: none; }
+/* Barcode chip: a sample, container or package code. Tabular figures; long codes never wrap. */
+.barcode { display: inline-flex; align-items: center; gap: var(--space-1); max-width: 100%; height: var(--size-control-sm); padding: 0 var(--space-2-5); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; color: var(--color-text); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barcodes { display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
+
+/* Sample: one sample type with its containers. A container row: name and volume, quantity, scan progress, codes. */
+.sample { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-sunken); }
+.sample__head { display: flex; align-items: center; gap: var(--space-2); }
+.sample__title { display: flex; flex-direction: column; flex: 1; min-width: 0; margin: 0; }
+.sample__title b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.sample__title small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.sample__facts { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.sample__facts b { color: var(--color-text); font-weight: var(--weight-semibold); }
+.container-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.container-row__name { min-width: 0; font-size: var(--text-md); color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.container-row__name small { color: var(--color-text-muted); }
+.container-row__scan { grid-column: 1 / -1; display: flex; flex-direction: column; gap: var(--space-1-5); padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border-subtle); font-size: var(--text-xs); color: var(--color-text-muted); }
+.qty { display: inline-flex; align-items: center; gap: var(--space-1); border-radius: var(--radius-sm); box-shadow: inset 0 0 0 var(--border-width) var(--color-border-strong); }
+.qty > output { min-width: var(--space-5); font-weight: var(--weight-semibold); text-align: center; font-variant-numeric: tabular-nums; }
+.qty > .icon-btn { width: var(--size-control-sm); height: var(--size-control-sm); background: transparent; }
+
+/* Scan sheet: the camera view, what is being scanned, and the slots to fill (typed entry is always offered). */
+.scan { display: flex; flex-direction: column; gap: var(--space-3); }
+.scan__view { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--radius-xl); color: var(--color-media-text); background: var(--color-surface-inverse); overflow: hidden; }
+.scan__view > video, .scan__view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Corner brackets: the view draws two, its .scan__corners child the other two */
+.scan__corners { position: absolute; inset: 18%; pointer-events: none; }
+.scan__view::before, .scan__view::after, .scan__corners::before, .scan__corners::after { content: ""; position: absolute; width: var(--space-6); height: var(--space-6); border: 0 solid var(--color-media-text); }
+.scan__view::before { top: 18%; left: 18%; border-width: calc(var(--border-width) * 3) 0 0 calc(var(--border-width) * 3); border-start-start-radius: var(--radius-sm); }
+.scan__view::after { bottom: 18%; right: 18%; border-width: 0 calc(var(--border-width) * 3) calc(var(--border-width) * 3) 0; border-end-end-radius: var(--radius-sm); }
+.scan__corners::before { top: 0; right: 0; border-width: calc(var(--border-width) * 3) calc(var(--border-width) * 3) 0 0; border-start-end-radius: var(--radius-sm); }
+.scan__corners::after { bottom: 0; left: 0; border-width: 0 0 calc(var(--border-width) * 3) calc(var(--border-width) * 3); border-end-start-radius: var(--radius-sm); }
+.scan__status { position: absolute; top: var(--space-3); inset-inline: var(--space-3); display: flex; justify-content: center; align-items: center; gap: var(--space-1-5); font-size: var(--text-sm); }
+.scan__target { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.scan__target small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.scan__target b { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+.scan__slots { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.scan-slot { display: grid; grid-template-columns: var(--size-control-md) minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: var(--size-row-comfortable); padding-inline-end: var(--space-2); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.scan-slot__n { display: grid; place-items: center; align-self: stretch; border-radius: var(--radius-md) 0 0 var(--radius-md); font-weight: var(--weight-semibold); color: var(--color-text-secondary); background: var(--color-surface-muted); }
+.scan-slot__text { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.scan-slot__text b { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--color-success-text); }
+.scan-slot.is-done { background: var(--color-success-bg); }
+.scan-slot.is-done .scan-slot__n { color: var(--color-success-text); background: transparent; }
+.scan-slot.is-current { box-shadow: inset 0 0 0 2px var(--color-accent-indicator); }
+
+/* Selection bar: how many are picked (opens the picked list) and the action, pinned under a multi-select list */
+.selection-bar { position: sticky; bottom: 0; z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); background: var(--color-surface-raised); box-shadow: var(--shadow-edge); }
+.selection-bar__count { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; font: inherit; font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-accent-text); background: none; cursor: pointer; font-variant-numeric: tabular-nums; }
+.selection-bar__count:disabled { color: var(--color-text-muted); cursor: default; }
+/* Check row: a picked item with its group above the name; the chevron drills into its sub-items */
+.check-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); min-height: var(--size-row-comfortable); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.check-row > .check { align-self: center; }
+.check-row__text { display: flex; flex-direction: column; min-width: 0; }
+.check-row__text small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.check-row__text b { font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--color-text); }
+.check-row:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--color-accent-indicator); }
+/* Reorder row: a drag handle and move buttons (the keyboard and screen readers use the buttons) */
+.reorder-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); min-height: var(--size-row-comfortable); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.reorder-row__handle { display: grid; place-items: center; width: var(--size-control-sm); height: var(--size-control-sm); color: var(--color-text-muted); cursor: grab; touch-action: none; }
+.reorder-row__moves { display: inline-flex; gap: var(--space-1); }
+
+/* Lab card: a request, a package or a sampling point in a list. Priority marks, ID, who and when, the subject, progress. */
+.lab-card { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.lab-card__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-1) var(--space-3); }
+.lab-card__prio { display: inline-grid; place-items: center; min-width: var(--size-control-sm); height: var(--size-control-sm); padding: 0 var(--space-1-5); border-radius: var(--radius-full); font-weight: var(--weight-bold); color: var(--c, var(--color-text-muted)); background: color-mix(in srgb, var(--c, var(--color-text-muted)) 12%, var(--color-surface)); }
+.lab-card--normal { --c: var(--color-info-text); }
+.lab-card--high { --c: var(--color-caution-text); }
+.lab-card--critical { --c: var(--color-danger-text); }
+.lab-card__id { display: flex; flex-direction: column; min-width: 0; }
+.lab-card__id small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.lab-card__id b { font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.lab-card__meta { grid-column: 2 / -1; margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.lab-card__end { display: flex; align-items: center; gap: var(--space-1); }
+.lab-card__subject { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.lab-card__subject > img, .lab-card__subject > .tile-icon { flex: none; width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-md); object-fit: cover; }
+.lab-card__subject > div { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.lab-card__subject b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.lab-card__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.lab-card__foot b { color: var(--color-text); }
+
+/* Repeatable group: a set of fields that can be added and removed (items, sample references, sampling points) */
+.repeat { display: flex; flex-direction: column; gap: var(--space-2); }
+.repeat__item { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.repeat__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.repeat__add { align-self: flex-start; }
+/* Field scope menu: a small menu at the end of a field's label that changes what the field picks */
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.field-head__menu { display: inline-flex; align-items: center; gap: var(--space-0-5); padding: 0; border: 0; font: inherit; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-accent-text); background: none; cursor: pointer; }
+.field-head__menu .icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+
+/* Swipe row: swipe to show actions behind a row. The row's menu offers the same actions (never swipe only). */
+.swipe { position: relative; overflow: hidden; border-radius: var(--radius-md); }
+.swipe__actions { position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; }
+.swipe__actions > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: var(--size-thumb); padding: 0 var(--space-3); border: 0; font: inherit; font-size: var(--text-xs); font-weight: var(--weight-semibold); cursor: pointer; }
+.swipe__actions > .swipe__change { color: var(--color-info-on-solid); background: var(--color-info-solid); }
+.swipe__actions > .swipe__delete { color: var(--color-danger-on-solid); background: var(--color-danger-solid); }
+.swipe__row { position: relative; z-index: 1; translate: var(--swipe-x, 0) 0; transition: translate var(--duration-base) var(--ease-move); }
+.swipe.is-dragging .swipe__row { transition: none; }
+@media (prefers-reduced-motion: reduce) { .swipe__row { transition: none; } }
