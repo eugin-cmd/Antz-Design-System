@@ -259,6 +259,10 @@
           "title": "Diet"
         },
         {
+          "href": "procurement-parts.html",
+          "title": "Procurement"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -537,6 +541,14 @@
         {
           "href": "screen-diet-change.html",
           "title": "Suggest a change"
+        },
+        {
+          "href": "screen-bill.html",
+          "title": "Bill"
+        },
+        {
+          "href": "screen-quote-compare.html",
+          "title": "Compare quotes"
         },
         {
           "href": "screen-hospital-incoming.html",

@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Procurement (DD-025)
+From the Bill desk, Procure web and Item requests prototypes:
+- **Money** (`.money`, ₹ Indian grouping, −₹), **bill lines** (`.bill-lines`), **what we pay** (`.amount-stack`).
+- **Three-way match** (`.match`), **paper check** (`.doc-check`), **ageing** (`.ageing`), **vendor pick** (`.vendor-pick`), **quote grid** (`.quote-grid`).
+- React: `formatINR`, `Money`, `BillLines`, `AmountStack`, `Match`, `Ageing`, `VendorPick`, `QuoteGrid`.
+- Docs: Pattern components › Procurement; Screens › Bill, Compare quotes.
+
 ### Diet (DD-024)
 From the diet request, diet module and kitchen web prototypes:
 - **Feeding band** (`.feed-band`), **ration table** (`.ration`), **nutrition** (`.nutrition`), **scope ladder** (`.scope-ladder`), date ranges on the calendar (`.calendar__day.is-in-range`).

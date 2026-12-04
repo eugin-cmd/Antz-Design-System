@@ -104,6 +104,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `RationTable` | DD-024: amounts by feeding time and band |
 | `Nutrition` | DD-024: energy and grouped figures |
 | `ScopeLadder` | DD-024: which diet applies at each level |
+| `formatINR`, `Money` | DD-025: ₹ with Indian grouping; −₹ |
+| `BillLines`, `AmountStack` | DD-025: bill lines with totals; what we pay |
+| `Match`, `Ageing` | DD-025: three-way match; days into the term and how late |
+| `VendorPick`, `QuoteGrid` | DD-025: vendors with flags; quotes per item |
 
 ## Working on it
 

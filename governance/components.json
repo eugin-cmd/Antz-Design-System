@@ -2350,6 +2350,62 @@
       "family": "domain-diet",
       "status": "beta",
       "docs": "pages/diet-parts.html"
+    },
+    {
+      "block": "money",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "bill-lines",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "amount-stack",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "match",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "doc-check",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "ageing",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "vendor-pick",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "quote-grid",
+      "level": "domain",
+      "family": "domain-procurement",
+      "status": "beta",
+      "docs": "pages/procurement-parts.html"
     }
   ]
 }
