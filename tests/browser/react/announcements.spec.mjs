@@ -10,7 +10,9 @@ const CASES = [
   ['composer row', '#an-comments .composer__row', '[data-ann="comments"] .composer__row'],
   ['audience group', '#an-audience .audience__group', '[data-ann="audience"] .audience__group'],
   ['acknowledgement', '#an-ack .dialog .ack', '[data-ann="ack"] .ack'],
-  ['carousel', '#an-carousel .carousel:not(.carousel--cards)', '[data-ann="carousel"] .carousel'],
+  ['carousel', '#an-carousel .carousel:not(.carousel--cards):not(.carousel--contain)', '[data-ann="carousel"] .carousel'],
+  ['carousel · contain', '#an-carousel .carousel--contain', '[data-ann="contain"] .carousel'],
+  ['audience summary', '#an-audience .audience-summary', '[data-ann="summary"] .audience-summary'],
 ];
 const RE = /^(comment|place|composer|audience|ack|carousel|dots|avatar|btn|icon-btn)/;
 const structure = (loc) => loc.evaluate((root, src) => {

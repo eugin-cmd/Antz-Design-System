@@ -2765,3 +2765,22 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 /* Acknowledgement dialog: a narrow centred card from tablet up; on phones it stays a full-width bottom sheet */
 @media (min-width: 600px) { .dialog.dialog--ack { width: min(var(--size-drawer-nav), 100%); } }
 @container shell (min-width: 600px) { .shell-host .dialog.dialog--ack { width: min(var(--size-drawer-nav), 100%); } }
+/* Photo carousels: counter and dots sit on a fade at the foot of the photo, so they read on light images (DD-013) */
+.carousel:not(.carousel--cards)::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--space-8) * 2); border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--gradient-scrim-photo); pointer-events: none; }
+.carousel:not(.carousel--cards) > .carousel__count { top: auto; bottom: var(--space-2); z-index: 1; }
+.carousel:not(.carousel--cards) > .dots { position: absolute; bottom: var(--space-3); inset-inline-start: 50%; z-index: 1; translate: -50% 0; }
+.carousel:not(.carousel--cards) > .dots i { background: var(--color-media-glass-line); }
+.carousel:not(.carousel--cards) > .dots i.is-on { background: var(--color-media-text); }
+.carousel__prev, .carousel__next { z-index: 1; }
+/* Contain: show each photo whole, portrait or landscape, on a dark ground (no cropping) */
+.carousel--contain .carousel__track { aspect-ratio: 4 / 3; background: var(--color-surface-strong); }
+.carousel--contain .carousel__track > img { height: 100%; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+
+/* Audience summary: who an announcement went to, read-only; opens the full list */
+.audience-summary { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-row-comfortable); padding: var(--space-2-5) var(--space-3); border: 0; border-radius: var(--radius-lg); font: inherit; text-align: start; color: var(--color-text); background: var(--color-surface-sunken); text-decoration: none; cursor: pointer; }
+.audience-summary:hover { background: var(--color-surface-hover); }
+.audience-summary > span { display: flex; flex-direction: column; gap: var(--space-0-5); flex: 1; min-width: 0; }
+.audience-summary small { font-size: var(--text-xs); color: var(--color-text-muted); }
+.audience-summary__counts { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.audience-summary__counts b { color: var(--color-text); font-weight: var(--weight-semibold); }
+.audience-summary > .icon { flex: none; color: var(--color-text-muted); }

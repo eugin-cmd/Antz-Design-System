@@ -86,3 +86,24 @@ test('New announcement and Announcement screens fit a phone and keep their actio
   await tab.goto(page('pages/screen-announcement-details.html'));
   await expect(tab.locator('[data-device="mobile"] .composer').getByRole('button', { name: 'Send' })).toBeVisible();
 });
+
+test('a contain carousel keeps a 4:3 frame and shows photos whole', async ({ page: tab }) => {
+  await tab.goto(DOCS);
+  const t = tab.locator('#an-carousel .carousel--contain .carousel__track');
+  const r = await t.evaluate((e) => e.clientWidth / e.clientHeight);
+  expect(Math.abs(r - 4 / 3)).toBeLessThan(0.02);
+  await expect(t.locator('img').first()).toHaveCSS('object-fit', 'contain');
+});
+
+test('carousel counter and dots sit on the photo, over the fade', async ({ page: tab }) => {
+  await tab.goto(DOCS);
+  const c = tab.locator('#an-carousel .carousel').first();
+  const [track, dots] = await Promise.all([c.locator('.carousel__track').boundingBox(), c.locator('.dots').boundingBox()]);
+  expect(dots.y + dots.height).toBeLessThanOrEqual(track.y + track.height);
+  expect(await c.evaluate((e) => getComputedStyle(e, '::after').backgroundImage)).toContain('gradient');
+});
+
+test('the audience summary reads as one link with its counts', async ({ page: tab }) => {
+  await tab.goto(DOCS);
+  await expect(tab.locator('#an-audience .audience-summary')).toHaveText(/Announcement sent to\s*Sites 4\s*Roles 4\s*Users 256/);
+});

@@ -2,6 +2,13 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Announcements: the June 2025 revision (DD-013 addendum)
+- **Carousel:** the counter and dots now sit on a fade at the foot of the photo, so they read on light images; new **contain** setting (`.carousel--contain`, React `contain`) shows portrait and landscape photos whole on a dark ground.
+- **Audience summary** (`.audience-summary`, React `AudienceSummary`): "Announcement sent to · Sites 4 · Roles 4 · Users 256", opening the full list.
+- The Announcement screen shows both, and marks an edited announcement "Edited".
+
 ## 1.2.0-beta.15 (4 December 2026)
 
 Announcements and comments, from the Antz Mobile handoff: the **comment thread and comment box**, **place cards** for shared locations (no map: the phone's own sharing), the **audience** of an announcement with a picker group and Select all, the **acknowledgement** for pop-up announcements (Acknowledge or Got it; only its button closes it), the **carousel** and the Home **announcement deck**, and the split filter panel for phones (DD-013). Three new screens and nine new React components. Also recorded: a module may have its own bottom tab bar (DD-011 amendment), and the RFC-007 state moves are confirmed.

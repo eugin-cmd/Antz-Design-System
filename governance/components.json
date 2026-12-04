@@ -267,6 +267,7 @@
     {"block": "audience", "level": "organism", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"},
     {"block": "pick-group", "level": "molecule", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"},
     {"block": "ack", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/announcements-parts.html"},
-    {"block": "carousel", "level": "organism", "family": "media", "status": "beta", "docs": "pages/announcements-parts.html"}
+    {"block": "carousel", "level": "organism", "family": "media", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "audience-summary", "level": "molecule", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"}
   ]
 }

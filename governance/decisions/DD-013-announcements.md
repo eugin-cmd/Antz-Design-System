@@ -30,6 +30,12 @@ Owner approved the recommendations, including the agent's recommendation on the 
    roles, asks before replacing the roles; roles without sites apply at every site; sites without roles take every role.
 6. **Screens:** New announcement, Announcement, Pop-up announcement.
 
+## Addendum (System Owner, 4 December 2026): the June 2025 revision
+From "Announcement Card & Details Page Changes" (13 frames): photos keep their orientation (`.carousel--contain`, whole
+photo on a dark ground); the counter and dots sit on a fade at the foot of the photo so they read on light images;
+the details page shows who it went to as counts (`.audience-summary`, opens the list); edits are marked "Edited" in the
+meta line; a deleted announcement uses the empty state. Green titles stay in the system's text colour (Style 7).
+
 ## Drift corrected as screens move onto the system
 Navy fill on the chosen type (accent instead); the red acknowledge button (main button); the Modules page with a tab
 bar on phone homes (the dock and the module sheet, DD-011).

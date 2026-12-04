@@ -61,3 +61,19 @@ export function PickGroup({ title, selected, total, onSelectAll, open, search, c
     </details>
   );
 }
+
+export interface AudienceSummaryProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
+  /** "Announcement sent to" */
+  label?: string;
+  counts: { label: string; value: number | string }[];
+  /** Opens the full recipient list. */
+  href?: string;
+  onOpen?(): void;
+}
+/** Who something went to, read-only, as counts; opens the full list. */
+export function AudienceSummary({ label = 'Announcement sent to', counts, href, onOpen, className, ...rest }: AudienceSummaryProps) {
+  const inner = <><span><small>{label}</small><span className="audience-summary__counts">{counts.map((c) => <span key={c.label}>{c.label} <b>{c.value}</b></span>)}</span></span><Icon name="chevron-right" /></>;
+  return href
+    ? <a className={cx('audience-summary', className)} href={href} onClick={onOpen} {...rest}>{inner}</a>
+    : <button type="button" className={cx('audience-summary', className)} onClick={onOpen} {...(rest as HTMLAttributes<HTMLButtonElement>)}>{inner}</button>;
+}

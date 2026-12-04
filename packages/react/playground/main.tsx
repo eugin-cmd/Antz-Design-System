@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -248,6 +248,8 @@ function App() {
                 <ul style={{ display: 'flex', flexDirection: 'column', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>{Object.keys(sites).map((k) => <li key={k} className="check-row"><label className="check"><input type="checkbox" checked={sites[k]} onChange={(e) => setSites({ ...sites, [k]: e.target.checked })} aria-label={k} /></label><span className="check-row__text"><b>{k}</b></span><span /></li>)}</ul>
               </PickGroup></div>
             <div data-ann="ack" style={{ maxWidth: 360 }}><div className="dialog"><Acknowledgement titleAs="h4" title="Animal health alert in enclosure B-12" text="A tiger in enclosure B-12 is having trouble breathing. Keep the service path closed and do not enter the night house until the vet team says so." postedBy={<><b>Asha Rao</b> · 4 Dec, 09:30</>} onAcknowledge={() => setAnnLog('acknowledged')} /></div></div>
+            <div data-ann="summary" style={{ maxWidth: 390 }}><AudienceSummary href="#announcements" counts={[{ label: 'Sites', value: 4 }, { label: 'Roles', value: 4 }, { label: 'Users', value: 256 }]} /></div>
+            <div data-ann="contain" style={{ maxWidth: 390 }}><Carousel label="Photos, whole" contain><img src={IMG + 'species/sarus-crane.webp'} alt="Sarus crane, portrait" /><img src={IMG + 'banners/elephant.webp'} alt="Elephant herd, landscape" /><img src={IMG + 'species/hill-myna.webp'} alt="Hill myna" /></Carousel></div>
             <div data-ann="carousel" style={{ maxWidth: 390 }}><Carousel label="Photos"><img src={IMG + 'species/indian-leopard.webp'} alt="Leopard on a rock" /><img src={IMG + 'species/sloth-bear.webp'} alt="Sloth bear" /><img src={IMG + 'species/gaur.webp'} alt="Gaur herd" /></Carousel></div>
           </div>
         </section>

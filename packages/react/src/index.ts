@@ -25,7 +25,7 @@ export { SelectionBar, type SelectionBarProps } from './SelectionBar';
 export { LabCard, type LabCardProps } from './LabCard';
 export { SwipeRow, type SwipeRowProps, type SwipeAction } from './SwipeRow';
 export { Comment, Comments, Composer, Place, type CommentProps, type CommentsProps, type ComposerProps, type PlaceProps } from './Comments';
-export { Audience, AudienceGroup, PickGroup, type AudienceGroupProps, type AudienceMember, type PickGroupProps } from './Audience';
+export { Audience, AudienceGroup, AudienceSummary, PickGroup, type AudienceGroupProps, type AudienceMember, type AudienceSummaryProps, type PickGroupProps } from './Audience';
 export { Acknowledgement, type AcknowledgementProps } from './Acknowledgement';
 export { Carousel, type CarouselProps } from './Carousel';
 export { cx } from './cx';

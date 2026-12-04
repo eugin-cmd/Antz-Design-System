@@ -52,7 +52,8 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `Comment`, `Comments`, `Composer`, `Place` | DD-013: the comment thread, the comment box and a shared place |
 | `Audience`, `AudienceGroup`, `PickGroup` | DD-013: who will see something, and the picker group with Select all |
 | `Acknowledgement` | DD-013: an announcement people must acknowledge (Acknowledge or Got it) |
-| `Carousel` | DD-013: photos with a counter and dots; `cards` for the announcement deck |
+| `Carousel` | DD-013: photos with a counter and dots on a fade; `contain` shows photos whole; `cards` for the announcement deck |
+| `AudienceSummary` | DD-013: who an announcement went to, as counts; opens the full list |
 
 ## Working on it
 
