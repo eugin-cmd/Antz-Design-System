@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.14 (4 December 2026)
+
+Phones and the lab: every phone home gets the **launcher dock** in place of a tab bar (DD-011), the LIMS state colours follow the lab team's legend on accessible colours with new **sample states** and a **solid badge** (RFC-007), and the **lab parts** from the LIMS mobile review are built once for every lab module (DD-012): results with reference ranges, samples and containers, barcodes, scanning, selection, lab cards, repeatable groups and swipe rows. Two new screens (Mobile home, Lab request) and fifteen new React components.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.14`. CSS, themes and React: change `v1.2.0-beta.13` to `v1.2.0-beta.14` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.14 react`). **Check your screens' states:** *in progress* is now amber, *awaiting review* blue and *on hold* grey; the words and icons are unchanged. Phone homes that show a bottom tab bar should move to the launcher dock.
 
 ### Lab parts (DD-012)
 The gaps from the LIMS mobile review (159 screens), built once for every lab module, in CSS, React and with tests:

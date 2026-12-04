@@ -8,7 +8,7 @@ Install (needs a GitHub token with `read:packages` in `GITHUB_TOKEN`, and an `.n
 `@eugin-cmd:registry=https://npm.pkg.github.com` and `//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}`):
 
 ```sh
-npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.13 react
+npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.14 react
 ```
 
 ```tsx
