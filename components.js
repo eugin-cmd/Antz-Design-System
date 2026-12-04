@@ -605,3 +605,25 @@
     fromNow(b.closest('.from-now'));
   });
 })();
+
+/* Note editor (DD-019): bold, italic and lists on the note's text. Buttons carry data-note-cmd and show their state. */
+(function () {
+  if (typeof document === 'undefined') return;
+  function sync(ed) {
+    ed.querySelectorAll('[data-note-cmd]').forEach(function (b) {
+      var on = false; try { on = document.queryCommandState(b.getAttribute('data-note-cmd')); } catch (e) {}
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('mousedown', function (e) { if (e.target.closest && e.target.closest('[data-note-cmd]')) e.preventDefault(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-note-cmd]'); if (!b) return;
+    var ed = b.closest('.note-editor'); var body = ed && ed.querySelector('.note-editor__body'); if (!body) return;
+    body.focus(); try { document.execCommand(b.getAttribute('data-note-cmd')); } catch (err) {}
+    sync(ed);
+  });
+  document.addEventListener('selectionchange', function () {
+    var n = document.getSelection && document.getSelection().anchorNode; var el = n && (n.nodeType === 1 ? n : n.parentElement);
+    var ed = el && el.closest && el.closest('.note-editor'); if (ed) sync(ed);
+  });
+})();

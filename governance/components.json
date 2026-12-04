@@ -1986,6 +1986,41 @@
       "family": "domain-medical",
       "status": "beta",
       "docs": "pages/patient-record.html"
+    },
+    {
+      "block": "section-tabs",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/hospital-detail-parts.html"
+    },
+    {
+      "block": "monitor",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/hospital-detail-parts.html"
+    },
+    {
+      "block": "time-grid",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/hospital-detail-parts.html"
+    },
+    {
+      "block": "slot",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/hospital-detail-parts.html"
+    },
+    {
+      "block": "note-editor",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/hospital-detail-parts.html"
     }
   ]
 }

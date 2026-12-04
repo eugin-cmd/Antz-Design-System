@@ -32,4 +32,5 @@ export { CountCheck, Breakdown, Attestation, type CountCheckProps, type CountLin
 export { TreatmentCard, DoseCalc, MeasureField, RateField, DoseRate, FromNowField, Stock, addFromNow, type TreatmentCardProps, type TreatmentState, type DoseCalcProps, type FromNowUnit } from './Treatment';
 export { PatientCard, VisitType, Condition, Stay, ListGroup, type PatientCardProps, type VisitKind, type ConditionKind, type ListGroupProps } from './Hospital';
 export { RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, type RecordSectionProps, type VitalTileProps, type SeverityLevel, type FindingProps, type MedicationCourseProps, type PrecautionCardProps } from './Record';
+export { SectionTabs, MonitorCard, TimeGrid, Slot, NoteEditor, type SectionTabsProps, type MonitorCardProps, type TimeGridProps, type SlotState, type NoteEditorProps } from './HospitalDetail';
 export { cx } from './cx';

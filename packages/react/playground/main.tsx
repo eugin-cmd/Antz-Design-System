@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -318,6 +318,19 @@ function App() {
             <div data-rec="course" style={{ maxWidth: 520 }}><MedicationCourse medicine="Ibuprofen" frequency="3 times a day · 3 doses" doses={[{ time: '07:00', amount: '500 mg' }, { time: '15:00', amount: '500 mg' }, { time: '23:00', amount: '500 mg' }]} day={3} days={7} from="18 Jun" to="24 Jun" href="#" /></div>
             <div data-rec="followup" style={{ maxWidth: 520 }}><MedicationCourse medicine="Meloxicam 1.5 mg/ml" frequency="Every 3 days" controlled doses={[{ time: '10:00', amount: '1 ml' }, { time: '13:00', amount: '1 ml' }, { time: '20:00', amount: '1 ml' }, { time: '22:00', amount: '1 ml' }]} from="5 Feb" to="11 Feb" route="Oral" note="Give it with water" href="#" /></div>
             <div data-rec="precaution" style={{ maxWidth: 520 }}><ScrollRow label="Precautions"><li><PrecautionCard medicine="Dolo 650 mg" generic="Paracetamol" by="MED-11876/24 · stopped 21 Mar 2024" /></li></ScrollRow></div>
+          </div>
+        </section>
+
+        <section id="hospital-detail"><h2>Hospital detail</h2><p className="pg-lead">Section tabs, monitoring card, time grid and note editor.</p>
+          <div className="pg-panel">
+            <div data-hd="tabs" style={{ maxWidth: 810 }}><SectionTabs active="Clinical assessment" sections={['Overview', 'Clinical assessment', 'Symptoms', 'Clinical notes', 'Monitoring', 'Treatments', 'Prescriptions', 'Lab', 'Surgery']} /></div>
+            <div data-hd="monitor" style={{ maxWidth: 320 }}><MonitorCard name="Temperature" every="2 h" next="16:00" value="38.4" unit="°C" when="1 h ago" normal="37.5–39.2" readings={[38.9, 39.4, 38.8, 38.6, 38.2, 38.4]} range={[37.5, 39.2]} scale={[37.5, 39.6]} days={['12 Jun', '15 Jun', '18 Jun']} href="#" /></div>
+            <div data-hd="overdue" style={{ maxWidth: 320 }}><MonitorCard name="Heart rate" every="4 h" next="14:00" overdue value="72" unit="bpm" when="5 h ago" normal="60–90" readings={[96, 88, 84, 78, 74, 72]} range={[60, 90]} scale={[55, 100]} days={['12 Jun', '15 Jun', '18 Jun']} href="#" /></div>
+            <div data-hd="grid" style={{ maxWidth: 810 }}><TimeGrid label="Doses today" rowHeading="Medicine" times={['07:00', '11:00', '15:00', '19:00', '23:00']} rows={[
+              { name: 'Ibuprofen', sub: '500 mg', cells: ['given', 'given', 'due', null, <span className="t-muted" aria-label="Not scheduled">—</span>] },
+              { name: 'Amoxicillin', sub: '250 mg', cells: ['given', 'missed', 'due', <span className="t-muted" aria-label="Not scheduled">—</span>, null] },
+              { name: 'Meloxicam', sub: '1 ml', cells: ['skipped', null, 'due', null, null] }]} /></div>
+            <div data-hd="note" style={{ maxWidth: 560 }}><NoteEditor initial="<p>Responded well to today’s fluid therapy.</p>" /></div>
           </div>
         </section>
 

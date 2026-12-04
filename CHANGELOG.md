@@ -4,6 +4,16 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Hospital detail (DD-019)
+From the Hospital detail screen flow of the Antz Mobile handoff (22 Sep 2026):
+- **Section tabs** (`.section-tabs`, `.segmented--scroll`): many record sections in a strip that scrolls, with a menu of all sections.
+- **Monitoring card** (`.monitor`): schedule and next due (Overdue in words), latest reading, normal range band and trend; text and empty variants.
+- **Time grid** (`.time-grid`, `.slot`): a day by the hour, first column fixed; Given, Due, Missed, Skipped in words on the workflow colours.
+- **Note editor** (`.note-editor`): bold, italic, lists, files and dictation.
+- Assessment rows are read-only; resolved rows are muted (`.finding--resolved`), never struck through. Prognosis has five words (amends DD-017).
+- React: `SectionTabs`, `MonitorCard`, `TimeGrid`, `Slot`, `NoteEditor`.
+- Docs: Pattern components › Hospital detail; Screens › Patient monitoring.
+
 ### Follow-ups (DD-015 amendment)
 From the Follow up section of the Antz Mobile handoff (8 Apr 2026):
 - The treatment card gains **Upcoming** (`.treatment--upcoming`, React `state="upcoming"`) and its own actions (`.treatment__actions`, React `actions`): Reschedule and Cancel follow-up.

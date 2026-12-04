@@ -85,6 +85,11 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Hospital detail (DD-019):** many record sections use `.section-tabs` (a `.segmented--scroll` strip plus an all-sections
+  menu); monitored parameters are `.monitor` cards (Overdue in words); readings and dose rounds by the hour are a `.time-grid`
+  with `.slot--given|due|missed|skipped`; clinical notes are written in `.note-editor` (bold, italic, lists only) and shown as
+  comments; assessment rows are read-only, prognosis is a word (Favourable, Guarded, Doubtful, Poor, Grave), resolved rows are
+  muted, never struck through. `component hospital-detail-parts` shows them.
 - **Follow-ups (DD-015 amendment):** a follow-up is a `.treatment` card; Upcoming is `.treatment--upcoming`; actions go in
   `.treatment__actions` and read "Reschedule" and "Cancel follow-up"; counts are filter tabs, not big coloured numbers.
 - **Patient record (DD-017):** a column of `.record-section` cards (title, count, View all); vitals as `.vital` tiles in a

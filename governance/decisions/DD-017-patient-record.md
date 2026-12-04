@@ -35,6 +35,10 @@ views) have 11 parts: 5 the same, 2 drift, 3 gaps and 1 decision. The System Own
 7. **List beside a record** (`.split--list`): the patient list beside the chosen record from tablet width.
 8. Screens: Patient record, Discharge details. No new tokens.
 
+## Amendment, 4 December 2026 (DD-019)
+Prognosis has five words, Favourable, Guarded, Doubtful, Poor and Grave (the vets' scale), not three; still plain words, never
+colours.
+
 ## Drift corrected as screens move onto the system
 Navy page headers (the Style 7 record header instead), yellow clinical-note cards (comments, DD-013), a red "CS" tile
 (the word Controlled), a colour per severity word, and the QR code in a table drawn as an image (an icon button).

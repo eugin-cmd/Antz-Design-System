@@ -71,6 +71,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `Severity`, `Finding` | DD-017: Mild, Moderate, Severe; a symptom or assessment with its course in words |
 | `MedicationCourse` | DD-017: how often, dose times, the day of the course, dates, route and note |
 | `PrecautionCard` | DD-017: a medicine that caused an adverse effect, to avoid |
+| `SectionTabs` | DD-019: many record sections in a scrolling strip with an all-sections menu |
+| `MonitorCard` | DD-019: one monitored parameter: schedule, latest reading, normal range and trend |
+| `TimeGrid`, `Slot` | DD-019: a day by the hour; dose states Given, Due, Missed, Skipped |
+| `NoteEditor` | DD-019: a clinical note with bold, italic, lists, files and dictation |
 
 ## Working on it
 
