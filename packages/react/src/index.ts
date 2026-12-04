@@ -40,4 +40,5 @@ export { RouteSteps, ChangeDiff, OrderLine, OrderLines, LocationPicker, DayDivid
 export { IncidentSeverityBadge, SeverityPick, TypePick, Involved, Statement, CapaItem, Lightbox, type IncidentSeverity, type TypeGroup, type InvolvedItem, type CapaState, type CapaItemProps, type LightboxProps } from './Incident';
 export { FeedBand, RationTable, Nutrition, ScopeLadder, type FeedItem, type FeedBandProps, type RationTableProps, type NutritionProps, type ScopeLevel } from './Diet';
 export { formatINR, Money, BillLines, AmountStack, Match, Ageing, VendorPick, QuoteGrid, type BillLine, type AmountRow, type Vendor, type QuoteRow } from './Procurement';
+export { AgeBuckets, ProgressChip, Wait, ResultFlagBadge, ResultGrid, ReportRow, type AgeBucket, type FlagKind, type ResultRow } from './LabDashboard';
 export { cx } from './cx';

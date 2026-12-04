@@ -263,6 +263,10 @@
           "title": "Procurement"
         },
         {
+          "href": "lab-dashboard-parts.html",
+          "title": "Lab dashboard"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -549,6 +553,14 @@
         {
           "href": "screen-quote-compare.html",
           "title": "Compare quotes"
+        },
+        {
+          "href": "screen-lab-dashboard.html",
+          "title": "Lab dashboard"
+        },
+        {
+          "href": "screen-lab-results.html",
+          "title": "Enter results"
         },
         {
           "href": "screen-hospital-incoming.html",

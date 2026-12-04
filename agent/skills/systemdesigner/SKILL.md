@@ -85,6 +85,10 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Lab dashboard (DD-026):** waiting is `.age-buckets` and `.wait` (words, overdue past a threshold); progress is
+  `.progress-chip`; charts take named series (`.linechart__s2`, `.colchart--grouped` with `.chart-legend`); desktop results use
+  `.result-grid` with `.result-flag` (High, Low, Normal); L1–L3 on `.route-steps`; reports are `.report-row`. Pending is never red.
+  `component lab-dashboard-parts`.
 - **Procurement (DD-025):** money is `.money` (₹ Indian grouping, "−₹" with the minus first, tabular); bills use `.bill-lines`
   and `.amount-stack` (what we pay); matching is `.match` (words and the difference) and `.doc-check`; lateness is `.ageing`;
   vendors `.vendor-pick`; quotes `.quote-grid` (L1 lowest). Long records are pages. `component procurement-parts`.

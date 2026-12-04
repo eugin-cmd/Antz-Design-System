@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Lab dashboard (DD-026)
+From the LIMS dashboard prototype:
+- **Age buckets** (`.age-buckets`), chart **series** (`.linechart__s2`, `.colchart--grouped`, `.chart-legend`), **progress chip** (`.progress-chip`), **waiting time** (`.wait`).
+- **Result grid** (`.result-grid`, `.result-flag` in words) with L1–L3 on the stage tracker; **report rows** (`.report-row`).
+- React: `AgeBuckets`, `ProgressChip`, `Wait`, `ResultGrid`, `ResultFlagBadge`, `ReportRow`; `LineChart` takes `extra` series.
+- Docs: Pattern components › Lab dashboard; Screens › Lab dashboard, Enter results.
+
 ### Procurement (DD-025)
 From the Bill desk, Procure web and Item requests prototypes:
 - **Money** (`.money`, ₹ Indian grouping, −₹), **bill lines** (`.bill-lines`), **what we pay** (`.amount-stack`).

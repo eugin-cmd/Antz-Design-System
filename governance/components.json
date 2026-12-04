@@ -2406,6 +2406,55 @@
       "family": "domain-procurement",
       "status": "beta",
       "docs": "pages/procurement-parts.html"
+    },
+    {
+      "block": "age-buckets",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "chart-legend",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "progress-chip",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "result-grid",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "result-flag",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "wait",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "report-row",
+      "level": "domain",
+      "family": "domain-lab",
+      "status": "beta",
+      "docs": "pages/lab-dashboard-parts.html"
     }
   ]
 }

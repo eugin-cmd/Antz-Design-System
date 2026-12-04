@@ -126,9 +126,11 @@ export interface LineChartProps extends HTMLAttributes<HTMLElement> {
   scale: [number, number];
   ticks: string[];
   legend?: [string, string];
+  /** Up to two more series, each named in the legend (DD-026). */
+  extra?: { label: string; values: number[] }[];
 }
 /** An actual value against its ideal over time, the ideal range shaded (DD-021). */
-export function LineChart({ label, actual, ideal, band = 0, scale, ticks, legend = ['Actual', 'Ideal'], className, ...rest }: LineChartProps) {
+export function LineChart({ label, actual, ideal, band = 0, scale, ticks, legend = ['Actual', 'Ideal'], extra = [], className, ...rest }: LineChartProps) {
   const [lo, hi] = scale; const n = Math.max(1, actual.length - 1);
   const y = (v: number) => 60 - ((v - lo) / (hi - lo || 1)) * 56 - 2;
   const pts = (vs: number[]) => vs.map((v, i) => `${((i * 100) / n).toFixed(0)},${y(v).toFixed(1)}`).join(' ');
@@ -139,9 +141,10 @@ export function LineChart({ label, actual, ideal, band = 0, scale, ticks, legend
         {bandPts && <polygon className="linechart__band" points={bandPts} />}
         {ideal && <polyline className="linechart__ideal" points={pts(ideal)} />}
         <polyline className="linechart__actual" points={pts(actual)} />
+        {extra.slice(0, 2).map((e, i) => <polyline key={e.label} className={`linechart__s${i + 2}`} points={pts(e.values)} />)}
       </svg>
       <div className="linechart__axis">{ticks.map((t) => <span key={t}>{t}</span>)}</div>
-      <figcaption className="linechart__legend"><span><i />{legend[0]}</span>{ideal && <span><i className="is-ideal" />{legend[1]}</span>}{bandPts && <span>Shaded: ideal range</span>}</figcaption>
+      <figcaption className="linechart__legend"><span><i />{legend[0]}</span>{extra.slice(0, 2).map((e, i) => <span key={e.label}><i className={`is-s${i + 2}`} />{e.label}</span>)}{ideal && <span><i className="is-ideal" />{legend[1]}</span>}{bandPts && <span>Shaded: ideal range</span>}</figcaption>
     </figure>
   );
 }

@@ -108,6 +108,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `BillLines`, `AmountStack` | DD-025: bill lines with totals; what we pay |
 | `Match`, `Ageing` | DD-025: three-way match; days into the term and how late |
 | `VendorPick`, `QuoteGrid` | DD-025: vendors with flags; quotes per item |
+| `AgeBuckets`, `Wait` | DD-026: waiting-time ranges; pending for n days |
+| `ProgressChip` | DD-026: done of total with a meter |
+| `ResultGrid`, `ResultFlagBadge` | DD-026: desktop result entry; High, Low, Normal |
+| `ReportRow` | DD-026: a report file with print and download |
 
 ## Working on it
 
