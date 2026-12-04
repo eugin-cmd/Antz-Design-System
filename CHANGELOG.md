@@ -4,6 +4,14 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Diet (DD-024)
+From the diet request, diet module and kitchen web prototypes:
+- **Feeding band** (`.feed-band`), **ration table** (`.ration`), **nutrition** (`.nutrition`), **scope ladder** (`.scope-ladder`), date ranges on the calendar (`.calendar__day.is-in-range`).
+- Temporary diets as an alert with dates; requests use the change diff and stage tracker (DD-022).
+- Fix: visually hidden labels in feeding bands and ratings no longer widen the page.
+- React: `FeedBand`, `RationTable`, `Nutrition`, `ScopeLadder`.
+- Docs: Pattern components › Diet; Screens › Diet, Suggest a change.
+
 ### Incidents (DD-023)
 From the incident report prototype:
 - Four **severities** in words (`.severity--critical` added; `.severity-pick`); states on workflow tokens.

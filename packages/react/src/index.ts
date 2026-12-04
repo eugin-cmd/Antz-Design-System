@@ -38,4 +38,5 @@ export { EggCard, EggCondition, EggStage, EggState, ClutchCard, type EggStateKin
 export { Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, type Parentage, type PedigreeNodeProps, type PedigreePillProps, type LitterProps, type KinshipProps, type PedigreeProps } from './Pedigree';
 export { RouteSteps, ChangeDiff, OrderLine, OrderLines, LocationPicker, DayDivider, Rating, RatingShow, Slider, type RouteStep, type StepState, type RouteStepsProps, type ChangeRow, type ChangeKind, type OrderLineProps, type LocationLevel, type LocationPickerProps, type RatingProps, type SliderProps } from './Workflow';
 export { IncidentSeverityBadge, SeverityPick, TypePick, Involved, Statement, CapaItem, Lightbox, type IncidentSeverity, type TypeGroup, type InvolvedItem, type CapaState, type CapaItemProps, type LightboxProps } from './Incident';
+export { FeedBand, RationTable, Nutrition, ScopeLadder, type FeedItem, type FeedBandProps, type RationTableProps, type NutritionProps, type ScopeLevel } from './Diet';
 export { cx } from './cx';

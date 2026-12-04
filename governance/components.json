@@ -2322,6 +2322,34 @@
       "family": "domain-safety",
       "status": "beta",
       "docs": "pages/incident-parts.html"
+    },
+    {
+      "block": "feed-band",
+      "level": "domain",
+      "family": "domain-diet",
+      "status": "beta",
+      "docs": "pages/diet-parts.html"
+    },
+    {
+      "block": "ration",
+      "level": "domain",
+      "family": "domain-diet",
+      "status": "beta",
+      "docs": "pages/diet-parts.html"
+    },
+    {
+      "block": "nutrition",
+      "level": "domain",
+      "family": "domain-diet",
+      "status": "beta",
+      "docs": "pages/diet-parts.html"
+    },
+    {
+      "block": "scope-ladder",
+      "level": "domain",
+      "family": "domain-diet",
+      "status": "beta",
+      "docs": "pages/diet-parts.html"
     }
   ]
 }

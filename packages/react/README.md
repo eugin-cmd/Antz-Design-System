@@ -100,6 +100,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `Involved`, `Statement` | DD-023: people and animals involved; witness statements |
 | `CapaItem` | DD-023: a corrective or preventive action |
 | `Lightbox` | DD-023: one photo at a time |
+| `FeedBand` | DD-024: one feeding time and its items, to edit |
+| `RationTable` | DD-024: amounts by feeding time and band |
+| `Nutrition` | DD-024: energy and grouped figures |
+| `ScopeLadder` | DD-024: which diet applies at each level |
 
 ## Working on it
 

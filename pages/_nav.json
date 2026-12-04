@@ -255,6 +255,10 @@
           "title": "Incidents"
         },
         {
+          "href": "diet-parts.html",
+          "title": "Diet"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -525,6 +529,14 @@
         {
           "href": "screen-incident-detail.html",
           "title": "Incident"
+        },
+        {
+          "href": "screen-diet-record.html",
+          "title": "Diet"
+        },
+        {
+          "href": "screen-diet-change.html",
+          "title": "Suggest a change"
         },
         {
           "href": "screen-hospital-incoming.html",

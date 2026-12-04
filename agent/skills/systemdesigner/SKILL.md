@@ -85,6 +85,9 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Diet (DD-024):** edit feeding times in `.feed-band` (amount and unit in one field); show rations in `.ration` (bands as
+  columns, item column fixed); nutrition in `.nutrition`; where diets apply in `.scope-ladder`; temporary diets as an `.alert`
+  with dates; requests with `.change-diff` and `.route-steps`. Units: g, kg, ml, L, pcs. `component diet-parts`.
 - **Incidents (DD-023):** severity Low, Medium, High, Critical (`.severity`, `--moderate`, `--severe`, `--critical`), picked in
   `.severity-pick`; type from `.type-pick`; people in `.involved`, statements in `.statement`; actions in `.capa-item`; the route
   in `.route-steps`; photos in `.lightbox`. Show the state everywhere; no likes or views. `component incident-parts`.
