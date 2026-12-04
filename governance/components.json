@@ -279,6 +279,10 @@
     {"block": "rate-field", "level": "molecule", "family": "form-control", "status": "beta", "docs": "pages/treatment-parts.html"},
     {"block": "dose-rate", "level": "atom", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"},
     {"block": "from-now", "level": "molecule", "family": "form-control", "status": "beta", "docs": "pages/treatment-parts.html"},
-    {"block": "stock", "level": "molecule", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"}
+    {"block": "stock", "level": "molecule", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "patient", "level": "domain", "family": "domain-medical", "status": "beta", "docs": "pages/hospital-parts.html"},
+    {"block": "visit", "level": "atom", "family": "domain-medical", "status": "beta", "docs": "pages/hospital-parts.html"},
+    {"block": "stay", "level": "atom", "family": "domain-medical", "status": "beta", "docs": "pages/hospital-parts.html"},
+    {"block": "list-group", "level": "organism", "family": "list", "status": "beta", "docs": "pages/hospital-parts.html"}
   ]
 }

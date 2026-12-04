@@ -222,6 +222,11 @@
           "isNew": true
         },
         {
+          "href": "hospital-parts.html",
+          "title": "Hospital",
+          "isNew": true
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -437,6 +442,16 @@
         {
           "href": "screen-hospital-patients.html",
           "title": "Hospital · patients",
+          "isNew": true
+        },
+        {
+          "href": "screen-hospital-admissions.html",
+          "title": "Hospital admissions",
+          "isNew": true
+        },
+        {
+          "href": "screen-hospital-care.html",
+          "title": "Hospital care",
           "isNew": true
         },
         {

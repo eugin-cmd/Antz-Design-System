@@ -81,6 +81,10 @@ Look things up rather than relying on memory: names and values change between re
   `.from-now`; stock per store uses `.stock`; controlled medicines carry the word Controlled. The lists use workflow
   states: Upcoming = Submitted, Pending = In progress (Overdue past its date), Completed, Skipped = On hold, Stopped =
   Cancelled. `component treatment-parts` shows them.
+- **Hospital (DD-016):** one `.patient` card for every stage (a facts slot for the stage, its actions, the reason when
+  opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
+  green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
+  is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
   overdue, rejected, cancelled, and for samples received and not received, and for audits discrepancy and unverified (RFC-007, RFC-008; sample states use the solid badge,

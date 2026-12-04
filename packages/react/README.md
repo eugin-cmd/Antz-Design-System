@@ -63,6 +63,9 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `MeasureField`, `RateField`, `DoseRate` | DD-015: an amount with its unit; a rate (10 ml per kg); the rate as a chip |
 | `FromNowField`, `addFromNow` | DD-015: a number and days, weeks or months, and the date it works out to |
 | `Stock` | DD-015: availability per store |
+| `PatientCard` | DD-016: one patient row for every hospital stage, with a facts slot, actions and the reason |
+| `VisitType`, `Condition`, `Stay` | DD-016: visit category, health condition, length of stay |
+| `ListGroup` | DD-016: a title and a count that open to their rows |
 
 ## Working on it
 

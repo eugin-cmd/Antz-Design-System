@@ -22,7 +22,8 @@ Read the section for the platform you are working on.
   `Observation`, and for lab work (DD-012) `Result`, `Results`, `Barcode`, `Barcodes`, `Sample`, `ContainerRow`,
   `ScanSheet`, `SelectionBar`, `LabCard` and `SwipeRow`, and for announcements (DD-013) `Comment`, `Comments`,
   `Composer`, `Place`, `Audience`, `AudienceGroup`, `PickGroup`, `Acknowledgement`, `Carousel` and `AudienceSummary`, and for audits (DD-014) `CountCheck`, `Breakdown` and `Attestation`, and for treatments (DD-015) `TreatmentCard`, `DoseCalc`,
-  `MeasureField`, `RateField`, `DoseRate`, `FromNowField` and `Stock`. They render the system's own CSS, so never restyle them; their contracts are in
+  `MeasureField`, `RateField`, `DoseRate`, `FromNowField` and `Stock`, and for the hospital (DD-016) `PatientCard`,
+  `VisitType`, `Condition`, `Stay` and `ListGroup`. They render the system's own CSS, so never restyle them; their contracts are in
   `releases/vX.Y.Z/specs/components/`.
 - Theme: `createTheme(antzThemeOptions({ mode, contrast }))` from `releases/vX.Y.Z/dist/mui/antz-mui-theme.js`. MUI components then pick up Antz colours, type, shape and motion. Don't override them per component.
 - `sx` props and styled components follow the same rules as CSS: theme values or `var(--…)` tokens only (with `tokens.css` loaded), no hex, no off-scale numbers. **Spacing:** the theme keeps MUI's 8px unit, and `antzSpacing` (exported with the theme) lists the factors that land on an Antz space step: `p: 2` = 16px = `--space-4`, `p: 1.5` = `--space-3`, `gap: 1` = `--space-2`. Use only those factors (or `var(--space-*)`); `p: 3.5` (28px) is off the scale.

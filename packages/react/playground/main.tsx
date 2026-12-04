@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -285,6 +285,20 @@ function App() {
             <div data-tr="rate" style={{ maxWidth: 390 }}><RateField amount={rate} onAmountChange={setRate} unit="ml" per="kg" /><p><DoseRate rate="20 ml / kg" previous="10 ml / kg" /></p></div>
             <div data-tr="fromnow" style={{ maxWidth: 390 }}><FromNowField base={new Date('2026-12-04T00:00:00')} value={fnN} unit={fnU} onChange={(n, u) => { setFnN(n); setFnU(u); }} /></div>
             <div data-tr="stock"><Stock items={[{ store: 'Local', count: 20 }, { store: 'Central', count: 0 }, { store: 'Others', count: 5650 }]} /></div>
+          </div>
+        </section>
+
+        <section id="hospital"><h2>Hospital</h2><p className="pg-lead">Patient card, condition, visit type, stay and the list group.</p>
+          <div className="pg-panel">
+            <div data-ho="incoming" style={{ maxWidth: 810 }}><PatientCard animal={{ tag: '123456', aid: '87546/24', species: 'Leopard', site: 'North camp', image: IMG + 'species/indian-leopard.webp' }}
+              facts={<span className="patient__line"><VisitType kind="checkup" /><span>MED-12345</span></span>}
+              actions={<><Button variant="outline" size="sm">Reject</Button><Button variant="primary" size="sm">Admit</Button></>}
+              reason={<><span><b>Reason:</b> acute eye pain and swelling; needs admission to prevent the vision getting worse.</span><span><b>Asked by:</b> Asha Rao · 4 Dec 2026, 09:20</span></>} /></div>
+            <div data-ho="under" style={{ maxWidth: 810 }}><PatientCard animal={{ tag: '123457', aid: '87547/24', species: 'Leopard', site: 'North camp', image: IMG + 'species/indian-leopard.webp' }}
+              facts={<><span className="patient__line"><Condition kind="recovering" /><span>MED-12346</span></span><Stay days={9} since="20 May 2026" /></>} /></div>
+            <div data-ho="group" style={{ maxWidth: 810 }}><ListGroup open title="Leopard" subtitle="Panthera pardus" image={IMG + 'species/indian-leopard.webp'} count={3}>
+              <PatientCard animal={{ tag: '123456', aid: '87546/24', species: 'Leopard', site: 'North camp', image: IMG + 'species/indian-leopard.webp' }} facts={<span className="patient__line"><VisitType kind="emergency" /><span>MED-12350</span></span>} />
+            </ListGroup></div>
           </div>
         </section>
 

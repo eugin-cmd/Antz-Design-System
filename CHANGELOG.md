@@ -4,6 +4,14 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Hospital (DD-016)
+From the Hospital section of the Antz Mobile handoff (24 tablet screens):
+- **Patient card** (`.patient`): one row for every hospital stage, with a facts slot (visit and record; condition and length of stay; discharge and follow-up; necropsy status, cause and date), its actions and the reason when opened.
+- **Condition, visit type, necropsy:** condition on the status colours with its own words (Critical is the only red); visit type a quiet label (`.visit`, only Emergency in danger); necropsy on workflow states. No new tokens.
+- **Length of stay** (`.stay`) and the **collapsible list group** (`.list-group`).
+- React: `PatientCard`, `VisitType`, `Condition`, `Stay`, `ListGroup`.
+- Docs: Pattern components › Hospital; Screens › Hospital admissions, Hospital care.
+
 ### Treatments (DD-015)
 From the Deworming module of the Antz Mobile handoff (114 UI screens), the first medical treatment module; vaccination and medication reuse these parts:
 - **Treatment card** (`.treatment`): one animal's treatment, due, overdue, given, skipped or stopped, opening to its record (dose for the weight, follow-up, batches and wastage, who and when, Undo).
