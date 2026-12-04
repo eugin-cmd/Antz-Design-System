@@ -2,6 +2,12 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Decisions confirmed (System Owner, 4 December 2026)
+- **A module may have its own bottom tab bar** for its 3 to 5 main sections (DD-011 amendment); home pages keep the launcher dock, and a page never shows both.
+- **RFC-007 state moves confirmed:** awaiting review is blue (info) and on hold is grey (neutral).
+
 ## 1.2.0-beta.14 (4 December 2026)
 
 Phones and the lab: every phone home gets the **launcher dock** in place of a tab bar (DD-011), the LIMS state colours follow the lab team's legend on accessible colours with new **sample states** and a **solid badge** (RFC-007), and the **lab parts** from the LIMS mobile review are built once for every lab module (DD-012): results with reference ranges, samples and containers, barcodes, scanning, selection, lab cards, repeatable groups and swipe rows. Two new screens (Mobile home, Lab request) and fifteen new React components.

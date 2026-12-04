@@ -58,7 +58,8 @@ Look things up rather than relying on memory: names and values change between re
 - **Phone home pages (DD-011):** every phone home uses the **launcher dock** (`.quick-dock--home`: Modules, Quick
   actions, Chat; Top over it once scrolled), never a bottom tab bar. Modules opens the module sheet
   (`.launcher--sheet`) and Quick actions opens `.action-groups`, both in the dialog (a bottom sheet on phones). The
-  header is `.home-head` (greeting folds away on scroll); notes are `.observation` cards in `.observations`.
+  header is `.home-head` (greeting folds away on scroll). Inside a module, a bottom tab bar for its 3 to 5 main
+  sections is fine (DD-011 amendment), never together with the dock. Notes are `.observation` cards in `.observations`.
   `component phone-home` shows them.
 - **Lab work (DD-012):** results with their range (`.result`, High or Low in words), samples and containers
   (`.sample`, `.container-row`, `.barcode`), scanning (`.scan`, typed entry in every slot), one selection bar for

@@ -19,7 +19,7 @@ from 1.7:1) and two use the brand green, which FD-001 keeps for main actions.
 1. **In progress is amber** (the caution kind), as in the lab's legend.
 2. So that amber keeps one meaning ("work is under way"), **awaiting review moves to info** (blue, with submitted:
    "waiting for someone") and **on hold moves to neutral** (with its pause icon and word). These two moves were the
-   agent's recommendation, to be confirmed with the design team.
+   agent's recommendation; the System Owner confirmed both on 4 December 2026.
 3. **Sample states are added:** *received* (success, icon package) and *not received* (neutral, icon truck).
    *Rejected* already exists (danger). A test's *pending* is the module word for *submitted*.
 4. **A solid badge** (`.status--solid`, React `solid`) shows sample states filled, so they read apart from test

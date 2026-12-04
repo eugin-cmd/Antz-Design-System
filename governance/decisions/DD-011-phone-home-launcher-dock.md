@@ -30,6 +30,11 @@ review found 21 parts: 7 the same as the library, 9 drawn differently, 4 gaps an
    and cyan are not used); priority uses the tag scale and marks (! !! !!!) instead of a flame icon.
 5. **Left out:** the animated "climate" background behind the header.
 
+## Amendment (System Owner, 4 December 2026)
+**Inside a module, a bottom tab bar is allowed** for the module's 3 to 5 main sections (for example the Lab module:
+Requests, Samples, Tests, Storage, Reports). Home pages keep the launcher dock; a module's pages use its tab bar on
+phones and the side rail from tablet up. A module never shows both the dock and a tab bar.
+
 ## Consequences
 - The small changes from the same review (folder tabs, ticker band, announcement deck, phone search template, module
   cards and site tabs on tokens) are next, and need no further decision.

@@ -32,7 +32,6 @@ The gaps are built once, for every lab module, in CSS, `components.js` and React
 The drift items need no new parts: they are corrected as the screens move onto the system (record Hero, accent for
 selection, workflow states, the text area, one danger alert for cancellations, no legend sheet).
 
-## Open
-- **A module's own tab bar.** The Lab module shows Requests, Samples, Tests, Storage and Reports in a bottom tab bar.
-  The Lab request screen uses it, as recommended (a module may have one for its 3 to 5 main sections; DD-011 covers
-  home pages). Awaiting the System Owner's confirmation before DD-011 is amended.
+## Resolved
+- **A module's own tab bar:** confirmed by the System Owner on 4 December 2026 and recorded in DD-011 (amendment). The
+  Lab module uses one for Requests, Samples, Tests, Storage and Reports.
