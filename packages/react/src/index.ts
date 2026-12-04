@@ -41,4 +41,5 @@ export { IncidentSeverityBadge, SeverityPick, TypePick, Involved, Statement, Cap
 export { FeedBand, RationTable, Nutrition, ScopeLadder, type FeedItem, type FeedBandProps, type RationTableProps, type NutritionProps, type ScopeLevel } from './Diet';
 export { formatINR, Money, BillLines, AmountStack, Match, Ageing, VendorPick, QuoteGrid, type BillLine, type AmountRow, type Vendor, type QuoteRow } from './Procurement';
 export { AgeBuckets, ProgressChip, Wait, ResultFlagBadge, ResultGrid, ReportRow, type AgeBucket, type FlagKind, type ResultRow } from './LabDashboard';
+export { Question, AnswerRules, ComplianceScore, scoreBand, ScheduleRow, Recurrence, PermMatrix, type Outcome, type QuestionProps, type AnswerRule, type PermRow } from './Questionnaire';
 export { cx } from './cx';

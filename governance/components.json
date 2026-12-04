@@ -2455,6 +2455,62 @@
       "family": "domain-lab",
       "status": "beta",
       "docs": "pages/lab-dashboard-parts.html"
+    },
+    {
+      "block": "question",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "question-group",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "answer-rules",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "score",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "schedule-list",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "schedule-row",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "recur",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "perm-matrix",
+      "level": "domain",
+      "family": "domain-audit",
+      "status": "beta",
+      "docs": "pages/questionnaire-parts.html"
     }
   ]
 }

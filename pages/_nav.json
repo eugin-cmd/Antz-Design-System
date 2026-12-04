@@ -267,6 +267,10 @@
           "title": "Lab dashboard"
         },
         {
+          "href": "questionnaire-parts.html",
+          "title": "Questionnaires"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -561,6 +565,14 @@
         {
           "href": "screen-lab-results.html",
           "title": "Enter results"
+        },
+        {
+          "href": "screen-audit-run.html",
+          "title": "Run an audit"
+        },
+        {
+          "href": "screen-audit-result.html",
+          "title": "Audit result"
         },
         {
           "href": "screen-hospital-incoming.html",

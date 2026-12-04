@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Questionnaires (DD-027)
+From the GRC audit prototype:
+- **Question** with outcomes OK, Flag, Fix in words (`.question`), **inline fix** (`.question__fix`), **answer rules** (`.answer-rules`).
+- **Compliance score** (`.score`, bands in words), **schedules** (`.schedule-row`), **recurrence** (`.recur`), **permissions** (`.perm-matrix`).
+- React: `Question`, `AnswerRules`, `ComplianceScore`, `scoreBand`, `ScheduleRow`, `Recurrence`, `PermMatrix`.
+- Docs: Pattern components › Questionnaires; Screens › Run an audit, Audit result.
+
 ### Lab dashboard (DD-026)
 From the LIMS dashboard prototype:
 - **Age buckets** (`.age-buckets`), chart **series** (`.linechart__s2`, `.colchart--grouped`, `.chart-legend`), **progress chip** (`.progress-chip`), **waiting time** (`.wait`).

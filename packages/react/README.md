@@ -112,6 +112,11 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `ProgressChip` | DD-026: done of total with a meter |
 | `ResultGrid`, `ResultFlagBadge` | DD-026: desktop result entry; High, Low, Normal |
 | `ReportRow` | DD-026: a report file with print and download |
+| `Question` | DD-027: a question with equal answers and its outcome in words |
+| `AnswerRules` | DD-027: what each answer does |
+| `ComplianceScore`, `scoreBand` | DD-027: the score ring and its band in words |
+| `ScheduleRow`, `Recurrence` | DD-027: scheduled audits; repeats said in a sentence |
+| `PermMatrix` | DD-027: departments by View, Do and Build |
 
 ## Working on it
 
