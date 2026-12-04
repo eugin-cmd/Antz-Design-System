@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -29,6 +29,11 @@ function App() {
   const [draft, setDraft] = useState('');
   const [annLog, setAnnLog] = useState('');
   const [auLog, setAuLog] = useState('');
+  const [w1, setW1] = useState('22.5');
+  const [fnN, setFnN] = useState(2);
+  const [fnU, setFnU] = useState<FromNowUnit>('weeks');
+  const [rate, setRate] = useState('10');
+  const [picked1, setPicked1] = useState(false);
   const [auNote, setAuNote] = useState('');
   const [sites, setSites] = useState<Record<string, boolean>>({ 'North camp': true, 'River park': true, 'Wetland reserve': false, 'Hill station': false });
   const states = Object.keys(WORKFLOW_STATES) as WorkflowState[];
@@ -268,6 +273,18 @@ function App() {
               facts={[{ label: 'Inspected by', value: 'Asha Rao' }, { label: 'Date', value: '4 Dec 2026' }, { label: 'Enclosure', value: 'A-104' }, { label: 'Section', value: 'Lion den' }, { label: 'Site', value: 'North camp' }]} /></div></div></div>
             <div data-au="swipe" style={{ maxWidth: 390 }}><SwipeRow startActions={[{ label: 'Match', icon: 'check', kind: 'match', onClick: () => setAuLog('swipe match') }]} actions={[{ label: 'Mismatch', icon: 'alert', kind: 'mismatch', onClick: () => setAuLog('swipe mismatch') }]}>
               <ContainerRow name="MK000" volume="2 species, 20 animals" end={<IconButton icon="more-v" label="More for MK000: match or mismatch" variant="ghost" size="sm" />} /></SwipeRow></div>
+          </div>
+        </section>
+
+        <section id="treatments"><h2>Treatments</h2><p className="pg-lead">Treatment card, dose calculator, rate field, dose rate, date from now and stock.</p>
+          <div className="pg-panel">
+            <div data-tr="due" style={{ maxWidth: 390 }}><TreatmentCard state="due" animal={{ id: 'AID 1182/24', species: 'Leopard', detail: 'Big cat enclosure 2 · 1 y 3 m', image: IMG + 'species/indian-leopard.webp' }} caseId="VAC-09642" when="Due 22 Dec 2026" weight="20 kg" dose="200 ml" selected={picked1} onSelect={setPicked1} onAddWeight={() => undefined} /></div>
+            <div data-tr="given" style={{ maxWidth: 390 }}><TreatmentCard state="given" animal={{ id: 'AID 1189/22', species: 'Chital', detail: 'Deer paddock · 2 y', image: IMG + 'species/chital.webp' }} caseId="VAC-09642" when="Given on 4 Dec 2026" weight="20 kg" dose="200 ml"
+              record={<dl className="kv"><dt>Dose given</dt><dd>200 ml for 20 kg</dd></dl>} /></div>
+            <div data-tr="calc" style={{ maxWidth: 390 }}><DoseCalc animal={{ id: 'AID 1182/24', species: 'Leopard', image: IMG + 'species/indian-leopard.webp' }} weight={w1} onWeightChange={setW1} medicines={[{ name: 'Ivermectin', rate: 10 }, { name: 'Praziquantel', rate: 20 }]} /></div>
+            <div data-tr="rate" style={{ maxWidth: 390 }}><RateField amount={rate} onAmountChange={setRate} unit="ml" per="kg" /><p><DoseRate rate="20 ml / kg" previous="10 ml / kg" /></p></div>
+            <div data-tr="fromnow" style={{ maxWidth: 390 }}><FromNowField base={new Date('2026-12-04T00:00:00')} value={fnN} unit={fnU} onChange={(n, u) => { setFnN(n); setFnU(u); }} /></div>
+            <div data-tr="stock"><Stock items={[{ store: 'Local', count: 20 }, { store: 'Central', count: 0 }, { store: 'Others', count: 5650 }]} /></div>
           </div>
         </section>
 

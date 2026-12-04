@@ -4,6 +4,17 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Treatments (DD-015)
+From the Deworming module of the Antz Mobile handoff (114 UI screens), the first medical treatment module; vaccination and medication reuse these parts:
+- **Treatment card** (`.treatment`): one animal's treatment, due, overdue, given, skipped or stopped, opening to its record (dose for the weight, follow-up, batches and wastage, who and when, Undo).
+- **Dose calculator** (`.dose-calc`): weight in, the dose of each medicine out; a missing weight is said in words.
+- **Measure, rate and dose rate** (`.measure`, `.rate-field`, `.dose-rate`): "10 ml per kg" typed and shown the same way everywhere; controlled medicines say Controlled.
+- **Date from now** (`.from-now`): a number with days, weeks or months and the date it works out to.
+- **Stock** (`.stock`): availability per store.
+- The five lists use existing workflow states (no new colours): Upcoming = Submitted, Pending = In progress (Overdue past its date), Completed, Skipped = On hold, Stopped = Cancelled.
+- React: `TreatmentCard`, `DoseCalc`, `MeasureField`, `RateField`, `DoseRate`, `FromNowField`, `Stock`.
+- Docs: Pattern components › Treatments; Screens › Treatment due, Treatment record.
+
 ### Audits (DD-014, RFC-008)
 From the Audit Enclosure section of the Antz Mobile handoff (18 UI screens):
 - **Count check** (`.count-check`): what was counted, then Match and Mismatch as equal choices and a quiet Skip.

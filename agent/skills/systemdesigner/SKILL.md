@@ -75,6 +75,12 @@ Look things up rather than relying on memory: names and values change between re
   that is required on a mismatch, Certify), a state breakdown for where things stand (`.breakdown`, never a page
   tinted by state), and two-sided swipe rows (`.swipe__actions--start`). Audit states (RFC-008): Verified is approved,
   Discrepancy is coral, Unverified is grey. `component audit-parts` shows them.
+- **Treatments (DD-015):** one animal's treatment is a `.treatment` card (due, overdue, given, skipped, stopped; given
+  ones keep Undo in their record); weights and doses use `.dose-calc` (a missing weight is said in words); an amount
+  with its unit is `.measure`, a rate is `.rate-field` and shows as `.dose-rate` ("10 ml / kg"); follow-ups use
+  `.from-now`; stock per store uses `.stock`; controlled medicines carry the word Controlled. The lists use workflow
+  states: Upcoming = Submitted, Pending = In progress (Overdue past its date), Completed, Skipped = On hold, Stopped =
+  Cancelled. `component treatment-parts` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
   overdue, rejected, cancelled, and for samples received and not received, and for audits discrepancy and unverified (RFC-007, RFC-008; sample states use the solid badge,

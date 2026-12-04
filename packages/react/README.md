@@ -58,6 +58,11 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `Breakdown` | DD-014: one row per state with share, count and a bar |
 | `Attestation` | DD-014: a signed statement for any sign-off (audits, necropsy, dispensing) |
 | `SwipeRow` `startActions` | DD-014: two-sided swipe (match and mismatch) |
+| `TreatmentCard` | DD-015: one animal's treatment: due, overdue, given, skipped or stopped, with its record |
+| `DoseCalc` | DD-015: weight in, the dose of each medicine out |
+| `MeasureField`, `RateField`, `DoseRate` | DD-015: an amount with its unit; a rate (10 ml per kg); the rate as a chip |
+| `FromNowField`, `addFromNow` | DD-015: a number and days, weeks or months, and the date it works out to |
+| `Stock` | DD-015: availability per store |
 
 ## Working on it
 

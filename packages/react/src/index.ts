@@ -29,4 +29,5 @@ export { Audience, AudienceGroup, AudienceSummary, PickGroup, type AudienceGroup
 export { Acknowledgement, type AcknowledgementProps } from './Acknowledgement';
 export { Carousel, type CarouselProps } from './Carousel';
 export { CountCheck, Breakdown, Attestation, type CountCheckProps, type CountLine, type BreakdownRow, type BreakdownState, type AttestationProps } from './Audit';
+export { TreatmentCard, DoseCalc, MeasureField, RateField, DoseRate, FromNowField, Stock, addFromNow, type TreatmentCardProps, type TreatmentState, type DoseCalcProps, type FromNowUnit } from './Treatment';
 export { cx } from './cx';

@@ -272,6 +272,13 @@
     {"block": "count-check", "level": "organism", "family": "domain-audit", "status": "beta", "docs": "pages/audit-parts.html"},
     {"block": "count-row", "level": "molecule", "family": "domain-audit", "status": "beta", "docs": "pages/audit-parts.html"},
     {"block": "breakdown", "level": "organism", "family": "stat", "status": "beta", "docs": "pages/audit-parts.html"},
-    {"block": "attest", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/audit-parts.html"}
+    {"block": "attest", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/audit-parts.html"},
+    {"block": "treatment", "level": "domain", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "dose-calc", "level": "domain", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "measure", "level": "molecule", "family": "form-control", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "rate-field", "level": "molecule", "family": "form-control", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "dose-rate", "level": "atom", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "from-now", "level": "molecule", "family": "form-control", "status": "beta", "docs": "pages/treatment-parts.html"},
+    {"block": "stock", "level": "molecule", "family": "domain-medical", "status": "beta", "docs": "pages/treatment-parts.html"}
   ]
 }

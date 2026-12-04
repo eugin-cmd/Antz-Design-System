@@ -217,6 +217,11 @@
           "isNew": true
         },
         {
+          "href": "treatment-parts.html",
+          "title": "Treatments",
+          "isNew": true
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -522,6 +527,16 @@
         {
           "href": "screen-audit-status.html",
           "title": "Audit status",
+          "isNew": true
+        },
+        {
+          "href": "screen-treatment-due.html",
+          "title": "Treatment due",
+          "isNew": true
+        },
+        {
+          "href": "screen-treatment-record.html",
+          "title": "Treatment record",
           "isNew": true
         },
         {

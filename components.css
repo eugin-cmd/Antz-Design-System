@@ -2841,3 +2841,75 @@ a.breakdown__row:hover { background: var(--color-surface-hover); }
 .swipe__actions--start { inset-inline: 0 auto; }
 .swipe__actions > .swipe__match { color: var(--color-state-approved-on-solid); background: var(--color-state-approved-solid); }
 .swipe__actions > .swipe__mismatch { color: var(--color-state-discrepancy-on-solid); background: var(--color-state-discrepancy-solid); }
+
+/* ── Treatments (1.2, DD-015): measure and rate fields, dose rate, date from now, stock, treatment card, dose calculator ── */
+/* Measure: an amount with its unit, as one field (weight, wastage, dose) */
+.measure { display: grid; grid-template-columns: minmax(0, 1fr) auto; min-width: 0; border-radius: var(--radius-control); box-shadow: inset 0 0 0 var(--border-width) var(--color-border-input); background: var(--color-surface); }
+.measure:focus-within { box-shadow: 0 0 0 2px var(--color-focus); }
+.measure > .input, .measure > .select-wrap > .select { border: 0; box-shadow: none; background: transparent; }
+.measure > .input:focus-visible, .measure > .select-wrap > .select:focus-visible { outline: 0; } /* focus-replaced: ring on .measure:focus-within */
+.measure > .input { min-width: 0; font-variant-numeric: tabular-nums; }
+.measure > .select-wrap { box-shadow: inset var(--border-width) 0 0 var(--color-border-subtle); }
+.measure > output, .measure > .measure__value { display: flex; align-items: center; min-height: var(--size-control-md); padding: 0 var(--space-3); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.measure--read { background: var(--color-surface-sunken); box-shadow: none; }
+.measure--read > .measure__unit { display: flex; align-items: center; padding: 0 var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
+/* Rate: an amount and unit, per a unit (10 ml per kg) */
+.rate-field { display: grid; grid-template-columns: minmax(0, 3fr) auto minmax(0, 2fr); align-items: center; gap: var(--space-2); }
+.rate-field__per { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* Dose rate chip: how much per unit, shown the same way everywhere */
+.dose-rate { display: inline-flex; align-items: center; gap: var(--space-1); height: var(--size-control-sm); padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text); background: var(--color-surface-sunken); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dose-rate > .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-text-muted); }
+.dose-rate del { font-weight: var(--weight-regular); color: var(--color-text-muted); }
+/* Date from now: a number and a unit, and the date it works out to */
+.from-now { display: flex; flex-direction: column; gap: var(--space-2); }
+.from-now__row { display: grid; grid-template-columns: minmax(var(--size-control-lg), 1fr) minmax(0, 3fr); gap: var(--space-2); }
+.from-now__result { display: flex; align-items: center; gap: var(--space-2); min-height: var(--size-control-md); padding: 0 var(--space-3); border-radius: var(--radius-control); font-weight: var(--weight-semibold); color: var(--color-text); background: var(--color-surface-sunken); font-variant-numeric: tabular-nums; }
+.from-now__result > .icon { color: var(--color-text-muted); }
+/* Stock: what is available at each store */
+.stock { display: flex; flex-wrap: wrap; gap: var(--space-1-5); margin: 0; padding: 0; list-style: none; }
+.stock.stock { margin: 0; padding: 0; }
+.stock.stock > li { margin: 0; }
+.stock__item { display: inline-flex; align-items: baseline; gap: var(--space-1); height: var(--size-control-sm); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-xs); color: var(--color-text-secondary); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border); font-variant-numeric: tabular-nums; }
+.stock__item b { font-weight: var(--weight-semibold); color: var(--color-text); }
+.stock__item--out b { color: var(--color-danger-text); }
+
+/* Treatment card: one animal's treatment; due, given, skipped or stopped; opens to the record */
+.treatment { --st: var(--color-state-in-progress-text); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.treatment:has(> .treatment__head input:checked) { box-shadow: inset 0 0 0 1.5px var(--color-accent-indicator); }
+.treatment__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-3); }
+.treatment__media { position: relative; width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-full); overflow: hidden; }
+.treatment__media > img { width: 100%; height: 100%; object-fit: cover; }
+.treatment__mark { position: absolute; inset: auto calc(var(--space-1) * -1) calc(var(--space-1) * -1) auto; display: grid; place-items: center; width: var(--space-5); height: var(--space-5); border-radius: var(--radius-full); color: var(--color-surface); background: var(--st); box-shadow: 0 0 0 2px var(--color-surface); }
+.treatment__mark .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); }
+.treatment__animal { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-xs); color: var(--color-text-secondary); }
+.treatment__animal b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.treatment__strip { display: flex; flex-direction: column; gap: var(--space-1-5); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface-sunken); }
+.treatment__case { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-accent-text); }
+.treatment__when { display: flex; align-items: center; gap: var(--space-1-5); margin: 0; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-text); }
+.treatment__when .icon { width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--st); }
+.treatment__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.treatment__foot b { font-size: var(--text-sm); color: var(--color-text); }
+.treatment__weight { display: inline-flex; align-items: center; gap: var(--space-1); }
+.treatment__record > summary { display: flex; align-items: center; gap: var(--space-1); min-height: var(--space-6); font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-accent-text); cursor: pointer; list-style: none; }
+.treatment__record > summary::-webkit-details-marker { display: none; }
+.treatment__record[open] > summary .icon { transform: rotate(180deg); }
+.treatment__record > div { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2); }
+.treatment__record .kv { font-size: var(--text-sm); }
+.treatment__by { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-muted); }
+.treatment--due { --st: var(--color-state-in-progress-text); }
+.treatment--overdue { --st: var(--color-state-overdue-text); }
+.treatment--given { --st: var(--color-state-completed-text); }
+.treatment--skipped { --st: var(--color-state-on-hold-text); }
+.treatment--stopped { --st: var(--color-state-cancelled-text); }
+
+/* Dose calculator: weight in, the dose for each medicine out; a missing weight is said in words */
+.dose-calc { display: flex; flex-direction: column; gap: var(--space-2-5); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.dose-calc.is-missing { box-shadow: inset 0 0 0 1.5px var(--color-danger-border); }
+.dose-calc__missing { display: flex; align-items: center; gap: var(--space-1-5); margin: 0; font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-danger-text); }
+.dose-calc__missing .icon { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.dose-calc__doses { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.dose-calc.dose-calc .dose-calc__doses { margin: 0; padding: 0; }
+.dose-calc.dose-calc .dose-calc__doses > li { margin: 0; max-width: none; }
+.dose-calc__dose { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--color-text-secondary); background: var(--color-surface-sunken); }
+.dose-calc__dose output { display: flex; flex-direction: column; align-items: flex-end; font-weight: var(--weight-semibold); color: var(--color-text); font-variant-numeric: tabular-nums; }
+.dose-calc__dose output small { font-size: var(--text-xs); font-weight: var(--weight-regular); color: var(--color-text-muted); }

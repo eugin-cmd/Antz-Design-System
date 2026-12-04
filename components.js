@@ -568,3 +568,40 @@
   function init() { doc.querySelectorAll('.carousel').forEach(sync); doc.querySelectorAll('.pick-group').forEach(count); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* ── Treatments (1.2, DD-015) ──────────────────────────────────────────────────
+   .from-now[data-base="YYYY-MM-DD"]  the number and the pressed unit (data-unit="days|weeks|months")
+                                      give the date in its <output>
+   .dose-calc                          the weight input (data-weight) gives each <output data-rate="10"
+                                      data-unit="ml">; no weight marks the card missing and says so
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  function fmt(d) { return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
+  function fromNow(f) {
+    var base = new Date((f.getAttribute('data-base') || '') + 'T00:00:00'); if (isNaN(base)) base = new Date();
+    var n = parseInt((f.querySelector('input[type="number"]') || {}).value, 10) || 0;
+    var u = f.querySelector('[data-unit][aria-pressed="true"]'); u = u ? u.getAttribute('data-unit') : 'days';
+    var d = new Date(base); if (u === 'months') d.setMonth(d.getMonth() + n); else d.setDate(d.getDate() + n * (u === 'weeks' ? 7 : 1));
+    var o = f.querySelector('output'); if (o) o.textContent = n > 0 ? fmt(d) : 'Pick a number';
+  }
+  function dose(c) {
+    var w = parseFloat((c.querySelector('[data-weight]') || {}).value) || 0;
+    c.classList.toggle('is-missing', w <= 0);
+    var m = c.querySelector('.dose-calc__missing'); if (m) m.hidden = w > 0;
+    c.querySelectorAll('output[data-rate]').forEach(function (o) {
+      var v = o.querySelector('[data-value]') || o;
+      v.textContent = w > 0 ? (Math.round(w * parseFloat(o.getAttribute('data-rate')) * 10) / 10).toLocaleString('en-IN') + ' ' + (o.getAttribute('data-unit') || '') : '—';
+    });
+  }
+  doc.addEventListener('input', function (e) {
+    var f = e.target.closest && e.target.closest('.from-now'); if (f) fromNow(f);
+    var c = e.target.closest && e.target.closest('.dose-calc'); if (c) dose(c);
+  });
+  doc.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.from-now [data-unit]'); if (!b) return;
+    b.parentElement.querySelectorAll('[data-unit]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    fromNow(b.closest('.from-now'));
+  });
+})();
