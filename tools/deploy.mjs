@@ -19,6 +19,7 @@
    https://<first 8 of version id>-<site>. Each upload is labelled with the commit it
    came from, so any past state of the site can be opened, compared or put back live.
    ========================================================================== */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -117,6 +118,24 @@ execFileSync('tar', ['-xf', tar, '-C', site]);
 fs.rmSync(tar);
 fs.rmSync(path.join(site, 'deploy'), { recursive: true, force: true });
 for (const f of ['robots.txt', '_headers']) fs.copyFileSync(path.join(ROOT, 'deploy', f), path.join(site, f));
+// Cloudflare allows 20,000 files per version. Every release carries the same ~1,100 icon files, so a
+// release whose icons/ is byte-for-byte the current one is not uploaded again: its icon URLs redirect
+// to the shared /icons/. Git and releases/ are untouched; only the upload is smaller.
+{
+  const walk = (d, base = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name), base) : [path.relative(base, path.join(d, e.name))]);
+  const sig = (d) => { const h = crypto.createHash('sha256'); for (const f of walk(d).sort()) { h.update(f); h.update(fs.readFileSync(path.join(d, f))); } return h.digest('hex'); };
+  const cur = path.join(site, 'icons');
+  const rel = path.join(site, 'releases');
+  if (fs.existsSync(cur) && fs.existsSync(rel)) {
+    const want = sig(cur);
+    const lines = [];
+    for (const v of fs.readdirSync(rel)) {
+      const d = path.join(rel, v, 'icons');
+      if (fs.existsSync(d) && sig(d) === want) { fs.rmSync(d, { recursive: true }); lines.push(`/releases/${v}/icons/* /icons/:splat 301`); }
+    }
+    if (lines.length) { fs.writeFileSync(path.join(site, '_redirects'), lines.join('\n') + '\n'); console.log(`  ${lines.length} release(s) share the current icons: their copies redirect to /icons/.`); }
+  }
+}
 const config = tmpConfig(dir);
 
 console.log(`${preview ? 'Preview' : 'Live'} deploy of ${message}`);
