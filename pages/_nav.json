@@ -212,6 +212,11 @@
           "isNew": true
         },
         {
+          "href": "audit-parts.html",
+          "title": "Audits",
+          "isNew": true
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -507,6 +512,16 @@
         {
           "href": "screen-lab-request.html",
           "title": "Lab request",
+          "isNew": true
+        },
+        {
+          "href": "screen-audit-enclosure.html",
+          "title": "Enclosure audit",
+          "isNew": true
+        },
+        {
+          "href": "screen-audit-status.html",
+          "title": "Audit status",
           "isNew": true
         },
         {

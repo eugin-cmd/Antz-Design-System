@@ -3755,6 +3755,50 @@
               "$type": "color",
               "$value": "#FFFFFF"
             }
+          },
+          "discrepancy": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFEBE5"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#A02104"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#FFBDA8"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#B12D10"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          },
+          "unverified": {
+            "bg": {
+              "$type": "color",
+              "$value": "#F2F5F4"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#44544A"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#E2EAE6"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#5F6B67"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
           }
         }
       },
@@ -7870,6 +7914,50 @@
             }
           },
           "not-received": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1E2B25"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6C4BD"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#2A3832"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#5F6B67"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          },
+          "discrepancy": {
+            "bg": {
+              "$type": "color",
+              "$value": "#3A1A12"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFB4A4"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#6A2D1E"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#FF8A70"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#3D0600"
+            }
+          },
+          "unverified": {
             "bg": {
               "$type": "color",
               "$value": "#1E2B25"
@@ -12025,6 +12113,50 @@
               "$type": "color",
               "$value": "#FFFFFF"
             }
+          },
+          "discrepancy": {
+            "bg": {
+              "$type": "color",
+              "$value": "#FFEBE5"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#8C1800"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#FFBDA8"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#B12D10"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          },
+          "unverified": {
+            "bg": {
+              "$type": "color",
+              "$value": "#F2F5F4"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#44544A"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#879590"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#5F6B67"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
           }
         }
       },
@@ -16140,6 +16272,50 @@
             }
           },
           "not-received": {
+            "bg": {
+              "$type": "color",
+              "$value": "#1E2B25"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6C4BD"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#64756D"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#5F6B67"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          },
+          "discrepancy": {
+            "bg": {
+              "$type": "color",
+              "$value": "#3A1A12"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFDAD3"
+            },
+            "border": {
+              "$type": "color",
+              "$value": "#6A2D1E"
+            },
+            "solid": {
+              "$type": "color",
+              "$value": "#FF8A70"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#3D0600"
+            }
+          },
+          "unverified": {
             "bg": {
               "$type": "color",
               "$value": "#1E2B25"

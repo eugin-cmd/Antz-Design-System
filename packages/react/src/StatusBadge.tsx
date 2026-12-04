@@ -2,8 +2,8 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { Icon, type AntzIconName } from './Icon';
 import { cx } from './cx';
 
-/** RFC-006 and RFC-007: the twelve workflow states shared by every module (received and not received are sample states). */
-export type WorkflowState = 'draft' | 'submitted' | 'in-progress' | 'on-hold' | 'awaiting-review' | 'approved' | 'completed' | 'overdue' | 'rejected' | 'cancelled' | 'received' | 'not-received';
+/** RFC-006, RFC-007 and RFC-008: the fourteen workflow states shared by every module (received and not received are sample states; discrepancy and unverified are audit states). */
+export type WorkflowState = 'draft' | 'submitted' | 'in-progress' | 'on-hold' | 'awaiting-review' | 'approved' | 'completed' | 'overdue' | 'rejected' | 'cancelled' | 'received' | 'not-received' | 'discrepancy' | 'unverified';
 export const WORKFLOW_STATES: Record<WorkflowState, { label: string; icon: AntzIconName }> = {
   draft: { label: 'Draft', icon: 'pencil' },
   submitted: { label: 'Submitted', icon: 'send' },
@@ -17,6 +17,8 @@ export const WORKFLOW_STATES: Record<WorkflowState, { label: string; icon: AntzI
   cancelled: { label: 'Cancelled', icon: 'minus' },
   received: { label: 'Received', icon: 'package' },
   'not-received': { label: 'Not received', icon: 'truck' },
+  discrepancy: { label: 'Discrepancy', icon: 'alert' },
+  unverified: { label: 'Unverified', icon: 'help' },
 };
 export type StatusKind = 'neutral' | 'success' | 'caution' | 'warning' | 'danger' | 'info' | 'secondary' | 'tertiary' | 'highlight';
 

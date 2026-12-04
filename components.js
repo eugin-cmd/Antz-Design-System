@@ -503,22 +503,28 @@
   });
   function init() { doc.querySelectorAll('.selection-bar[data-select]').forEach(count); }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
-  function width(s) { var a = s.querySelector('.swipe__actions'); return a ? a.offsetWidth : 0; }
+  /* End actions (left swipe) and, optionally, start actions (right swipe: .swipe__actions--start) */
+  function width(s) { var a = s.querySelector('.swipe__actions:not(.swipe__actions--start)'); return a ? a.offsetWidth : 0; }
+  function startWidth(s) { var a = s.querySelector('.swipe__actions--start'); return a ? a.offsetWidth : 0; }
+  function offset(s) { return parseFloat(s.style.getPropertyValue('--swipe-x')) || 0; }
   function close(s) { s.classList.remove('is-open'); s.style.setProperty('--swipe-x', '0px'); }
   var drag = null, justDragged = false;
   doc.addEventListener('pointerdown', function (e) {
     justDragged = false;
     var row = e.target.closest && e.target.closest('.swipe__row'); if (!row || e.target.closest('button, a, input')) return;
-    var s = row.closest('.swipe'); drag = { s: s, x0: e.clientX, start: s.classList.contains('is-open') ? -width(s) : 0, moved: false };
+    var s = row.closest('.swipe'); drag = { s: s, x0: e.clientX, start: s.classList.contains('is-open') ? offset(s) : 0, moved: false };
   });
   doc.addEventListener('pointermove', function (e) {
     if (!drag) return; var dx = e.clientX - drag.x0; if (Math.abs(dx) > 4) { drag.moved = true; drag.s.classList.add('is-dragging'); }
-    if (drag.moved) drag.s.style.setProperty('--swipe-x', Math.min(0, Math.max(-width(drag.s), drag.start + dx)) + 'px');
+    if (drag.moved) drag.s.style.setProperty('--swipe-x', Math.min(startWidth(drag.s), Math.max(-width(drag.s), drag.start + dx)) + 'px');
   });
   doc.addEventListener('pointerup', function (e) {
     if (!drag) return; var s = drag.s; s.classList.remove('is-dragging');
-    var x = drag.start + (e.clientX - drag.x0), open = drag.moved ? x < -width(s) / 2 : s.classList.contains('is-open');
-    s.classList.toggle('is-open', open); s.style.setProperty('--swipe-x', open ? -width(s) + 'px' : '0px'); justDragged = drag.moved; drag = null;
+    var x = drag.start + (e.clientX - drag.x0), to = 0;
+    if (!drag.moved) to = s.classList.contains('is-open') ? offset(s) : 0;
+    else if (x < -width(s) / 2 && width(s)) to = -width(s);
+    else if (x > startWidth(s) / 2 && startWidth(s)) to = startWidth(s);
+    s.classList.toggle('is-open', to !== 0); s.style.setProperty('--swipe-x', to + 'px'); justDragged = drag.moved; drag = null;
   });
 })();
 

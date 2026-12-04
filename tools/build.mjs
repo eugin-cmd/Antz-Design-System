@@ -159,7 +159,7 @@ const PAIRS = [
   ...['success', 'warning', 'caution', 'danger', 'info'].flatMap((s) => [[`color.${s}.text`, `color.${s}.bg`, T], [`color.${s}.text`, 'color.surface', T], [`color.${s}.on-solid`, `color.${s}.solid`, T], [`color.signal.${s}`, 'color.surface', U]]),
   ['color.neutral.text', 'color.neutral.bg', T],
   // Workflow states (RFC-006): each state's text on its own fill and on the surface
-  ...['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received'].flatMap((s) => [[`color.state.${s}.text`, `color.state.${s}.bg`, T], [`color.state.${s}.text`, 'color.surface', T], [`color.state.${s}.on-solid`, `color.state.${s}.solid`, T]]),
+  ...['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received', 'discrepancy', 'unverified'].flatMap((s) => [[`color.state.${s}.text`, `color.state.${s}.bg`, T], [`color.state.${s}.text`, 'color.surface', T], [`color.state.${s}.on-solid`, `color.state.${s}.solid`, T]]),
   // Peach widget (gradient coral 95 to 80) and maroon hero (coral 10 to 25)
   ['color.peach.text', 'coral.80', T], ['color.peach.caption', 'coral.80', T], ['color.peach.figure', 'coral.80', T], ['color.peach.caption', 'coral.95', T],
   ['color.text.on-strong', 'coral.25', T],

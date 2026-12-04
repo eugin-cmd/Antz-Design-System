@@ -3797,6 +3797,50 @@
             "$type": "color",
             "$value": "{ink.0}"
           }
+        },
+        "discrepancy": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.warning.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.warning.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.warning.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{color.warning.solid}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{color.warning.on-solid}"
+          }
+        },
+        "unverified": {
+          "bg": {
+            "$type": "color",
+            "$value": "{color.neutral.bg}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{color.neutral.text}"
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{color.border}"
+          },
+          "solid": {
+            "$type": "color",
+            "$value": "{ink.550}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
+          }
         }
       }
     },

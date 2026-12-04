@@ -67,7 +67,7 @@ test('segmented control: tabs move with arrow keys, Home and End; buttons use ar
 for (const mode of ['light', 'dark', 'high-contrast']) {
   test(`status badge: every workflow state uses its tokens in ${mode}`, async ({ page: tab }) => {
     await setMode(tab, mode);
-    for (const s of ['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received']) {
+    for (const s of ['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received', 'discrepancy', 'unverified']) {
       const b = tab.locator(`#status .status--icon.status--${s}`).first();
       await expect(b).toHaveCSS('background-color', rgb(token(`--color-state-${s}-bg`, mode)));
       await expect(b).toHaveCSS('color', rgb(token(`--color-state-${s}-text`, mode)));

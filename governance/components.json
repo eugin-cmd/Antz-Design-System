@@ -268,6 +268,10 @@
     {"block": "pick-group", "level": "molecule", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"},
     {"block": "ack", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/announcements-parts.html"},
     {"block": "carousel", "level": "organism", "family": "media", "status": "beta", "docs": "pages/announcements-parts.html"},
-    {"block": "audience-summary", "level": "molecule", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"}
+    {"block": "audience-summary", "level": "molecule", "family": "selection", "status": "beta", "docs": "pages/announcements-parts.html"},
+    {"block": "count-check", "level": "organism", "family": "domain-audit", "status": "beta", "docs": "pages/audit-parts.html"},
+    {"block": "count-row", "level": "molecule", "family": "domain-audit", "status": "beta", "docs": "pages/audit-parts.html"},
+    {"block": "breakdown", "level": "organism", "family": "stat", "status": "beta", "docs": "pages/audit-parts.html"},
+    {"block": "attest", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/audit-parts.html"}
   ]
 }

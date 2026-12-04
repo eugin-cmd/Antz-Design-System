@@ -54,6 +54,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `Acknowledgement` | DD-013: an announcement people must acknowledge (Acknowledge or Got it) |
 | `Carousel` | DD-013: photos with a counter and dots on a fade; `contain` shows photos whole; `cards` for the announcement deck |
 | `AudienceSummary` | DD-013: who an announcement went to, as counts; opens the full list |
+| `CountCheck` | DD-014: what was counted, then Match and Mismatch as equal choices |
+| `Breakdown` | DD-014: one row per state with share, count and a bar |
+| `Attestation` | DD-014: a signed statement for any sign-off (audits, necropsy, dispensing) |
+| `SwipeRow` `startActions` | DD-014: two-sided swipe (match and mismatch) |
 
 ## Working on it
 

@@ -28,4 +28,5 @@ export { Comment, Comments, Composer, Place, type CommentProps, type CommentsPro
 export { Audience, AudienceGroup, AudienceSummary, PickGroup, type AudienceGroupProps, type AudienceMember, type AudienceSummaryProps, type PickGroupProps } from './Audience';
 export { Acknowledgement, type AcknowledgementProps } from './Acknowledgement';
 export { Carousel, type CarouselProps } from './Carousel';
+export { CountCheck, Breakdown, Attestation, type CountCheckProps, type CountLine, type BreakdownRow, type BreakdownState, type AttestationProps } from './Audit';
 export { cx } from './cx';

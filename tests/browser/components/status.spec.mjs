@@ -2,7 +2,7 @@
 import { test, expect } from '@playwright/test';
 import { page, setMode, token, rgb, MODES } from '../helpers.mjs';
 
-const STATES = ['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received'];
+const STATES = ['draft', 'submitted', 'in-progress', 'on-hold', 'awaiting-review', 'approved', 'completed', 'overdue', 'rejected', 'cancelled', 'received', 'not-received', 'discrepancy', 'unverified'];
 
 test('the live dot stops blinking under reduced motion', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce' });

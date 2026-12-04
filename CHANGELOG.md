@@ -4,6 +4,16 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Audits (DD-014, RFC-008)
+From the Audit Enclosure section of the Antz Mobile handoff (18 UI screens):
+- **Count check** (`.count-check`): what was counted, then Match and Mismatch as equal choices and a quiet Skip.
+- **Attestation** (`.attest`): a signed statement for any sign-off, with the outcome in its state colour and a note that is required on a mismatch.
+- **State breakdown** (`.breakdown`): share, count and a bar per state, for Home widgets and site lists.
+- **Two-sided swipe** (`.swipe__actions--start`, React `startActions`).
+- **Audit states** (RFC-008): *Discrepancy* (coral) and *Unverified* (grey); Verified is Approved. 938 tokens, 892 contrast checks.
+- React: `CountCheck`, `Breakdown`, `Attestation`; `StatusBadge` gains the two states.
+- Docs: Pattern components › Audits; Screens › Enclosure audit, Audit status.
+
 ### Announcements: the June 2025 revision (DD-013 addendum)
 - **Carousel:** the counter and dots now sit on a fade at the foot of the photo, so they read on light images; new **contain** setting (`.carousel--contain`, React `contain`) shows portrait and landscape photos whole on a dark ground.
 - **Audience summary** (`.audience-summary`, React `AudienceSummary`): "Announcement sent to · Sites 4 · Roles 4 · Users 256", opening the full list.

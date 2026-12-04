@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -28,6 +28,8 @@ function App() {
   const [labLog, setLabLog] = useState('');
   const [draft, setDraft] = useState('');
   const [annLog, setAnnLog] = useState('');
+  const [auLog, setAuLog] = useState('');
+  const [auNote, setAuNote] = useState('');
   const [sites, setSites] = useState<Record<string, boolean>>({ 'North camp': true, 'River park': true, 'Wetland reserve': false, 'Hill station': false });
   const states = Object.keys(WORKFLOW_STATES) as WorkflowState[];
   return (
@@ -251,6 +253,21 @@ function App() {
             <div data-ann="summary" style={{ maxWidth: 390 }}><AudienceSummary href="#announcements" counts={[{ label: 'Sites', value: 4 }, { label: 'Roles', value: 4 }, { label: 'Users', value: 256 }]} /></div>
             <div data-ann="contain" style={{ maxWidth: 390 }}><Carousel label="Photos, whole" contain><img src={IMG + 'species/sarus-crane.webp'} alt="Sarus crane, portrait" /><img src={IMG + 'banners/elephant.webp'} alt="Elephant herd, landscape" /><img src={IMG + 'species/hill-myna.webp'} alt="Hill myna" /></Carousel></div>
             <div data-ann="carousel" style={{ maxWidth: 390 }}><Carousel label="Photos"><img src={IMG + 'species/indian-leopard.webp'} alt="Leopard on a rock" /><img src={IMG + 'species/sloth-bear.webp'} alt="Sloth bear" /><img src={IMG + 'species/gaur.webp'} alt="Gaur herd" /></Carousel></div>
+          </div>
+        </section>
+
+        <section id="audits"><h2>Audits</h2><p className="pg-lead">Count check, breakdown, attestation and the two-sided swipe. Last action: <span data-testid="au">{auLog}</span></p>
+          <div className="pg-panel">
+            <div data-au="count" style={{ maxWidth: 390 }}><CountCheck onMatch={() => setAuLog('match')} onMismatch={() => setAuLog('mismatch')} onSkip={() => setAuLog('skip')}
+              lines={[{ name: 'Rose-ringed parakeet', scientific: 'Psittacula krameri', image: IMG + 'species/rose-ringed-parakeet.webp', count: 32, split: [{ label: 'Male', value: 12 }, { label: 'Female', value: 14 }, { label: 'Unknown', value: 4 }, { label: 'Tagged', value: 30 }] },
+                { name: 'Hill myna', scientific: 'Gracula religiosa', image: IMG + 'species/hill-myna.webp', count: 64, split: [{ label: 'Male', value: 30 }, { label: 'Female', value: 28 }, { label: 'Unknown', value: 6 }, { label: 'Tagged', value: 60 }] }]}
+              totals={[{ label: 'In transit', value: 4 }, { label: 'In hospital', value: 4 }, { label: 'Total animals', value: 104 }]} /></div>
+            <div data-au="breakdown" style={{ maxWidth: 390 }}><Breakdown aria-label="Enclosure audit status" rows={[{ state: 'unverified', label: 'Unverified', share: 24, count: 3237, href: '#audits' }, { state: 'approved', label: 'Verified', share: 64, count: 7343, href: '#audits' }, { state: 'discrepancy', label: 'Discrepancy', share: 12, count: 2141, href: '#audits' }]} /></div>
+            <div data-au="attest" style={{ maxWidth: 420 }}><div className="dialog"><div className="dialog__body" style={{ paddingTop: 8 }}><Attestation titleAs="h4" outcome="mismatch" note={auNote} onNoteChange={setAuNote}
+              statement={<>I, <b>Asha Rao</b>, certify that I personally inspected enclosure <b>A-104</b> and counted <b>100 animals</b>, which does <b>not</b> match the official record of 104.</>}
+              facts={[{ label: 'Inspected by', value: 'Asha Rao' }, { label: 'Date', value: '4 Dec 2026' }, { label: 'Enclosure', value: 'A-104' }, { label: 'Section', value: 'Lion den' }, { label: 'Site', value: 'North camp' }]} /></div></div></div>
+            <div data-au="swipe" style={{ maxWidth: 390 }}><SwipeRow startActions={[{ label: 'Match', icon: 'check', kind: 'match', onClick: () => setAuLog('swipe match') }]} actions={[{ label: 'Mismatch', icon: 'alert', kind: 'mismatch', onClick: () => setAuLog('swipe mismatch') }]}>
+              <ContainerRow name="MK000" volume="2 species, 20 animals" end={<IconButton icon="more-v" label="More for MK000: match or mismatch" variant="ghost" size="sm" />} /></SwipeRow></div>
           </div>
         </section>
 

@@ -2953,6 +2953,46 @@
       "$type": "color",
       "$value": "#FFFFFF"
     },
+    "color-state-discrepancy-bg": {
+      "$type": "color",
+      "$value": "#FFEBE5"
+    },
+    "color-state-discrepancy-text": {
+      "$type": "color",
+      "$value": "#A02104"
+    },
+    "color-state-discrepancy-border": {
+      "$type": "color",
+      "$value": "#FFBDA8"
+    },
+    "color-state-discrepancy-solid": {
+      "$type": "color",
+      "$value": "#B12D10"
+    },
+    "color-state-discrepancy-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-unverified-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-unverified-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-unverified-border": {
+      "$type": "color",
+      "$value": "#E2EAE6"
+    },
+    "color-state-unverified-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-unverified-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "hue-green": {
       "$type": "color",
       "$value": "#006D35"
@@ -6011,6 +6051,46 @@
       "$value": "#5F6B67"
     },
     "color-state-not-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-discrepancy-bg": {
+      "$type": "color",
+      "$value": "#3A1A12"
+    },
+    "color-state-discrepancy-text": {
+      "$type": "color",
+      "$value": "#FFB4A4"
+    },
+    "color-state-discrepancy-border": {
+      "$type": "color",
+      "$value": "#6A2D1E"
+    },
+    "color-state-discrepancy-solid": {
+      "$type": "color",
+      "$value": "#FF8A70"
+    },
+    "color-state-discrepancy-on-solid": {
+      "$type": "color",
+      "$value": "#3D0600"
+    },
+    "color-state-unverified-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-unverified-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-unverified-border": {
+      "$type": "color",
+      "$value": "#2A3832"
+    },
+    "color-state-unverified-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-unverified-on-solid": {
       "$type": "color",
       "$value": "#FFFFFF"
     },
@@ -9075,6 +9155,46 @@
       "$type": "color",
       "$value": "#FFFFFF"
     },
+    "color-state-discrepancy-bg": {
+      "$type": "color",
+      "$value": "#FFEBE5"
+    },
+    "color-state-discrepancy-text": {
+      "$type": "color",
+      "$value": "#8C1800"
+    },
+    "color-state-discrepancy-border": {
+      "$type": "color",
+      "$value": "#FFBDA8"
+    },
+    "color-state-discrepancy-solid": {
+      "$type": "color",
+      "$value": "#B12D10"
+    },
+    "color-state-discrepancy-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-unverified-bg": {
+      "$type": "color",
+      "$value": "#F2F5F4"
+    },
+    "color-state-unverified-text": {
+      "$type": "color",
+      "$value": "#44544A"
+    },
+    "color-state-unverified-border": {
+      "$type": "color",
+      "$value": "#879590"
+    },
+    "color-state-unverified-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-unverified-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "hue-green": {
       "$type": "color",
       "$value": "#006D35"
@@ -12133,6 +12253,46 @@
       "$value": "#5F6B67"
     },
     "color-state-not-received-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
+    "color-state-discrepancy-bg": {
+      "$type": "color",
+      "$value": "#3A1A12"
+    },
+    "color-state-discrepancy-text": {
+      "$type": "color",
+      "$value": "#FFDAD3"
+    },
+    "color-state-discrepancy-border": {
+      "$type": "color",
+      "$value": "#6A2D1E"
+    },
+    "color-state-discrepancy-solid": {
+      "$type": "color",
+      "$value": "#FF8A70"
+    },
+    "color-state-discrepancy-on-solid": {
+      "$type": "color",
+      "$value": "#3D0600"
+    },
+    "color-state-unverified-bg": {
+      "$type": "color",
+      "$value": "#1E2B25"
+    },
+    "color-state-unverified-text": {
+      "$type": "color",
+      "$value": "#B6C4BD"
+    },
+    "color-state-unverified-border": {
+      "$type": "color",
+      "$value": "#64756D"
+    },
+    "color-state-unverified-solid": {
+      "$type": "color",
+      "$value": "#5F6B67"
+    },
+    "color-state-unverified-on-solid": {
       "$type": "color",
       "$value": "#FFFFFF"
     },

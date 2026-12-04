@@ -955,6 +955,16 @@
   --color-state-not-received-border: var(--color-border);
   --color-state-not-received-solid: var(--ink-550);
   --color-state-not-received-on-solid: var(--ink-0);
+  --color-state-discrepancy-bg: var(--color-warning-bg);
+  --color-state-discrepancy-text: var(--color-warning-text);
+  --color-state-discrepancy-border: var(--color-warning-border);
+  --color-state-discrepancy-solid: var(--color-warning-solid);
+  --color-state-discrepancy-on-solid: var(--color-warning-on-solid);
+  --color-state-unverified-bg: var(--color-neutral-bg);
+  --color-state-unverified-text: var(--color-neutral-text);
+  --color-state-unverified-border: var(--color-border);
+  --color-state-unverified-solid: var(--ink-550);
+  --color-state-unverified-on-solid: var(--ink-0);
 
   /* hue */
   --hue-green: var(--green-40);

@@ -1055,6 +1055,52 @@
           "$type": "color",
           "$value": "{ink.0}"
         }
+      },
+      "discrepancy": {
+        "$description": "Discrepancy (RFC-008, proposed): a check found a difference that needs attention. The warning kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.warning.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.warning.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.warning.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{color.warning.solid}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{color.warning.on-solid}"
+        }
+      },
+      "unverified": {
+        "$description": "Unverified (RFC-008, proposed): not checked yet; not an error. The neutral kind.",
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.bg}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.text}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.border}"
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{ink.550}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{ink.0}"
+        }
       }
     }
   },

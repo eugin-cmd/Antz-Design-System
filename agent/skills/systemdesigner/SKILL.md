@@ -70,9 +70,14 @@ Look things up rather than relying on memory: names and values change between re
   block (`.audience`, `+N more`) picked with `.pick-group` (Select all); a pop-up announcement is an acknowledgement
   (`.ack` in `.dialog--ack` with `data-dialog-required`; Acknowledge or Got it, the main button, never red); photos
   and the Home announcement deck use `.carousel`. `component announcements-parts` shows them.
+- **Audits and sign-offs (DD-014):** a count check (`.count-check`: Match and Mismatch as equal buttons, a quiet
+  Skip), an attestation for any sign-off (`.attest` in a dialog: statement, facts, outcome in its state colour, a note
+  that is required on a mismatch, Certify), a state breakdown for where things stand (`.breakdown`, never a page
+  tinted by state), and two-sided swipe rows (`.swipe__actions--start`). Audit states (RFC-008): Verified is approved,
+  Discrepancy is coral, Unverified is grey. `component audit-parts` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
-  overdue, rejected, cancelled, and for samples received and not received (RFC-007; sample states use the solid badge,
+  overdue, rejected, cancelled, and for samples received and not received, and for audits discrepancy and unverified (RFC-007, RFC-008; sample states use the solid badge,
   `.status--solid`; a test's "pending" is the word for submitted). Name the state; never pick a status colour by hand. Labels have three jobs: the status
   badge for the system's state of a thing, the chip for choices and filters, the tag chip for labels people apply.
 - **Old names:** the hero, figure and label blocks they replaced (for example `hero-photo`, `figures`, `.tag`) still

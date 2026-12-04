@@ -224,6 +224,8 @@ button { font: inherit; color: inherit; }
 .status--cancelled { --st-bg: var(--color-state-cancelled-bg); --st-fg: var(--color-state-cancelled-text); --st-solid: var(--color-state-cancelled-solid); --st-on-solid: var(--color-state-cancelled-on-solid); text-decoration: line-through; }
 .status--received { --st-bg: var(--color-state-received-bg); --st-fg: var(--color-state-received-text); --st-solid: var(--color-state-received-solid); --st-on-solid: var(--color-state-received-on-solid); }
 .status--not-received { --st-bg: var(--color-state-not-received-bg); --st-fg: var(--color-state-not-received-text); --st-solid: var(--color-state-not-received-solid); --st-on-solid: var(--color-state-not-received-on-solid); }
+.status--discrepancy { --st-bg: var(--color-state-discrepancy-bg); --st-fg: var(--color-state-discrepancy-text); --st-solid: var(--color-state-discrepancy-solid); --st-on-solid: var(--color-state-discrepancy-on-solid); }
+.status--unverified { --st-bg: var(--color-state-unverified-bg); --st-fg: var(--color-state-unverified-text); --st-solid: var(--color-state-unverified-solid); --st-on-solid: var(--color-state-unverified-on-solid); }
 /* Solid: the filled badge, for sample states in lists (RFC-007). Same word and icon; the fill says it is the sample, not the test. */
 .status--solid { --st-bg: var(--st-solid, var(--color-state-not-received-solid)); --st-fg: var(--st-on-solid, var(--color-state-not-received-on-solid)); }
 .status--icon { gap: var(--space-1); padding-inline: var(--space-2) var(--space-2-5); }
@@ -2785,3 +2787,57 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 .audience-summary__counts { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
 .audience-summary__counts b { color: var(--color-text); font-weight: var(--weight-semibold); }
 .audience-summary > .icon { flex: none; color: var(--color-text-muted); }
+
+/* ── Audits (1.2, DD-014): count check, state breakdown, attestation, two-sided swipe ───────────────── */
+/* Count check: what was counted, then Match and Mismatch as equal choices and a quiet Skip */
+.count-check { display: flex; flex-direction: column; gap: var(--space-3); }
+.count-check__rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); overflow: hidden; }
+.count-check.count-check .count-check__rows { margin: 0; padding: 0; }
+.count-check.count-check .count-check__rows > li { margin: 0; max-width: none; }
+.count-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2-5) var(--space-3); }
+.count-check__rows > .count-row + .count-row { box-shadow: inset 0 var(--border-width) 0 var(--color-border-subtle); }
+.count-row > img { width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-md); object-fit: cover; }
+.count-row__name { display: flex; flex-direction: column; min-width: 0; }
+.count-row__name b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.count-row__name i { font-size: var(--text-xs); color: var(--color-text-muted); }
+.count-row__n { font-size: var(--text-xl); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.count-row__split { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.count-row__split b { color: var(--color-text); }
+.count-row:not(:has(> img)) { grid-template-columns: minmax(0, 1fr) auto; }
+.count-row--total { background: var(--color-surface-sunken); }
+.count-row--total .count-row__name b { font-size: var(--text-md); }
+.count-check__choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.count-check__choices > .btn { min-width: 0; white-space: normal; text-align: center; } /* long labels wrap on narrow phones */
+.count-check__skip { align-self: center; }
+
+/* State breakdown: one row per state with its share, its count and a bar in the state's colour */
+.breakdown { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.breakdown.breakdown { margin: 0; padding: 0; }
+.breakdown.breakdown > li { margin: 0; max-width: none; }
+.breakdown__row { --c: var(--color-state-unverified-solid); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: var(--space-1) var(--space-3); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md); color: var(--color-text); background: var(--color-surface-sunken); text-decoration: none; }
+a.breakdown__row:hover { background: var(--color-surface-hover); }
+.breakdown__row > .status { justify-self: start; }
+.breakdown__share { font-size: var(--text-lg); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.breakdown__count { min-width: calc(var(--space-8) + var(--space-4)); text-align: end; font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.breakdown__bar { grid-column: 1 / -1; height: var(--space-1-5); border-radius: var(--radius-full); background: var(--color-border-subtle); overflow: hidden; }
+.breakdown__bar > i { display: block; width: var(--share, 0%); height: 100%; border-radius: inherit; background: var(--c); }
+.breakdown__row--approved { --c: var(--color-state-approved-solid); }
+.breakdown__row--discrepancy { --c: var(--color-state-discrepancy-solid); }
+.breakdown__row--unverified { --c: var(--color-state-unverified-solid); }
+
+/* Attestation: a signed statement, the facts, the outcome, a note, Certify (audits, necropsy, dispensing) */
+.attest { display: flex; flex-direction: column; gap: var(--space-4); }
+.attest__head { display: flex; align-items: center; gap: var(--space-3); margin: calc(var(--space-2) * -1) calc(var(--space-6) * -1) 0; padding: var(--space-4) var(--space-6); color: var(--hue-amber-ink); background: var(--hue-amber-soft); }
+.attest__head .tile-icon { --c: var(--hue-amber-ink); width: var(--size-control-lg); height: var(--size-control-lg); border-radius: var(--radius-full); }
+.attest__head h3, .attest__head h4 { margin: 0; font-size: var(--text-xl); font-weight: var(--weight-semibold); color: var(--hue-amber-ink); }
+.attest__statement { margin: 0; font-size: var(--text-md); line-height: var(--leading-normal); color: var(--color-text-secondary); }
+.attest__statement b { color: var(--color-text); }
+.attest__outcome { --st-bg: var(--color-state-approved-bg); --st-fg: var(--color-state-approved-text); --st-bd: var(--color-state-approved-border); display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--st-bg); box-shadow: inset 0 0 0 var(--border-width) var(--st-bd); }
+.attest__outcome > b { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--st-fg); }
+.attest__outcome .kv { font-size: var(--text-sm); }
+.attest--mismatch .attest__outcome { --st-bg: var(--color-state-discrepancy-bg); --st-fg: var(--color-state-discrepancy-text); --st-bd: var(--color-state-discrepancy-border); }
+
+/* Two-sided swipe: actions on both sides (match on one, mismatch on the other); the menu still offers both */
+.swipe__actions--start { inset-inline: 0 auto; }
+.swipe__actions > .swipe__match { color: var(--color-state-approved-on-solid); background: var(--color-state-approved-solid); }
+.swipe__actions > .swipe__mismatch { color: var(--color-state-discrepancy-on-solid); background: var(--color-state-discrepancy-solid); }
