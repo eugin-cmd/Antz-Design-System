@@ -55,6 +55,11 @@ Look things up rather than relying on memory: names and values change between re
   `component module-homes` and the screens show it composed.
 - **Figures:** **Stat** (`.stat`, with `stat--glass`, `stat--tone`, `stat--chart`) and **Stat group**
   (`stat-group--row`, `--panel`, `--meters`). Never a hand-made figure card.
+- **Phone home pages (DD-011):** every phone home uses the **launcher dock** (`.quick-dock--home`: Modules, Quick
+  actions, Chat; Top over it once scrolled), never a bottom tab bar. Modules opens the module sheet
+  (`.launcher--sheet`) and Quick actions opens `.action-groups`, both in the dialog (a bottom sheet on phones). The
+  header is `.home-head` (greeting folds away on scroll); notes are `.observation` cards in `.observations`.
+  `component phone-home` shows them.
 - **States:** the status badge with a **workflow state** (`.status .status--awaiting-review`; in lists and tables add
   `.status--icon` and the state's icon): draft, submitted, in progress, on hold, awaiting review, approved, completed,
   overdue, rejected, cancelled. Name the state; never pick a status colour by hand. Labels have three jobs: the status

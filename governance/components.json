@@ -238,6 +238,11 @@
     {"block": "tag-chip", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"},
     {"block": "tag-group", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"},
     {"block": "tag-preview", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tags.html"},
-    {"block": "tag-strip", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"}
+    {"block": "tag-strip", "level": "domain", "family": "domain-tags", "status": "beta", "docs": "pages/tag-chips.html"},
+    {"block": "action-groups", "level": "organism", "family": "overlay", "status": "beta", "docs": "pages/phone-home.html"},
+    {"block": "action-group", "level": "molecule", "family": "overlay", "status": "beta", "docs": "pages/phone-home.html"},
+    {"block": "home-head", "level": "organism", "family": "header", "status": "beta", "docs": "pages/phone-home.html"},
+    {"block": "observations", "level": "organism", "family": "list", "status": "beta", "docs": "pages/phone-home.html"},
+    {"block": "observation", "level": "domain", "family": "domain-posts", "status": "beta", "docs": "pages/phone-home.html"}
   ]
 }

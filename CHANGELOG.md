@@ -2,6 +2,19 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Phone home (DD-011)
+Every phone home page now uses the **launcher dock** instead of a bottom tab bar, from the designers' new mobile homepage (reviewed 4 December 2026; 21 parts: 7 the same, 9 drawn differently, 4 gaps, 1 held).
+- **Launcher dock** (`.quick-dock--home`): Modules, Quick actions and Chat, floating above the safe area; **Top** (`.quick-dock__top`, `data-to-top`) appears over it after one screen.
+- **Module sheet** (`.launcher--sheet`, `.launcher--list`): every module as a tile in its module colour, in the dialog (a bottom sheet on phones), with search and a grid/list switch.
+- **Quick actions** (`.action-groups`, `.action-group`): actions grouped by module, with search that hides empty groups.
+- **Folding header** (`.home-head`, `data-home-head`): greeting, search with scan and site chips; the greeting folds away on scroll and the account moves beside the search. Folded parts can't be reached with Tab.
+- **Observation card** (`.observation`, in `.observations`): photo, the animal or place with how many more, priority marks on the status colours (read out), tags, three lines of text, author, likes and comments.
+- `components.js`: the fold, Top, the grid/list switch and search filtering (`input[data-filter]`).
+- React: `QuickDock`, `Launcher`, `ActionGroups`, `HomeHeader` and `Observation`, each proven against its CSS version.
+- Docs: new page Pattern components › Phone home. Left out on purpose: the moving "climate" background.
+
 ## 1.2.0-beta.13 (3 December 2026)
 
 The Design System Agent catches up with the system: it knows Style 7 is the source of truth, sends Next.js work to the React package, builds headers, figures and states from the Hero, Stat and workflow states, and its searches no longer offer deprecated names. No change to tokens, components or the React package's components. 898 tokens, 804 contrast checks.

@@ -2456,3 +2456,80 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 .drawer--shown, .drawer--shown + .drawer-backdrop { animation: none; }
 .table__progress .meter { --bar: var(--color-accent-indicator); }
 .detail-tabs > [role="tablist"] { align-self: flex-start; }
+
+/* ── Phone home (1.2, DD-011): launcher dock, module sheet, quick actions, folding header, observation card ── */
+/* Launcher dock: on every phone home it replaces the tab bar (Modules · Quick actions · Chat) */
+.quick-dock--home { bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-dock); }
+.quick-dock--home > .btn { min-height: var(--size-control-lg); }
+.quick-dock--home > .icon-btn, .quick-dock--home > .has-count > .icon-btn { width: var(--size-control-lg); height: var(--size-control-lg); }
+/* Back to top: a glass pill over the dock, shown after one screen of scrolling */
+.quick-dock__top { position: absolute; bottom: calc(100% + var(--space-3)); inset-inline-start: 50%; translate: -50% 0; white-space: nowrap; background: var(--color-glass); box-shadow: var(--shadow-md), inset 0 0 0 var(--border-width) var(--color-glass-border); -webkit-backdrop-filter: blur(var(--size-blur-glass)); backdrop-filter: blur(var(--size-blur-glass)); }
+.quick-dock__top[hidden] { display: none; }
+
+/* Module sheet: the launcher on phones, in the dialog (a bottom sheet below 600px). Grid or list. */
+.launcher--sheet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.launcher--sheet .launcher__item { width: auto; min-width: 0; min-height: calc(var(--size-launcher-item) + var(--space-4)); justify-content: center; gap: var(--space-2-5); padding: var(--space-4) var(--space-2); border-radius: var(--radius-lg); font-weight: var(--weight-semibold); color: var(--color-text); background: var(--color-surface); box-shadow: var(--shadow-xs), inset 0 0 0 var(--border-width) var(--color-border-subtle); transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-move); }
+.launcher--sheet .launcher__item:hover { background: var(--color-surface-hover); transform: translateY(var(--motion-lift)); }
+.launcher--sheet .launcher__item > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.launcher--sheet.launcher--list { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.launcher--sheet.launcher--list .launcher__item { flex-direction: row; justify-content: flex-start; min-height: var(--size-row-comfortable); padding: var(--space-2) var(--space-3); text-align: start; }
+.launcher--sheet .launcher__item[hidden] { display: none; }
+
+/* Quick actions: actions grouped by module, in the dialog. A group is a sunken panel holding a list of rows. */
+.action-groups { display: flex; flex-direction: column; gap: var(--space-3); }
+.action-group { padding: var(--space-3); border-radius: var(--radius-xl); background: var(--color-surface-sunken); }
+.action-group[hidden] { display: none; }
+.action-group__head { display: flex; align-items: center; gap: var(--space-2-5); margin: 0; padding: var(--space-1) var(--space-1) var(--space-3); font-size: var(--text-lg); font-weight: var(--weight-semibold); color: var(--color-text); }
+.action-group .action-group__list { margin: 0; padding: 0; list-style: none; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); overflow: hidden; }
+.action-group .action-group__list > li { margin: 0; max-width: none; }
+.action-group__list > li[hidden] { display: none; }
+.action-group__list > li + li > .action-group__item { box-shadow: inset 0 var(--border-width) 0 var(--color-border-subtle); }
+.action-group__item { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--size-row-comfortable); padding: var(--space-2) var(--space-3); border: 0; font: inherit; font-size: var(--text-md); text-align: start; color: var(--color-text); background: none; text-decoration: none; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-standard); }
+.action-group__item:hover { background: var(--color-surface-hover); }
+.action-group__item > span:not(.tile-icon) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.action-group__item > .icon:last-child { width: var(--size-icon-sm); height: var(--size-icon-sm); color: var(--color-text-muted); }
+
+/* Folding home header: greeting, search and site chips stay on top; the greeting folds away on scroll */
+.home-head { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-direction: column; gap: var(--space-3); padding: calc(var(--space-3) + env(safe-area-inset-top, 0px)) var(--space-4) var(--space-3); transition: background-color var(--duration-moderate) var(--ease-standard), box-shadow var(--duration-moderate) var(--ease-standard); }
+.home-head__fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--duration-moderate) var(--ease-move), opacity var(--duration-base) var(--ease-standard), visibility var(--duration-moderate); }
+.home-head__fold > * { min-height: 0; overflow: hidden; }
+.home-head__mini { display: none; }
+.home-head__mini > a { text-decoration: none; }
+.home-head.is-folded { background: var(--color-glass); box-shadow: var(--shadow-sm), inset 0 calc(var(--border-width) * -1) 0 var(--color-glass-border); -webkit-backdrop-filter: blur(var(--size-blur-glass)); backdrop-filter: blur(var(--size-blur-glass)); }
+.home-head.is-folded .home-head__fold { grid-template-rows: 0fr; opacity: 0; visibility: hidden; margin-bottom: calc(var(--space-3) * -1); }
+.home-head.is-folded .home-head__mini { display: inline-grid; }
+.home-head .search input { width: 0; } /* the search shrinks on narrow phones; flex fills the row */
+.home-head .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.home-head .chips > * { flex: none; }
+
+/* Observation card: a note about animals or a place, with photo, priority, tags and reactions. Scrolls in a row. */
+.observation { --c: var(--color-text-muted); display: flex; flex-direction: column; min-width: 0; border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--shadow-sm); overflow: hidden; }
+.observation--normal { --c: var(--color-info-text); }
+.observation--high { --c: var(--color-caution-text); }
+.observation--critical { --c: var(--color-danger-text); }
+.observation__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; color: var(--color-media-text); background: var(--color-surface-strong); }
+.observation__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.observation__prio { position: absolute; top: var(--space-3); inset-inline-end: var(--space-3); display: inline-grid; place-items: center; min-width: var(--size-control-sm); height: var(--size-control-sm); padding: 0 var(--space-2); border-radius: var(--radius-full); font-size: var(--text-md); font-weight: var(--weight-bold); letter-spacing: .04em; color: var(--c); background: var(--color-surface); box-shadow: var(--shadow-sm); }
+.observation__subject { position: absolute; text-decoration: none; inset-inline: var(--space-3); bottom: var(--space-3); display: flex; align-items: center; gap: var(--space-2-5); padding: var(--space-2); border-radius: var(--radius-lg); color: var(--color-media-text); background: var(--color-media-glass); -webkit-backdrop-filter: blur(var(--size-blur-glass)); backdrop-filter: blur(var(--size-blur-glass)); }
+.observation__subject > img { flex: none; width: var(--size-control-md); height: var(--size-control-md); border-radius: var(--radius-md); object-fit: cover; }
+.observation__subject > span { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.observation__subject b { font-size: var(--text-md); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.observation__subject small { font-size: var(--text-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.observation__more { flex: none; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.observation__body { display: flex; flex-direction: column; gap: var(--space-1-5); padding: var(--space-4) var(--space-4) var(--space-3); }
+.observation__head { display: flex; align-items: baseline; gap: var(--space-3); }
+.observation__title { flex: 1; min-width: 0; margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-snug); color: var(--color-text); }
+.observation__date { flex: none; font-size: var(--text-sm); color: var(--color-text-muted); }
+.observation .observation__tags { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.observation .observation__tags > li { margin: 0; }
+.observation__tags > li + li::before { content: "·"; margin-inline-end: var(--space-2); color: var(--color-text-muted); }
+.observation__text { display: -webkit-box; margin: var(--space-1) 0 0; font-size: var(--text-md); line-height: var(--leading-normal); color: var(--color-text-secondary); overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.observation__foot { display: flex; align-items: center; gap: var(--space-2); margin-top: auto; padding: var(--space-2) var(--space-3) var(--space-3) var(--space-4); border-top: var(--border-width) solid var(--color-border-subtle); }
+.observation__by { display: flex; align-items: center; gap: var(--space-2); flex: 1; min-width: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.observation__by > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.observations { display: flex; gap: var(--space-3); min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: var(--space-1) var(--space-1) var(--space-3); }
+.observations > .observation { flex: 0 0 min(var(--size-popover), 85%); scroll-snap-align: start; }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-head, .home-head__fold, .launcher--sheet .launcher__item, .action-group__item { transition: none; }
+}

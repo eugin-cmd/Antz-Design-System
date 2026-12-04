@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -19,6 +19,10 @@ function App() {
   const [weight, setWeight] = useState('');
   const [saving, setSaving] = useState(false);
   const [clicks, setClicks] = useState(0);
+  const [view, setView] = useState<'grid' | 'list'>('grid');
+  const [modQ, setModQ] = useState('');
+  const [actQ, setActQ] = useState('');
+  const [dockClicks, setDockClicks] = useState('');
   const states = Object.keys(WORKFLOW_STATES) as WorkflowState[];
   return (
     <>
@@ -157,6 +161,44 @@ function App() {
             <div className="pg-band" data-stat="glass"><div className="pg-row"><Stat surface="glass" value="29" label="Our collection" /></div>
               <StatGroup setting="panel" glass items={[{ value: '35', label: 'Species' }, { value: '9,044', label: 'Animals' }, { value: '15', label: 'Sections' }, { value: '104', label: 'Enclosures' }]} />
               <StatGroup setting="meters" items={[{ value: '2', label: 'medicines' }, { value: '5', label: 'total quantity' }]} /></div>
+          </div>
+        </section>
+
+        <section id="phone-home"><h2>Phone home</h2><p className="pg-lead">The launcher dock, module sheet, quick actions, folding header and observation card (DD-011). Dock pressed: <span data-testid="dock">{dockClicks}</span></p>
+          <div className="pg-panel">
+            <div className="pg-row" data-phone="dock" style={{ paddingTop: 56 }}><QuickDock chatCount={3} showTop onModules={() => setDockClicks('modules')} onQuickActions={() => setDockClicks('actions')} onChat={() => setDockClicks('chat')} onTop={() => setDockClicks('top')} style={{ position: 'relative', bottom: 'auto' }} /></div>
+            <div data-phone="launcher" style={{ maxWidth: 390 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}><SearchField label="Search modules" value={modQ} onChange={setModQ} />
+                <SegmentedControl label="Show as" role="buttons" value={view} onChange={setView} options={[{ value: 'grid', label: 'Grid' }, { value: 'list', label: 'List' }]} /></div>
+              <Launcher view={view} filter={modQ} modules={[
+                { label: 'Pharmacy', icon: 'medicine', tone: 'coral', href: '#phone-home' }, { label: 'Lab', icon: 'test-tube', tone: 'amber', href: '#phone-home' },
+                { label: 'Animals', icon: 'paw', tone: 'green', href: '#phone-home' }, { label: 'Housing', icon: 'home', tone: 'teal', href: '#phone-home' },
+                { label: 'Diet', icon: 'chef-hat', tone: 'sky', href: '#phone-home' }, { label: 'Audit', icon: 'clipboard', tone: 'violet', href: '#phone-home' },
+                { label: 'Help desk', icon: 'help', tone: 'navy', href: '#phone-home' }, { label: 'Announcements', icon: 'megaphone', tone: 'teal', href: '#phone-home' },
+                { label: 'Users', icon: 'users', tone: 'navy', href: '#phone-home' }]} /></div>
+            <div data-phone="actions" style={{ maxWidth: 390 }}>
+              <SearchField label="Search actions" value={actQ} onChange={setActQ} />
+              <ActionGroups headingAs="h5" filter={actQ} groups={[
+                { title: 'Lab', icon: 'test-tube', tone: 'amber', actions: [{ label: 'New lab request', href: '#phone-home' }, { label: 'Lab requests', href: '#phone-home' }, { label: 'Collect samples', href: '#phone-home' }, { label: 'Stored samples', href: '#phone-home' }] },
+                { title: 'Medical', icon: 'medicine', tone: 'coral', actions: [{ label: 'Animal medical record', href: '#phone-home' }, { label: 'Dispense medicine', href: '#phone-home' }, { label: 'Admit to hospital', href: '#phone-home' }] }]} /></div>
+            <div data-phone="head" style={{ maxWidth: 390 }}>
+              {[false, true].map((f) => <HomeHeader key={String(f)} folded={f} style={{ position: 'relative' }}
+                greeting={<div className="greeting"><span className="avatar avatar--lg" style={{ '--av-bg': 'var(--hue-amber-soft)', '--av-fg': 'var(--hue-amber-ink)' } as React.CSSProperties}>AR</span><span className="greeting__text"><small>Good afternoon,</small><b>Asha Rao</b></span>
+                  <span className="greeting__weather"><Icon name="sun" />27°<small>Sunny</small></span><IconButton icon="bell" label="Notifications" variant="ghost" /></div>}
+                account={<a className="avatar" href="#phone-home" aria-label="Your account" style={{ '--av-bg': 'var(--hue-amber-soft)', '--av-fg': 'var(--hue-amber-ink)' } as React.CSSProperties}>AR</a>}
+                search={<><label className="search"><Icon name="search" /><input type="search" placeholder="Search" aria-label={f ? 'Search, folded header' : 'Search'} /></label><IconButton icon="scan" label="Scan to find a record" variant="round" /></>} />)}</div>
+            <div className="observations" data-phone="observation" aria-label="Observation notes" style={{ maxWidth: 720 }}>
+              <Observation titleAs="h4" priority="critical" image={IMG + 'species/sloth-bear.webp'} imageAlt="Sloth bear in its night house"
+                subject={{ id: 'AAID 190317', name: 'Sloth bear', image: IMG + 'species/sloth-bear.webp', href: '#phone-home', more: 2 }}
+                title="Deep flank wound" date="03 Sep" dateTime="2026-09-03" tags={['Open wound', 'Bleeding']}
+                text="A 6cm cut on the left flank at the morning check, still bleeding lightly. Moved to the night house and called the duty vet. Needs cleaning and a suture before it goes back out."
+                author={{ name: 'Meera Kulkarni', initials: 'MK' }} likes={12} comments={4} />
+              <Observation titleAs="h4" priority="normal" image={IMG + 'species/chital.webp'} imageAlt="Chital grazing"
+                subject={{ id: 'AAID 169095', name: 'Chital', image: IMG + 'species/chital.webp', href: '#phone-home', more: 3 }}
+                title="Coat thinning on the shoulders" date="30 Aug" dateTime="2026-08-30" tags={['Grooming', 'Routine check']}
+                text="Slight thinning on four of the herd, most likely the seasonal moult. Skin is clean with no scratching. A photo each week will tell a moult from a problem."
+                author={{ name: 'Joel Bhatt', initials: 'JB' }} likes={5} comments={2} />
+            </div>
           </div>
         </section>
 

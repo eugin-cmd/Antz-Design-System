@@ -37,6 +37,11 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `Hero` | `specs/components/hero.md` (draft), RFC-003: eight settings |
 | `Stat`, `StatGroup` | `specs/components/stat.md` (draft), RFC-004 |
 | `Icon` | The system's UI icon set, drawn inline (no sprite) |
+| `QuickDock` | DD-011: the launcher dock on every phone home (Modules, Quick actions, Chat, Top) |
+| `Launcher` | DD-011: the module sheet, grid or list, for a dialog |
+| `ActionGroups` | DD-011: quick actions grouped by module, for a dialog |
+| `HomeHeader` | DD-011: the phone home header that folds its greeting on scroll |
+| `Observation` | DD-011: an observation note with photo, priority and reactions |
 
 ## Working on it
 

@@ -11,6 +11,8 @@
      Side sheets (1.2)            open/close work drawers and floating sheets
      Navigation drawer (1.2)      open/close from the hamburger, module tabs,
                                   Escape, focus return; the tone fades
+     Phone home (1.2)             folding header, back to top, module sheet
+                                  grid/list, filtering a sheet by search
    ========================================================================== */
 (function () {
   'use strict';
@@ -408,4 +410,55 @@
     var w = e.target; if (!w.classList || !w.classList.contains('table-wrap') || !w.querySelector('.table--pinned')) return;
     w.classList.toggle('is-scrolled', w.scrollLeft > 0);
   }, true);
+})();
+
+/* ── Phone home (1.2, DD-011) ───────────────────────────────────────────────
+   [data-home-head]        the header folds its greeting once the page scrolls
+   [data-to-top]           "Top" over the dock: shown after one screen, scrolls back up
+   [data-launcher-view]    grid or list in the module sheet (aria-controls = the .launcher)
+   input[data-filter="id"] hides [data-filter-item]s that don't match, and any
+                           [data-filter-group] left empty; shows [data-filter-empty]
+   The page scrolls the window, or the nearest scrolling box (a phone frame in the docs).
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  function scroller(el) {
+    for (var p = el.parentElement; p && p !== doc.body; p = p.parentElement) {
+      var o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return p;
+    }
+    return window;
+  }
+  function top(s) { return s === window ? window.scrollY : s.scrollTop; }
+  function height(s) { return s === window ? window.innerHeight : s.clientHeight; }
+  function update(s) {
+    var scope = s === window ? doc : s;
+    scope.querySelectorAll('[data-home-head]').forEach(function (h) { if (scroller(h) === s) h.classList.toggle('is-folded', top(s) > 24); });
+    scope.querySelectorAll('[data-to-top]').forEach(function (b) { if (scroller(b) === s) b.hidden = top(s) < height(s) * 0.8; });
+  }
+  doc.addEventListener('scroll', function (e) { update(e.target === doc ? window : e.target); }, true);
+  doc.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-to-top]');
+    if (t) {
+      var s = scroller(t), smooth = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      (s === window ? window : s).scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+      var head = (s === window ? doc : s).querySelector('[data-home-head] input, [data-home-head] a, [data-home-head] button'); if (head) head.focus({ preventScroll: true });
+      return;
+    }
+    var v = e.target.closest && e.target.closest('[data-launcher-view]');
+    if (v) {
+      var l = doc.getElementById(v.getAttribute('aria-controls')); if (!l) return;
+      l.classList.toggle('launcher--list', v.getAttribute('data-launcher-view') === 'list');
+      v.parentElement.querySelectorAll('[data-launcher-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === v)); });
+    }
+  });
+  doc.addEventListener('input', function (e) {
+    var i = e.target; if (!i.matches || !i.matches('input[data-filter]')) return;
+    var box = doc.getElementById(i.getAttribute('data-filter')); if (!box) return;
+    var q = i.value.trim().toLowerCase(), shown = 0;
+    box.querySelectorAll('[data-filter-item]').forEach(function (it) { var ok = !q || it.textContent.toLowerCase().indexOf(q) > -1; it.hidden = !ok; if (ok) shown++; });
+    box.querySelectorAll('[data-filter-group]').forEach(function (g) { g.hidden = !g.querySelector('[data-filter-item]:not([hidden])'); });
+    var empty = box.querySelector('[data-filter-empty]') || (box.parentElement && box.parentElement.querySelector('[data-filter-empty]')); if (empty) empty.hidden = shown > 0;
+  });
 })();

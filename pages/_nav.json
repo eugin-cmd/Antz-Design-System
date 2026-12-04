@@ -202,6 +202,11 @@
           "isNew": true
         },
         {
+          "href": "phone-home.html",
+          "title": "Phone home",
+          "isNew": true
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
