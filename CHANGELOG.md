@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Organ findings (DD-032)
+From the medical flow and necropsy prototypes:
+- **Organ findings** (`.organ-findings`, `.organ`): organ systems, then No abnormality or Abnormal in words per organ, templates.
+- Necropsy states (Incoming, Pending, Draft, Completed, Final report) and record tags documented.
+- React: `OrganFindings`, `Organ`.
+- Docs: Pattern components › Organ findings; Screens › Necropsy report.
+
 ### Passes and exchanges (DD-031)
 From VVMS lite and Animal exchanges:
 - **Scan result** (`.scan-result`): outcome as icon, word and ID; one action or Close.

@@ -128,6 +128,7 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `AccessPass` | DD-031: a credential with QR; `print` for the plain variant |
 | `Coverage`, `CoverageMark` | DD-031: documents against needs, a mark and a word per cell |
 | `FieldDef`, `FieldDefs` | DD-031: template builder rows |
+| `OrganFindings`, `Organ` | DD-032: organ systems and one finding per organ in words |
 
 ## Working on it
 

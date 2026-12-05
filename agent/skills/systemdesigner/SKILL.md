@@ -85,6 +85,9 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Organ findings (DD-032):** necropsy and examination findings are `.organ-findings` (systems as pressed chips, then one
+  `.organ` per organ with No abnormality / Abnormal as a radio group and a text finding; `.is-abnormal` adds a side mark);
+  necropsy is Incoming, Pending, Draft, Completed, Final report; record IDs are soft chips. `component organ-findings`.
 - **Passes and exchanges (DD-031):** a gate scan shows `.scan-result` (Valid / Entry denied / Pass expired with the ID, one
   action or Close, never a page tint); credentials are `.access-pass` (plain `--print`); documents against needs are `.cov`
   cells in a `.table--pinned` with `.coverage__legend`; template builders use `.field-def` rows. `component pass-parts`.

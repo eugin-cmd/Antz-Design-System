@@ -2588,6 +2588,20 @@
       "family": "domain-visitors",
       "status": "beta",
       "docs": "pages/pass-parts.html"
+    },
+    {
+      "block": "organ-findings",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/organ-findings.html"
+    },
+    {
+      "block": "organ",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/organ-findings.html"
     }
   ]
 }

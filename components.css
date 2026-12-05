@@ -3782,5 +3782,20 @@ a.reading-summary:hover { background: var(--color-surface-hover); }
 .field-def__toggle { display: inline-flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-xs); color: var(--color-text-secondary); white-space: nowrap; }
 .field-def__tools { display: flex; gap: var(--space-0-5); }
 .field-def.is-inactive .input { color: var(--color-text-muted); }
-.field-defs { container: field-defs / inline-size; display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.field-defs.field-defs { container: field-defs / inline-size; display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 @container field-defs (max-width: 680px) { .field-def { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; } .field-def > .input { grid-column: 2 / 4; } .field-def__tools { grid-column: 4; grid-row: 1; } .field-def > .select-wrap { grid-column: 2 / 4; } .field-def__toggle { grid-row: 3; grid-column: 2; } .field-def__toggle + .field-def__toggle { grid-column: 3; } }
+
+/* ── Organ findings (DD-032) ───────────────────────────────────────────────── */
+/* Organ systems, then one finding per organ in words; an abnormal row has a side mark as well as the word. */
+.organ-findings { display: flex; flex-direction: column; gap: var(--space-3); }
+.organ-findings__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.organ-findings__bar > .select-wrap { flex: 0 1 260px; min-width: 0; }
+.organ-findings__pick { display: flex; flex-direction: column; gap: var(--space-1-5); }
+.organ-findings__sum { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.organ-findings__list.organ-findings__list { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.organ { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.organ.is-abnormal { box-shadow: var(--shadow-xs), inset calc(var(--border-width) * 3) 0 0 var(--color-caution-solid); }
+.organ__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); }
+.organ__head b { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.organ__head span { font-size: var(--text-xs); color: var(--color-text-muted); }
+.organ .textarea { width: 100%; }

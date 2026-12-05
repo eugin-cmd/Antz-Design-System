@@ -46,4 +46,5 @@ export { DeviceCard, ThresholdAssessment, SplitBar, type DeviceCardProps, type T
 export { RadiologyReport, type RadiologyReportProps } from './Radiology';
 export { SessionCard, ReadingSummary, ReadingLog, type SessionCardProps, type ReadingSummaryProps, type Reading } from './AnimalLogs';
 export { ScanResult, AccessPass, Coverage, CoverageMark, FieldDef, FieldDefs, RESPONSE_TYPES, type ScanOutcome, type ScanResultProps, type AccessPassProps, type CoverageState, type CoverageRow, type FieldDefProps } from './Passes';
+export { OrganFindings, Organ, type OrganState, type OrganProps, type OrganFinding, type OrganFindingsProps } from './OrganFindings';
 export { cx } from './cx';
