@@ -20,8 +20,12 @@ test('on a wide screen the drawer ☰ collapses to the rail and expands again; t
   await expect(toggle).toBeVisible();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await expect(toggle).toHaveAttribute('aria-label', 'Expand navigation');
+  await expect.poll(async () => (await box(tab, '#site-nav')).width).toBeLessThan(120);
   const nav = await box(tab, '#site-nav');
-  expect(nav.width).toBeLessThan(120);
+  const btn = await toggle.boundingBox();
+  expect(Math.abs(btn.x + btn.width / 2 - (nav.x + nav.width / 2))).toBeLessThan(1); // the ☰ is centred in the rail
+  await toggle.focus(); await tab.keyboard.press('Tab');
+  await expect(tab.locator(':focus')).toHaveAttribute('role', 'tab'); // the folded page list takes no focus
   const main = await box(tab, '.doc');
   expect(main.x).toBeGreaterThan(nav.x + nav.width);
   expect((await box(tab, '.page-banner')).width).toBeGreaterThanOrEqual(before.width);
