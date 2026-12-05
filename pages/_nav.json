@@ -615,6 +615,18 @@
           "title": "Assessment history"
         },
         {
+          "href": "screen-gate-scan.html",
+          "title": "Gate scan"
+        },
+        {
+          "href": "screen-exchanges.html",
+          "title": "Animal exchanges"
+        },
+        {
+          "href": "screen-necropsy-report.html",
+          "title": "Necropsy report"
+        },
+        {
           "href": "screen-hospital-incoming.html",
           "title": "Hospital · incoming",
           "isNew": true

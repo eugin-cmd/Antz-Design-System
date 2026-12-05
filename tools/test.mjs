@@ -2,7 +2,7 @@
 /* Antz Design System · guardrail self-test
    Proves the gates work: the token build passes, the bad fixture trips every
    automated rule, and the good fixture passes. Run: node tools/test.mjs */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -133,7 +133,7 @@ ok(tc?.high?.bg === lightTokens['color-caution-bg'].$value && tc?.critical?.text
   const r = JSON.parse(node('tools/check.mjs', '--json').out);
   const screens = fs.readdirSync(path.join(ROOT, 'pages')).filter((n) => /^screen-.+\.html$/.test(n));
   const src = fs.readFileSync(path.join(ROOT, 'tools', 'check.mjs'), 'utf8');
-  const hasAll = r.files >= screens.length + 3 && /DEFAULT_TARGETS = \[[^\]]*'examples'/.test(src) && /screen-\.\+\\\.html/.test(src);
+  const hasAll = r.files >= screens.length + 3 && /defaultTargets = \(\) =>[\s\S]*?'examples'/.test(src) && /screen-\.\+\\\.html/.test(src);
   ok(hasAll && r.findings.length === 0 && node('tools/check.mjs').code === 0, `default check covers components, ${screens.length} screens and the example prototype, with 0 findings`);
 }
 // Component inventory: every block in components.css is listed once, with a valid level and status, and nothing listed is gone.
@@ -208,6 +208,18 @@ ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.
   const wf = path.join(ROOT, '.github', 'workflows', 'publish-react.yml');
   const wft = fs.existsSync(wf) ? fs.readFileSync(wf, 'utf8') : '';
   ok(/tags: \['v\*'\]/.test(wft) && /packages: write/.test(wft) && /secrets\.GITHUB_TOKEN/.test(wft) && /tools\/test\.mjs/.test(wft), 'TD-005: the publish workflow runs on release tags, with the gates first and only GitHub\'s own token');
+  // The agent runs tools/check.mjs from a cache holding only tools/, governance/ and dist/ (no pages/): it must still check named files.
+  {
+    const cache = fs.mkdtempSync(path.join(os.tmpdir(), 'antz-agent-cache-'));
+    for (const d of ['tools', 'governance', 'dist']) fs.cpSync(path.join(ROOT, d), path.join(cache, d), { recursive: true });
+    const fx = path.join(cache, 'fixture.css'); fs.writeFileSync(fx, '.x { color: #1E3A8A; }\n');
+    const r = spawnSync(process.execPath, [path.join(cache, 'tools', 'check.mjs'), fx], { encoding: 'utf8' });
+    ok(r.status === 1 && !/ENOENT/.test(r.stderr) && /1E3A8A/i.test(r.stdout), 'the agent can check named files from a cache with no pages/ (it finds the raw colour instead of crashing)');
+    fs.rmSync(cache, { recursive: true, force: true });
+  }
+  const navHrefs = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'pages', '_nav.json'), 'utf8')).groups.flatMap((g) => g.links.map((l) => l.href)));
+  const offNav = fs.readdirSync(path.join(ROOT, 'pages')).filter((f) => f.endsWith('.html') && !navHrefs.has(f));
+  ok(offNav.length === 0, `every docs page is in pages/_nav.json, so the sidebar and the agent's component list reach it${offNav.length ? ' (missing: ' + offNav.join(', ') + ')' : ''}`);
   const dev = fs.readFileSync(path.join(ROOT, 'pages', 'developers.html'), 'utf8');
   ok(dev.includes(`@eugin-cmd/antz-react@${VERSION}`), 'the Developers page installs the React package at the current version');
   const icons = fs.existsSync(path.join(ROOT, 'packages', 'react', 'src', 'icons.ts')) ? fs.readFileSync(path.join(ROOT, 'packages', 'react', 'src', 'icons.ts'), 'utf8') : '';

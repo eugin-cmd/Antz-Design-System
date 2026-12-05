@@ -28,8 +28,13 @@ const JSON_OUT = args.includes('--json');
 const targets = args.filter((a) => !a.startsWith('--'));
 // With no targets: the system's own CSS and JS, every reference screen (pages/screen-*.html) and the example prototype,
 // and the React components' source, so "the gate passes" also covers what the system ships (maturity assessment, 2 December 2026).
-const DEFAULT_TARGETS = ['components.css', 'components.js', 'examples', 'packages/react/src',
-  ...fs.readdirSync(path.join(ROOT, 'pages')).filter((n) => /^screen-.+\.html$/.test(n)).sort().map((n) => path.join('pages', n))];
+// Built only when no files are named, and without pages/ when it is absent: the agent runs this checker from a cache
+// that holds only tools/, governance/ and dist/ (an unconditional readdir crashed it from 1.2.0-beta.11 to beta.17).
+const defaultTargets = () => {
+  const pages = path.join(ROOT, 'pages');
+  const screens = fs.existsSync(pages) ? fs.readdirSync(pages).filter((n) => /^screen-.+\.html$/.test(n)).sort().map((n) => path.join('pages', n)) : [];
+  return ['components.css', 'components.js', 'examples', 'packages/react/src', ...screens].filter((t) => fs.existsSync(path.join(ROOT, t)));
+};
 
 const rules = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'governance/rules.json'), 'utf8')).rules.map((r) => [r.id, r]));
 const exceptions = JSON.parse(fs.readFileSync(path.join(ROOT, 'governance/exceptions.json'), 'utf8')).exceptions;
@@ -54,7 +59,7 @@ function walk(p, out) {
   else if (EXT.test(p) && !/(^|\/)tokens\.css$/.test(p) && !/\.min\./.test(p)) out.push(p);
   return out;
 }
-const files = (targets.length ? targets : DEFAULT_TARGETS.map((t) => path.join(ROOT, t))).flatMap((t) => walk(path.resolve(t), []));
+const files = (targets.length ? targets : defaultTargets().map((t) => path.join(ROOT, t))).flatMap((t) => walk(path.resolve(t), []));
 
 const findings = [];
 const add = (file, line, rule, msg, snippet) => findings.push({ file: path.relative(process.cwd(), file) || file, line, rule, severity: rules[rule]?.severity || 'error', msg, snippet: snippet.trim().slice(0, 140) });

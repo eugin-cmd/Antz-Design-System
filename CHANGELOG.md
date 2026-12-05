@@ -2,6 +2,12 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Fixes
+- **Agent `check` and `audit` work again from the team site.** Since 1.2.0-beta.11 the checker listed `pages/` on start-up, which the agent's download cache doesn't hold, so both commands crashed unless run inside a clone. The checker now builds its default list only when no files are named. A self-test runs it from a cache-shaped folder.
+- **Three screens were missing from the docs navigation** (Gate scan, Animal exchanges, Necropsy report), so the sidebar and the agent's component list didn't reach them. A self-test now fails if any docs page is left out.
+
 ## 1.2.0-beta.17 (5 December 2026)
 
 The big design intake: sixteen designer prototypes reviewed screen by screen and built in the Style 7 look, one way per job. **Medical**: the patient record (DD-017), hospital detail with monitoring and the dose time grid (DD-019), radiology reports (DD-029) and organ findings for necropsy (DD-032). **Animals**: species and taxonomy (DD-020), eggs and clutches (DD-021), the family tree (DD-018) and animal logs for training and assessments (DD-030). **Operations**: shared workflow parts such as the stage tracker, change diff, request lines, location picker, rating and slider (DD-022), incidents (DD-023), diet (DD-024), procurement (DD-025), the lab dashboard (DD-026), questionnaires and audits (DD-027), IoT devices (DD-028), and visitor passes with animal exchanges (DD-031). Also follow-ups (DD-015 amendment). 28 new screens, 16 new component pages and 94 new React exports.
