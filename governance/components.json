@@ -2532,6 +2532,20 @@
       "family": "domain-medical",
       "status": "beta",
       "docs": "pages/radiology-parts.html"
+    },
+    {
+      "block": "session-card",
+      "level": "domain",
+      "family": "domain-animal",
+      "status": "beta",
+      "docs": "pages/animal-logs.html"
+    },
+    {
+      "block": "reading-summary",
+      "level": "domain",
+      "family": "domain-animal",
+      "status": "beta",
+      "docs": "pages/animal-logs.html"
     }
   ]
 }

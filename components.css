@@ -3701,3 +3701,35 @@ a.iot-device:hover { background: var(--color-surface-hover); }
 .report__template { display: inline-flex; align-items: center; gap: var(--space-1); }
 .result-grid tbody th small + small { font-style: italic; }
 .result-grid .is-missing { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ── Animal logs (1.2, DD-030): training session card, reading summary, reading log, column chart average and ranges ── */
+/* Session card: one training session or log entry about an animal */
+.session-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); color: var(--color-text); text-decoration: none; background: var(--color-surface); box-shadow: var(--shadow-xs); }
+a.session-card:hover { background: var(--color-surface-hover); }
+.session-card__head { display: flex; flex-direction: column; gap: var(--space-0-5); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.session-card__head b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.session-card__animal { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.session-card__animal img { width: var(--size-control-md); height: var(--size-control-md); border-radius: var(--radius-sm); object-fit: cover; }
+.session-card__ratings { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.session-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-3); font-size: var(--text-xs); color: var(--color-text-muted); }
+/* Reading summary: one measured type: latest with change, when last taken, previous, average, lowest, highest */
+.reading-summary { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); color: var(--color-text); text-decoration: none; background: var(--color-surface); box-shadow: var(--shadow-xs); }
+a.reading-summary:hover { background: var(--color-surface-hover); }
+.reading-summary__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+.reading-summary__head b { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.reading-summary__latest { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-size: var(--text-sm); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.reading-summary__latest b { font-size: var(--text-2xl); font-weight: var(--weight-semibold); color: var(--color-text); }
+.reading-summary { container-type: inline-size; }
+.reading-summary .stat-group--panel b { font-size: var(--text-lg); }
+@container (max-width: 340px) { .reading-summary .stat-group--panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-2); } .reading-summary .stat-group--panel > div:nth-child(3) { border-inline-start: 0; } }
+/* Reading log: each entry with its date in the gutter, the reading, who and when, and a note that opens */
+.activity--log li { display: grid; grid-template-columns: calc(var(--size-control-lg) * 1.4) minmax(0, 1fr); gap: var(--space-3); }
+.activity--log li::before { display: none; }
+.activity__date { display: flex; flex-direction: column; align-items: center; font-size: var(--text-xs); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.activity__date b { font-size: var(--text-lg); color: var(--color-text); }
+.activity__entry { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-2-5) var(--space-3); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: inset 0 0 0 var(--border-width) var(--color-border-subtle); }
+.activity__entry details summary { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-accent-text); cursor: pointer; }
+/* Column chart: an average line over the columns, and low-to-high range columns */
+.colchart__avg { position: absolute; inset-inline: 0; bottom: calc(var(--v, 0) * 100%); border-top: calc(var(--border-width) * 2) dashed var(--color-text-secondary); pointer-events: none; }
+.colchart--range .colchart__plot i { bottom: calc(var(--lo, 0) * 100%); height: max(var(--space-0-5), calc((var(--hi, 0) - var(--lo, 0)) * 100%)); border-radius: var(--radius-xs); }
+.chart-legend i.is-avg { width: var(--space-4); height: 0; border-radius: 0; background: none; border-top: calc(var(--border-width) * 2) dashed var(--color-text-secondary); }

@@ -85,6 +85,9 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Animal logs (DD-030):** training sessions are `.session-card` (ratings with `.rating-show`, "Not rated" when empty),
+  grouped by `.day-divider`; one measured type is `.reading-summary` (change in words, neutral); its history is
+  `.activity--log`; charts add `.colchart__avg` and `.colchart--range`. `component animal-logs`.
 - **Radiology (DD-029):** measurements are the `.result-grid` with the view, the range source and "Not on file"; reports are
   `.report` (findings by region, numbered impression and recommendations, disclaimer), signed with `.attest`; multi-study
   requests use `.order-line`. `component radiology-parts`.

@@ -279,6 +279,10 @@
           "title": "Radiology"
         },
         {
+          "href": "animal-logs.html",
+          "title": "Animal logs"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -593,6 +597,14 @@
         {
           "href": "screen-radiology-report.html",
           "title": "CT report"
+        },
+        {
+          "href": "screen-training.html",
+          "title": "Training"
+        },
+        {
+          "href": "screen-animal-assessment.html",
+          "title": "Assessment history"
         },
         {
           "href": "screen-hospital-incoming.html",

@@ -121,6 +121,9 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `ThresholdAssessment` | DD-028: a value against its safe range, with an agreeing sentence |
 | `SplitBar` | DD-028: online and offline in one bar |
 | `RadiologyReport` | DD-029: findings by region, numbered impression and recommendations |
+| `SessionCard` | DD-030: a training session with ratings, or Not rated |
+| `ReadingSummary` | DD-030: latest reading with its change in words and the four figures |
+| `ReadingLog` | DD-030: readings with the date once and a note that opens |
 
 ## Working on it
 

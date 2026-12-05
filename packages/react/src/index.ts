@@ -44,4 +44,5 @@ export { AgeBuckets, ProgressChip, Wait, ResultFlagBadge, ResultGrid, ReportRow,
 export { Question, AnswerRules, ComplianceScore, scoreBand, ScheduleRow, Recurrence, PermMatrix, type Outcome, type QuestionProps, type AnswerRule, type PermRow } from './Questionnaire';
 export { DeviceCard, ThresholdAssessment, SplitBar, type DeviceCardProps, type ThresholdState, type ThresholdAssessmentProps } from './Iot';
 export { RadiologyReport, type RadiologyReportProps } from './Radiology';
+export { SessionCard, ReadingSummary, ReadingLog, type SessionCardProps, type ReadingSummaryProps, type Reading } from './AnimalLogs';
 export { cx } from './cx';

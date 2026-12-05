@@ -4,6 +4,15 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Animal logs (DD-030)
+From the training and assessments prototypes:
+- **Session card** (`.session-card`): ratings as stars with the number, or Not rated.
+- **Reading summary** (`.reading-summary`): latest with its change in words, previous, average, lowest, highest.
+- **Reading log** (`.activity--log`): the date once in the gutter, a note that opens.
+- **Average line** (`.colchart__avg`) and **range columns** (`.colchart--range`).
+- React: `SessionCard`, `ReadingSummary`, `ReadingLog`.
+- Docs: Pattern components › Animal logs; Screens › Training, Assessment history.
+
 ### Radiology (DD-029)
 From the hospital radiology flow:
 - **Report** (`.report`): findings by region, numbered impression and recommendations, disclaimer; edit and preview.
