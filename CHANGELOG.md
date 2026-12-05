@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.18 (5 December 2026)
+
+A fix release for the Design System Agent. Its `check` and `audit` commands crashed when run from the team site (every release from 1.2.0-beta.11 to beta.17), so product teams couldn't check or audit their code with it. Both work again. Three new screens are also back in the docs navigation and in the agent's component list.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.18`. CSS, themes and React: change `v1.2.0-beta.17` to `v1.2.0-beta.18` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.18 react`). No visual changes; 938 tokens.
 
 ### Fixes
 - **Agent `check` and `audit` work again from the team site.** Since 1.2.0-beta.11 the checker listed `pages/` on start-up, which the agent's download cache doesn't hold, so both commands crashed unless run inside a clone. The checker now builds its default list only when no files are named. A self-test runs it from a cache-shaped folder.
