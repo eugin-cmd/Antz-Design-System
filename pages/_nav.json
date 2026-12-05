@@ -275,6 +275,10 @@
           "title": "IoT devices"
         },
         {
+          "href": "radiology-parts.html",
+          "title": "Radiology"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -585,6 +589,10 @@
         {
           "href": "screen-iot-device.html",
           "title": "Device"
+        },
+        {
+          "href": "screen-radiology-report.html",
+          "title": "CT report"
         },
         {
           "href": "screen-hospital-incoming.html",

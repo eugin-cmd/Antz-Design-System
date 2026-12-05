@@ -2525,6 +2525,13 @@
       "family": "domain-iot",
       "status": "beta",
       "docs": "pages/iot-parts.html"
+    },
+    {
+      "block": "report",
+      "level": "domain",
+      "family": "domain-medical",
+      "status": "beta",
+      "docs": "pages/radiology-parts.html"
     }
   ]
 }

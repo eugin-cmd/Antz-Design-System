@@ -3058,7 +3058,7 @@ svg.vital__trend { width: 100%; overflow: visible; }
 .monitor .empty { padding: var(--space-4) var(--space-2); }
 
 /* Time grid: a day of readings or doses by time; the first column stays put */
-.time-grid { contain: inline-size; overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.time-grid { position: relative; contain: inline-size; overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
 .time-grid table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .time-grid th, .time-grid td { padding: var(--space-2) var(--space-2-5); text-align: center; white-space: nowrap; border-bottom: var(--border-width) solid var(--color-border-subtle); }
 .time-grid thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-secondary); background: var(--color-surface-sunken); }
@@ -3162,7 +3162,7 @@ a.egg-card:hover { background: var(--color-surface-hover); }
 .egg-card__ids { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
 
 /* Count grid: how many eggs per condition and warmth; the total feeds the button */
-.count-grid { contain: inline-size; overflow-x: auto; }
+.count-grid { position: relative; contain: inline-size; overflow-x: auto; }
 .count-grid table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .count-grid th, .count-grid td { padding: var(--space-1-5) var(--space-2); text-align: center; }
 .count-grid thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-secondary); }
@@ -3443,7 +3443,7 @@ a.egg-card:hover { background: var(--color-surface-hover); }
   .feed-band td.feed-band__amount { grid-column: 1 / -1; }
 }
 /* Ration table: what each animal gets, by feeding time, with columns per band (age, weight or sex) */
-.ration { contain: inline-size; overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.ration { position: relative; contain: inline-size; overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
 .ration table { min-width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .ration th, .ration td { padding: var(--space-2) var(--space-3); text-align: end; white-space: nowrap; border-bottom: var(--border-width) solid var(--color-border-subtle); }
 .ration thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-secondary); background: var(--color-surface-sunken); }
@@ -3481,7 +3481,7 @@ a.egg-card:hover { background: var(--color-surface-hover); }
 .money > small { font-size: var(--text-xs); color: var(--color-text-muted); }
 .money--minus > b { color: var(--color-text); }
 /* Bill lines: items with quantity, rate, tax and amount; totals in the foot */
-.bill-lines { contain: inline-size; overflow-x: auto; }
+.bill-lines { position: relative; contain: inline-size; overflow-x: auto; }
 .bill-lines table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .bill-lines th, .bill-lines td { padding: var(--space-2) var(--space-3); border-bottom: var(--border-width) solid var(--color-border-subtle); }
 .bill-lines thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); text-align: end; color: var(--color-text-secondary); }
@@ -3575,7 +3575,7 @@ a.egg-card:hover { background: var(--color-surface-hover); }
 .progress-chip b { font-size: var(--text-sm); color: var(--color-text); }
 .progress-chip .meter { color: var(--color-accent-indicator); }
 /* Result grid: entering results on desktop; value, unit, range, flag in words, method, authorisation */
-.result-grid { contain: inline-size; overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.result-grid { position: relative; contain: inline-size; overflow-x: auto; border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
 .result-grid table { min-width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .result-grid th, .result-grid td { padding: var(--space-2) var(--space-3); text-align: start; border-bottom: var(--border-width) solid var(--color-border-subtle); vertical-align: middle; }
 .result-grid thead th { font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-secondary); background: var(--color-surface-sunken); }
@@ -3686,3 +3686,18 @@ a.iot-device:hover { background: var(--color-surface-hover); }
 .split-bar__bar { display: flex; height: var(--space-1-5); border-radius: var(--radius-full); overflow: hidden; background: var(--color-border-subtle); }
 .split-bar__bar > i { width: var(--share, 0%); background: var(--color-state-completed-solid); }
 .split-bar__bar > i + i { background: var(--color-state-overdue-solid); }
+
+/* ── Radiology (1.2, DD-029): structured report; measurement entry uses the result grid ─────────── */
+/* Report: findings by region, numbered impression and recommendations, comparison, limitations, a disclaimer */
+.report { display: flex; flex-direction: column; gap: var(--space-3); }
+.report__findings.report__findings { display: grid; grid-template-columns: minmax(calc(var(--size-popover) * 0.4), max-content) minmax(0, 1fr); gap: var(--space-2) var(--space-4); margin: 0; }
+.report__findings dt { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.report__findings dd { margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary); }
+.report__findings dd .textarea { width: 100%; }
+@container shell (max-width: 599.98px) { .report__findings.report__findings { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); } .report__findings dd { margin-bottom: var(--space-2); } }
+.report__list.report__list { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; padding-inline-start: var(--space-5); font-size: var(--text-sm); }
+.report__list li { max-width: none; margin: 0; }
+.report__disclaimer { margin: 0; padding-top: var(--space-2); border-top: var(--border-width) solid var(--color-border-subtle); font-size: var(--text-xs); color: var(--color-text-muted); }
+.report__template { display: inline-flex; align-items: center; gap: var(--space-1); }
+.result-grid tbody th small + small { font-style: italic; }
+.result-grid .is-missing { font-size: var(--text-xs); color: var(--color-text-muted); }

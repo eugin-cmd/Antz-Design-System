@@ -120,6 +120,7 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `DeviceCard` | DD-028: a device; connection and mapping apart |
 | `ThresholdAssessment` | DD-028: a value against its safe range, with an agreeing sentence |
 | `SplitBar` | DD-028: online and offline in one bar |
+| `RadiologyReport` | DD-029: findings by region, numbered impression and recommendations |
 
 ## Working on it
 

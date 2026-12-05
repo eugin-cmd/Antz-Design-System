@@ -4,6 +4,14 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Radiology (DD-029)
+From the hospital radiology flow:
+- **Report** (`.report`): findings by region, numbered impression and recommendations, disclaimer; edit and preview.
+- Measurement entry on the result grid with views, range sources and "Not on file".
+- Fix: scrolling tables keep their hidden labels inside, so they never widen a phone.
+- React: `RadiologyReport`.
+- Docs: Pattern components › Radiology; Screens › CT report.
+
 ### IoT devices (DD-028)
 From the IoT device management prototype:
 - **Device card** (`.iot-device`): connection and mapping as separate tags; battery and signal with numbers.
