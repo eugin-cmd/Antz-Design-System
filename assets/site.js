@@ -31,22 +31,29 @@
     // Focus the search only when the search button opened the menu: focusing a field on phones pans the page
     if (open) { var target = focusSearch ? $('.nav-search input') : $('#site-nav [aria-selected="true"]'); if (target) setTimeout(function () { target.focus({ preventScroll: true }); }, 60); }
   }
-  // Hamburger: opens the menu drawer below 1024px; on wider screens it retracts or restores the sidebar.
+  // Hamburger: below 1024px the top-bar ☰ opens the menu drawer and the drawer's ☰ closes it. On wider screens the
+  // drawer's ☰ folds the page list away and leaves the rail (☰ and section icons) in place; a section icon opens it again.
   // The sidebar always loads open (it slides in on every page).
   var wide = window.matchMedia('(min-width: 1024px)');
   try { localStorage.removeItem('antz-ds-nav'); } catch (e) {}
-  $$('[data-nav-toggle]').forEach(function (b) {
-    if (wide.matches) b.setAttribute('aria-expanded', String(!body.classList.contains('nav-collapsed')));
-    b.addEventListener('click', function () {
-      if (!wide.matches) { setNav(!body.classList.contains('nav-open')); return; }
-      var navEl = document.getElementById('site-nav'), c = !body.classList.contains('nav-collapsed');
-      $$('[data-nav-toggle]').forEach(function (x) { x.setAttribute('aria-expanded', String(!c)); });
-      if (c && navEl) {
-        navEl.classList.add('is-leaving');
-        var d = parseFloat(getComputedStyle(navEl).animationDuration) || 0;
-        setTimeout(function () { navEl.classList.remove('is-leaving'); body.classList.add('nav-collapsed'); }, d * 1000);
-      } else body.classList.toggle('nav-collapsed', c);
+  function syncToggles() {
+    var expanded = wide.matches ? !body.classList.contains('nav-collapsed') : body.classList.contains('nav-open');
+    $$('[data-nav-toggle]').forEach(function (x) {
+      x.setAttribute('aria-expanded', String(expanded));
+      if (x.closest('#site-nav')) x.setAttribute('aria-label', wide.matches ? (expanded ? 'Collapse navigation' : 'Expand navigation') : 'Close navigation');
     });
+  }
+  function setCollapsed(c) { body.classList.toggle('nav-collapsed', c); syncToggles(); }
+  syncToggles();
+  if (wide.addEventListener) wide.addEventListener('change', syncToggles);
+  $$('[data-nav-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!wide.matches) { setNav(!body.classList.contains('nav-open')); syncToggles(); return; }
+      setCollapsed(!body.classList.contains('nav-collapsed'));
+    });
+  });
+  $$('#site-nav .navdrawer__tab').forEach(function (t) {
+    t.addEventListener('click', function () { if (wide.matches && body.classList.contains('nav-collapsed')) setCollapsed(false); });
   });
   $$('[data-nav-search]').forEach(function (b) { b.addEventListener('click', function () { setNav(true, true); }); });
   var scrim = $('.site-scrim'); if (scrim) scrim.addEventListener('click', function () { setNav(false); });

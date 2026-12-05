@@ -440,7 +440,6 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .site-top .icon-btn { color: var(--color-text-secondary); }
 .site-top .icon-btn:hover { color: var(--color-text); background: var(--color-surface-hover); }
 .site-top :focus-visible { outline-color: var(--color-focus); }
-.site-menu-btn { display: inline-grid !important; }
 .site-brand { gap: var(--space-3); margin-inline-start: var(--space-1); }
 .site-logo { height: calc(var(--site-top-h) - var(--space-8)); padding: 0; border-radius: 0; background: none; box-shadow: none; }
 .site-divider { align-self: center; flex: none; width: var(--border-width); height: calc(var(--site-top-h) - var(--space-10)); background: var(--color-accent-indicator); }
@@ -462,11 +461,6 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .site-top .brand-pick select:hover { background: var(--color-surface-hover); }
 .site-top .brand-pick::after { color: var(--color-text-secondary); }
 .site-top .brand-pick select:focus-visible { outline-color: var(--color-focus); }
-/* Desktop: the hamburger collapses the sidebar */
-@media (min-width: 1024px) {
-  .nav-collapsed .site { grid-template-columns: minmax(0, 1fr); }
-  .nav-collapsed .site-nav { display: none; }
-}
 @media (max-width: 899px) { .site-brand__name { font-size: var(--text-lg); } }
 @media (max-width: 760px) { .site-brand__name, .site-divider, .site-home-btn { display: none; } }
 @media (max-width: 599px) { .site-brand small { display: none; } }
@@ -518,10 +512,11 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .navdrawer--site .navdrawer__foot small a { color: inherit; }
 .navdrawer--site .nav-results__list { display: flex; flex-direction: column; gap: var(--space-0-5); }
 .navdrawer--site .nav-results__list small { margin-inline-start: auto; font-size: var(--text-2xs); color: var(--color-text-muted); }
-/* Desktop: retract and restore (site.js adds .is-leaving, then .nav-collapsed) */
+/* Desktop: collapse to the rail (site.js toggles .nav-collapsed); the ☰ and section icons stay, the page list folds away */
 @media (min-width: 1024px) {
-  .nav-collapsed .site { grid-template-columns: minmax(0, 1fr); }
-  .nav-collapsed .site-nav { display: none; }
+  .nav-collapsed { --site-nav-w: calc(var(--size-rail) + var(--space-4)); --site-nav-bleed: calc(var(--size-rail) + var(--space-4)); }
+  .nav-collapsed .site-nav.navdrawer--site { width: var(--size-rail); }
+  .nav-collapsed .site-nav .navdrawer__panel { display: none; }
 }
 /* Below 1024px: a floating overlay opened by the hamburger */
 @media (max-width: 1023px) {
@@ -532,7 +527,6 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 /* Banners run full width behind the floating sidebar; their text starts where the panel ends, plus the page padding */
 @media (min-width: 1024px) {
   :root { --site-nav-bleed: var(--site-nav-w); }
-  .nav-collapsed { --site-nav-bleed: 0px; }
   .site-hero, .page-banner, .page-tabs { margin-inline-start: calc(-1 * var(--site-nav-bleed)); padding-inline-start: calc(var(--site-nav-bleed) + var(--page-pad)); }
   .site-nav.navdrawer--site { margin-block-start: var(--space-4); }
 }

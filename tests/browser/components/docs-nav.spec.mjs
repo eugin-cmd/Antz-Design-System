@@ -1,21 +1,43 @@
-// Docs site: the menu drawer has its own ☰ to hide it; the top-bar ☰ brings it back. Both report the same state.
+// Docs site: the menu drawer's ☰ collapses it to the rail (☰ and section icons stay visible) and expands it again;
+// a section icon also expands it. On phones the top-bar ☰ opens the drawer and the drawer's ☰ closes it.
 import { test, expect } from '@playwright/test';
 import { page } from '../helpers.mjs';
 
 const PAGE = page('pages/buttons.html');
-const shown = (tab) => tab.evaluate(() => { const n = document.getElementById('site-nav'); const r = n.getBoundingClientRect(); return getComputedStyle(n).display !== 'none' && r.width > 0; });
+const box = (tab, sel) => tab.locator(sel).first().boundingBox();
 
-test('on a wide screen the drawer ☰ hides the drawer and the top-bar ☰ restores it', async ({ page: tab }) => {
+test('on a wide screen the drawer ☰ collapses to the rail and expands again; the page widens', async ({ page: tab }) => {
   await tab.setViewportSize({ width: 1440, height: 900 });
   await tab.goto(PAGE);
-  await expect.poll(() => shown(tab)).toBe(true);
-  await tab.getByRole('button', { name: 'Hide navigation' }).click();
-  await expect.poll(() => shown(tab)).toBe(false);
-  await expect(tab.locator('.site-menu-btn')).toHaveAttribute('aria-expanded', 'false');
-  await tab.locator('.site-menu-btn').click();
-  await expect.poll(() => shown(tab)).toBe(true);
-  await expect(tab.locator('[data-nav-toggle]')).toHaveCount(2);
-  for (const b of await tab.locator('[data-nav-toggle]').all()) await expect(b).toHaveAttribute('aria-expanded', 'true');
+  const toggle = tab.locator('#site-nav [data-nav-toggle]');
+  await expect(tab.locator('.site-menu-btn')).toBeHidden();
+  await expect(toggle).toHaveAttribute('aria-label', 'Collapse navigation');
+  await expect(tab.locator('#site-nav .navdrawer__panel')).toBeVisible();
+  const before = await box(tab, '.page-banner');
+  await toggle.click();
+  await expect(tab.locator('#site-nav .navdrawer__panel')).toBeHidden();
+  await expect(tab.locator('#site-nav .navdrawer__tab').first()).toBeVisible();
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toHaveAttribute('aria-label', 'Expand navigation');
+  const nav = await box(tab, '#site-nav');
+  expect(nav.width).toBeLessThan(120);
+  const main = await box(tab, '.doc');
+  expect(main.x).toBeGreaterThan(nav.x + nav.width);
+  expect((await box(tab, '.page-banner')).width).toBeGreaterThanOrEqual(before.width);
+  await toggle.click();
+  await expect(tab.locator('#site-nav .navdrawer__panel')).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+});
+
+test('a section icon expands the collapsed drawer on that section', async ({ page: tab }) => {
+  await tab.setViewportSize({ width: 1440, height: 900 });
+  await tab.goto(PAGE);
+  await tab.locator('#site-nav [data-nav-toggle]').click();
+  await expect(tab.locator('#site-nav .navdrawer__panel')).toBeHidden();
+  await tab.getByRole('tab', { name: 'Foundations' }).click();
+  await expect(tab.locator('#site-nav .navdrawer__panel')).toBeVisible();
+  await expect(tab.getByRole('tab', { name: 'Foundations' })).toHaveAttribute('aria-selected', 'true');
 });
 
 test('on a phone the top-bar ☰ opens the drawer and the drawer ☰ closes it', async ({ page: tab }) => {
@@ -24,6 +46,6 @@ test('on a phone the top-bar ☰ opens the drawer and the drawer ☰ closes it',
   await expect(tab.locator('body')).not.toHaveClass(/nav-open/);
   await tab.locator('.site-menu-btn').click();
   await expect(tab.locator('body')).toHaveClass(/nav-open/);
-  await tab.getByRole('button', { name: 'Hide navigation' }).click();
+  await tab.getByRole('button', { name: 'Close navigation' }).click();
   await expect(tab.locator('body')).not.toHaveClass(/nav-open/);
 });
