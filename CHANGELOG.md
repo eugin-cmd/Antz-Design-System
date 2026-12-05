@@ -2,6 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Fixes
+- **Docs pages always link the current CSS.** `tools/docs.mjs` rewrote the theme tester's screen file after hashing the assets, so pages carried the previous hash until docs ran again (after the beta.17 and beta.18 releases, until the After commit). A self-test checks every page's hash.
+
 ## 1.2.0-beta.18 (5 December 2026)
 
 A fix release for the Design System Agent. Its `check` and `audit` commands crashed when run from the team site (every release from 1.2.0-beta.11 to beta.17), so product teams couldn't check or audit their code with it. Both work again. Three new screens are also back in the docs navigation and in the agent's component list.

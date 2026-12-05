@@ -6,6 +6,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const node = (...a) => { try { return { code: 0, out: execFileSync('node', a, { cwd: ROOT, stdio: 'pipe' }).toString() }; } catch (e) { return { code: e.status, out: e.stdout.toString() + e.stderr.toString() }; } };
@@ -216,6 +217,12 @@ ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.
     const r = spawnSync(process.execPath, [path.join(cache, 'tools', 'check.mjs'), fx], { encoding: 'utf8' });
     ok(r.status === 1 && !/ENOENT/.test(r.stderr) && /1E3A8A/i.test(r.stdout), 'the agent can check named files from a cache with no pages/ (it finds the raw colour instead of crashing)');
     fs.rmSync(cache, { recursive: true, force: true });
+  }
+  {
+    const assetV = crypto.createHash('sha256').update(['tokens.css', 'components.css', 'components.js', 'assets/site.css', 'assets/site.js', 'assets/screens.js']
+      .map((f) => { try { return fs.readFileSync(path.join(ROOT, f)); } catch { return ''; } }).join('')).digest('hex').slice(0, 10);
+    const stale = fs.readdirSync(path.join(ROOT, 'pages')).filter((f) => f.endsWith('.html') && !fs.readFileSync(path.join(ROOT, 'pages', f), 'utf8').includes(`components.css?v=${assetV}`));
+    ok(stale.length === 0, `every docs page links the current assets (?v=${assetV}), so browsers fetch new CSS after a deploy${stale.length ? ' (stale: ' + stale.length + ' pages; run node tools/docs.mjs)' : ''}`);
   }
   const navHrefs = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'pages', '_nav.json'), 'utf8')).groups.flatMap((g) => g.links.map((l) => l.href)));
   const offNav = fs.readdirSync(path.join(ROOT, 'pages')).filter((f) => f.endsWith('.html') && !navHrefs.has(f));
