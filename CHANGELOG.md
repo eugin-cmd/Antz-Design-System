@@ -5,6 +5,7 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 ## Unreleased
 
 ### Fixes
+- **Docs: the menu drawer has its own ☰** at the top of its rail, like the floating navigation drawer: it hides the drawer on wide screens and closes it on phones. The top-bar ☰ brings it back, and both buttons report the same state to screen readers.
 - **Docs pages always link the current CSS.** `tools/docs.mjs` rewrote the theme tester's screen file after hashing the assets, so pages carried the previous hash until docs ran again (after the beta.17 and beta.18 releases, until the After commit). A self-test checks every page's hash.
 
 ## 1.2.0-beta.18 (5 December 2026)

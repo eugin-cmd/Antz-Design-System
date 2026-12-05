@@ -40,7 +40,7 @@
     b.addEventListener('click', function () {
       if (!wide.matches) { setNav(!body.classList.contains('nav-open')); return; }
       var navEl = document.getElementById('site-nav'), c = !body.classList.contains('nav-collapsed');
-      b.setAttribute('aria-expanded', String(!c));
+      $$('[data-nav-toggle]').forEach(function (x) { x.setAttribute('aria-expanded', String(!c)); });
       if (c && navEl) {
         navEl.classList.add('is-leaving');
         var d = parseFloat(getComputedStyle(navEl).animationDuration) || 0;

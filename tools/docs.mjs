@@ -107,7 +107,7 @@ function nav(pre, current) {
     return m + '</div>';
   }).join('');
   return `<nav class="site-nav navdrawer navdrawer--floating navdrawer--site" id="site-nav" aria-label="Documentation" data-tone="${TONES[sel % TONES.length]}" data-navdrawer-static>`
-    + `<div class="navdrawer__rail"><div class="navdrawer__tabs" role="tablist" aria-orientation="vertical" aria-label="Sections">${tabs}</div></div>`
+    + `<div class="navdrawer__rail"><div class="navdrawer__top"><button class="icon-btn" type="button" aria-label="Hide navigation" aria-controls="site-nav" aria-expanded="true" data-nav-toggle><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button></div><div class="navdrawer__tabs" role="tablist" aria-orientation="vertical" aria-label="Sections">${tabs}</div></div>`
     + `<div class="navdrawer__panel"><div class="navdrawer__head"><label class="search nav-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Search pages" aria-label="Search pages"></label></div>`
     + menus + `<div class="navdrawer__menu nav-results" hidden><p class="navdrawer__group">Results</p><div class="nav-results__list"></div><p class="nav-empty t-caption" hidden>No page matches.</p></div>`
     + `<footer class="navdrawer__foot"><div class="navdrawer__user"><div><b>Antz Design System</b><small>v${VERSION} · <a href="${pre}pages/versions.html">Versions</a></small></div><a class="icon-btn icon-btn--ghost" href="${pre}tester.html" aria-label="Theme tester"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></a></div></footer></div></nav>`;
