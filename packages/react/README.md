@@ -124,6 +124,10 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `SessionCard` | DD-030: a training session with ratings, or Not rated |
 | `ReadingSummary` | DD-030: latest reading with its change in words and the four figures |
 | `ReadingLog` | DD-030: readings with the date once and a note that opens |
+| `ScanResult` | DD-031: the outcome after a gate scan, one action or Close |
+| `AccessPass` | DD-031: a credential with QR; `print` for the plain variant |
+| `Coverage`, `CoverageMark` | DD-031: documents against needs, a mark and a word per cell |
+| `FieldDef`, `FieldDefs` | DD-031: template builder rows |
 
 ## Working on it
 

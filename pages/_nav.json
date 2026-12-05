@@ -283,6 +283,10 @@
           "title": "Animal logs"
         },
         {
+          "href": "pass-parts.html",
+          "title": "Passes and exchanges"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true

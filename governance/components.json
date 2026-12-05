@@ -2546,6 +2546,48 @@
       "family": "domain-animal",
       "status": "beta",
       "docs": "pages/animal-logs.html"
+    },
+    {
+      "block": "scan-result",
+      "level": "domain",
+      "family": "domain-visitors",
+      "status": "beta",
+      "docs": "pages/pass-parts.html"
+    },
+    {
+      "block": "access-pass",
+      "level": "domain",
+      "family": "domain-visitors",
+      "status": "beta",
+      "docs": "pages/pass-parts.html"
+    },
+    {
+      "block": "cov",
+      "level": "domain",
+      "family": "domain-visitors",
+      "status": "beta",
+      "docs": "pages/pass-parts.html"
+    },
+    {
+      "block": "coverage",
+      "level": "domain",
+      "family": "domain-visitors",
+      "status": "beta",
+      "docs": "pages/pass-parts.html"
+    },
+    {
+      "block": "field-def",
+      "level": "domain",
+      "family": "domain-visitors",
+      "status": "beta",
+      "docs": "pages/pass-parts.html"
+    },
+    {
+      "block": "field-defs",
+      "level": "domain",
+      "family": "domain-visitors",
+      "status": "beta",
+      "docs": "pages/pass-parts.html"
     }
   ]
 }

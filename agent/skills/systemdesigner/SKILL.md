@@ -85,6 +85,9 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Passes and exchanges (DD-031):** a gate scan shows `.scan-result` (Valid / Entry denied / Pass expired with the ID, one
+  action or Close, never a page tint); credentials are `.access-pass` (plain `--print`); documents against needs are `.cov`
+  cells in a `.table--pinned` with `.coverage__legend`; template builders use `.field-def` rows. `component pass-parts`.
 - **Animal logs (DD-030):** training sessions are `.session-card` (ratings with `.rating-show`, "Not rated" when empty),
   grouped by `.day-divider`; one measured type is `.reading-summary` (change in words, neutral); its history is
   `.activity--log`; charts add `.colchart__avg` and `.colchart--range`. `component animal-logs`.

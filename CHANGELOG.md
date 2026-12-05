@@ -4,6 +4,15 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Passes and exchanges (DD-031)
+From VVMS lite and Animal exchanges:
+- **Scan result** (`.scan-result`): outcome as icon, word and ID; one action or Close.
+- **Access pass** (`.access-pass`, `.access-pass--print`): QR, validity, host and ID; Download and Share.
+- **Document coverage** (`.cov`, `.coverage__legend`): a mark and a word per cell; explained gaps apart.
+- **Field definition** (`.field-def`): one template builder row, stacking when narrow.
+- React: `ScanResult`, `AccessPass`, `Coverage`, `CoverageMark`, `FieldDef`, `FieldDefs`.
+- Docs: Pattern components › Passes and exchanges; Screens › Gate scan, Animal exchanges.
+
 ### Animal logs (DD-030)
 From the training and assessments prototypes:
 - **Session card** (`.session-card`): ratings as stars with the number, or Not rated.
