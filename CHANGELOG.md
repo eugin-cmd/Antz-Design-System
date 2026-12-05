@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### IoT devices (DD-028)
+From the IoT device management prototype:
+- **Device card** (`.iot-device`): connection and mapping as separate tags; battery and signal with numbers.
+- **Offline sensor card** (`.monitor--offline`, `.monitor__uses`), **threshold assessment** (`.result--assessment`, a sentence that agrees with the badge), **split bar** (`.split-bar`).
+- React: `DeviceCard`, `ThresholdAssessment`, `SplitBar`; `MonitorCard` takes `offline` and `uses`.
+- Docs: Pattern components › IoT devices; Screens › Devices, Device.
+
 ### Questionnaires (DD-027)
 From the GRC audit prototype:
 - **Question** with outcomes OK, Flag, Fix in words (`.question`), **inline fix** (`.question__fix`), **answer rules** (`.answer-rules`).

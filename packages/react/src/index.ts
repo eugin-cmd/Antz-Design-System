@@ -42,4 +42,5 @@ export { FeedBand, RationTable, Nutrition, ScopeLadder, type FeedItem, type Feed
 export { formatINR, Money, BillLines, AmountStack, Match, Ageing, VendorPick, QuoteGrid, type BillLine, type AmountRow, type Vendor, type QuoteRow } from './Procurement';
 export { AgeBuckets, ProgressChip, Wait, ResultFlagBadge, ResultGrid, ReportRow, type AgeBucket, type FlagKind, type ResultRow } from './LabDashboard';
 export { Question, AnswerRules, ComplianceScore, scoreBand, ScheduleRow, Recurrence, PermMatrix, type Outcome, type QuestionProps, type AnswerRule, type PermRow } from './Questionnaire';
+export { DeviceCard, ThresholdAssessment, SplitBar, type DeviceCardProps, type ThresholdState, type ThresholdAssessmentProps } from './Iot';
 export { cx } from './cx';

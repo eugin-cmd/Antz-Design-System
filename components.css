@@ -3659,3 +3659,30 @@ a.egg-card:hover { background: var(--color-surface-hover); }
   .perm-matrix tbody th { grid-column: 1 / -1; }
   .perm-matrix td[data-label]::before { content: attr(data-label); display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
 }
+
+/* ── IoT devices (1.2, DD-028): device card, offline sensor card, threshold assessment, split bar ─────────── */
+/* Device card: connection in words with the live dot, mapping as its own tag, battery and signal as icon and number */
+.iot-device { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--space-1) var(--space-3); padding: var(--space-3); border-radius: var(--radius-lg); color: var(--color-text); text-decoration: none; background: var(--color-surface); box-shadow: var(--shadow-xs); }
+a.iot-device:hover { background: var(--color-surface-hover); }
+.iot-device > .tile-icon { grid-row: span 2; }
+.iot-device__name { display: flex; flex-direction: column; min-width: 0; font-size: var(--text-xs); color: var(--color-text-secondary); }
+.iot-device__name b { font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--color-text); }
+.iot-device__tags { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.iot-device__meter { display: inline-flex; align-items: center; gap: var(--space-1); }
+.iot-device__meter .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-text-muted); }
+.iot-device--offline .iot-device__name b { color: var(--color-text-secondary); }
+/* Sensor card offline: the last value greyed, the gap in words */
+.monitor--offline .monitor__value { color: var(--color-text-muted); }
+.monitor--offline .monitor__chart, .monitor--offline .monitor__axis { display: none; }
+.monitor__uses { font-size: var(--text-xs); color: var(--color-text-muted); }
+/* Threshold assessment: the value against its safe range, with a sentence that agrees with the badge */
+.result--assessment { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface); box-shadow: var(--shadow-xs); }
+.result__sentence { grid-column: 1 / -1; margin: 0; font-size: var(--text-xs); color: var(--color-text-secondary); }
+.result--high .result__sentence, .result--low .result__sentence { color: var(--color-danger-text); }
+.result__device { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.result__device .icon { width: var(--size-icon-xs); height: var(--size-icon-xs); color: var(--color-text-muted); }
+/* Split bar: two counts in one bar, said in words beneath */
+.split-bar { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-xs); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.split-bar__bar { display: flex; height: var(--space-1-5); border-radius: var(--radius-full); overflow: hidden; background: var(--color-border-subtle); }
+.split-bar__bar > i { width: var(--share, 0%); background: var(--color-state-completed-solid); }
+.split-bar__bar > i + i { background: var(--color-state-overdue-solid); }

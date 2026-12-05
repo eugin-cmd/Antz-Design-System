@@ -117,6 +117,9 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `ComplianceScore`, `scoreBand` | DD-027: the score ring and its band in words |
 | `ScheduleRow`, `Recurrence` | DD-027: scheduled audits; repeats said in a sentence |
 | `PermMatrix` | DD-027: departments by View, Do and Build |
+| `DeviceCard` | DD-028: a device; connection and mapping apart |
+| `ThresholdAssessment` | DD-028: a value against its safe range, with an agreeing sentence |
+| `SplitBar` | DD-028: online and offline in one bar |
 
 ## Working on it
 

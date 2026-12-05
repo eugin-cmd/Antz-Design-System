@@ -271,6 +271,10 @@
           "title": "Questionnaires"
         },
         {
+          "href": "iot-parts.html",
+          "title": "IoT devices"
+        },
+        {
           "href": "role-homes.html",
           "title": "Role homes",
           "isNew": true
@@ -573,6 +577,14 @@
         {
           "href": "screen-audit-result.html",
           "title": "Audit result"
+        },
+        {
+          "href": "screen-iot-devices.html",
+          "title": "Devices"
+        },
+        {
+          "href": "screen-iot-device.html",
+          "title": "Device"
         },
         {
           "href": "screen-hospital-incoming.html",

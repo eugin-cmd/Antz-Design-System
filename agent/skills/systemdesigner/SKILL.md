@@ -85,6 +85,9 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **IoT devices (DD-028):** devices are `.iot-device` with connection (Online live / Offline · how long) and mapping (Not
+  mapped) as separate tags; sensors are `.monitor` (offline: `.monitor--offline`); safe-range checks are `.result--assessment`
+  whose sentence agrees with the badge; per-site online/offline is `.split-bar`. `component iot-parts`.
 - **Questionnaires (DD-027):** audit questions are `.question` with equal answers; the chosen one says OK, Flag or Fix in words
   (approved, discrepancy, rejected); Fix opens `.question__fix`; authors set outcomes in `.answer-rules`; results use `.score`
   (Good, Needs attention, Needs work); schedules `.schedule-row`, recurrence `.recur`, permissions `.perm-matrix`.

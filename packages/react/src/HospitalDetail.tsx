@@ -43,9 +43,13 @@ export interface MonitorCardProps extends HTMLAttributes<HTMLElement> {
   note?: string;
   href?: string;
   onAdd?(): void;
+  /** Offline: the last value greyed and the gap in words (DD-028). */
+  offline?: string;
+  /** "Used by 2 assessments" (DD-028). */
+  uses?: string;
 }
 /** One monitored parameter: schedule, latest reading, normal range and trend (DD-019). */
-export function MonitorCard({ name, every, next, overdue, value, unit, when, normal, readings, range, scale, days = [], note, href, onAdd, className, ...rest }: MonitorCardProps) {
+export function MonitorCard({ name, every, next, overdue, value, unit, when, normal, readings, range, scale, days = [], note, href, onAdd, offline, uses, className, ...rest }: MonitorCardProps) {
   const empty = !note && !(readings && readings.length);
   let chart: ReactNode = null;
   if (readings && readings.length && range) {
@@ -60,7 +64,7 @@ export function MonitorCard({ name, every, next, overdue, value, unit, when, nor
     );
   }
   return (
-    <article className={cx('monitor', overdue && 'monitor--overdue', className)} {...rest}>
+    <article className={cx('monitor', overdue && 'monitor--overdue', offline && 'monitor--offline', className)} {...rest}>
       <div className="monitor__head">
         <span><b>{name}</b><span className="monitor__schedule"><Icon name="clock" />{overdue ? <>Every {every} · <b>Overdue</b> since {next}</> : <>Every {every} · next {next}</>}</span></span>
         {href && <a className="icon-btn icon-btn--ghost icon-btn--sm" href={href} aria-label={`History of ${name.toLowerCase()}`}><Icon name="chevron-right" /></a>}
@@ -71,10 +75,11 @@ export function MonitorCard({ name, every, next, overdue, value, unit, when, nor
       ) : note ? (
         <><div className="monitor__latest"><span>Last monitored {when}</span></div><p className="monitor__note">{note}</p></>
       ) : (
-        <><div className="monitor__latest"><b className="monitor__value">{value}{unit && <small>{unit}</small>}</b><span>{when}{normal && <> · normal {normal}</>}</span></div>
+        <><div className="monitor__latest"><b className="monitor__value">{value}{unit && <small>{unit}</small>}</b><span>{offline ?? <>{when}{normal && <> · normal {normal}</>}</>}</span></div>
           {chart}
           {days.length > 0 && <div className="monitor__axis">{days.map((d) => <span key={d}>{d}</span>)}</div>}</>
       )}
+      {uses && <span className="monitor__uses">{uses}</span>}
     </article>
   );
 }

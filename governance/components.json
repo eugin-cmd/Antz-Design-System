@@ -2511,6 +2511,20 @@
       "family": "domain-audit",
       "status": "beta",
       "docs": "pages/questionnaire-parts.html"
+    },
+    {
+      "block": "iot-device",
+      "level": "domain",
+      "family": "domain-iot",
+      "status": "beta",
+      "docs": "pages/iot-parts.html"
+    },
+    {
+      "block": "split-bar",
+      "level": "domain",
+      "family": "domain-iot",
+      "status": "beta",
+      "docs": "pages/iot-parts.html"
     }
   ]
 }
