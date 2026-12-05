@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.17 (5 December 2026)
+
+The big design intake: sixteen designer prototypes reviewed screen by screen and built in the Style 7 look, one way per job. **Medical**: the patient record (DD-017), hospital detail with monitoring and the dose time grid (DD-019), radiology reports (DD-029) and organ findings for necropsy (DD-032). **Animals**: species and taxonomy (DD-020), eggs and clutches (DD-021), the family tree (DD-018) and animal logs for training and assessments (DD-030). **Operations**: shared workflow parts such as the stage tracker, change diff, request lines, location picker, rating and slider (DD-022), incidents (DD-023), diet (DD-024), procurement (DD-025), the lab dashboard (DD-026), questionnaires and audits (DD-027), IoT devices (DD-028), and visitor passes with animal exchanges (DD-031). Also follow-ups (DD-015 amendment). 28 new screens, 16 new component pages and 94 new React exports.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.17`. CSS, themes and React: change `v1.2.0-beta.16` to `v1.2.0-beta.17` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.17 react`). Nothing changes in existing screens; the new parts are additions. Two fixes from the release audit: the photo viewer stays dark in every mode, and disclosure summaries are at least 24px tall. No new tokens: 938 tokens.
 
 ### Organ findings (DD-032)
 From the medical flow and necropsy prototypes:
