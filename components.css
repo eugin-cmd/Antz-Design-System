@@ -3416,7 +3416,7 @@ a.egg-card:hover { background: var(--color-surface-hover); }
 .capa-item__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-secondary); }
 .capa-item__foot > span { display: inline-flex; align-items: center; gap: var(--space-2); }
 /* Photo viewer: one photo full screen, with its place in the set, previous, next and close */
-.lightbox { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-inverse); }
+.lightbox { position: relative; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface-strong); } /* dark in every mode, like a camera */
 .lightbox__stage { display: grid; place-items: center; min-height: calc(var(--space-16) * 3); }
 .lightbox__stage img { width: 100%; max-height: 70vh; border-radius: var(--radius-md); object-fit: contain; }
 .lightbox__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--color-text-on-strong); font-variant-numeric: tabular-nums; }
@@ -3799,3 +3799,6 @@ a.reading-summary:hover { background: var(--color-surface-hover); }
 .organ__head b { font-size: var(--text-md); font-weight: var(--weight-semibold); }
 .organ__head span { font-size: var(--text-xs); color: var(--color-text-muted); }
 .organ .textarea { width: 100%; }
+
+/* Disclosure summaries are tap targets: at least 24px tall. :where() keeps it overridable by any component. */
+:where(summary) { min-height: var(--space-6); }
