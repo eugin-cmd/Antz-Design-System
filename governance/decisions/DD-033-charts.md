@@ -40,6 +40,17 @@ The System Owner asked for a full collection of charts for Antz dashboards, with
    multiples (after). Docs: Charts section (Chart foundations, Bar and column, Line and area, Donut sparkline and gauge,
    Scatter).
 
+## Batch 2 (6 December 2026)
+Built on the same frame, tokens and rules. On the MIT core: `Histogram` (touching columns, bin width said), `Waterfall`
+(increase coral, decrease sky, totals neutral; every step labelled, long labels angled), `PopulationPyramid` (males left,
+females right, oldest band at the top, one scale both sides), `Survivorship` (stepped % alive with the half-way line). As
+Antz SVG (no Pro licence): `Lollipop` (ranking, biggest first), `Bullet` (actual, target and poor, fair, good ranges in
+greys, darker worse), `BoxPlot` (quartiles, median, whiskers at 1.5 × IQR, outliers, optional reference range), `Bubble`
+(third measure as dot area, three series at most), `Funnel` (one colour, share carried on in words), `CalendarHeatmap`
+(Monday-first weeks, five ramp steps plus none, less-to-more scale). Custom SVG marks take keyboard focus and show the same
+tooltip as the library. Docs: Distribution, Funnel and waterfall, Calendar heatmap and Animal populations pages; lollipop
+and bullet on Bar and column; bubble on Scatter and bubble.
+
 ## Notes
 Coral (series 2) sits near the warning status colour and sky (series 6) near info. That is allowed because a status is
 never shown by colour alone.

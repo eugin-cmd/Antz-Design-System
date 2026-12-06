@@ -2,7 +2,7 @@ import { BarChart as MuiBarChart } from '@mui/x-charts/BarChart';
 import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
 import { ChartFrame, type LegendItem } from './ChartFrame';
 import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette, type SeriesSlot } from './palette';
-import { chartSx, tooltipSx } from './style';
+import { bandLabels, chartSx, tooltipSx } from './style';
 
 export interface ChartSeries { label: string; data: (number | null)[]; /** Fixed colour slot; defaults to the series' position. */ slot?: SeriesSlot }
 
@@ -42,7 +42,7 @@ export function Bars({ title, description, categories, series, orientation = 'co
       <MuiBarChart
         height={height}
         layout={horizontal ? 'horizontal' : 'vertical'}
-        xAxis={[horizontal ? value : band]}
+        xAxis={[horizontal ? value : { ...band, ...bandLabels(categories) }]}
         yAxis={[horizontal ? { ...band, width: 128 } : { ...value, width: 48 }]}
         series={shown.map((s, i) => ({ label: s.label, data: s.data, color: slotColor(p, s.slot ?? i), stack, stackOffset: layout === 'percent' ? 'expand' : undefined, valueFormatter, ...(showValues && layout === 'grouped' ? { barLabel: 'value' as const } : {}) }))}
         borderRadius={4}

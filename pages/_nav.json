@@ -432,7 +432,23 @@
         },
         {
           "href": "chart-scatter.html",
-          "title": "Scatter plots"
+          "title": "Scatter and bubble"
+        },
+        {
+          "href": "chart-distribution.html",
+          "title": "Distribution charts"
+        },
+        {
+          "href": "chart-flow.html",
+          "title": "Funnel and waterfall"
+        },
+        {
+          "href": "chart-calendar.html",
+          "title": "Calendar heatmap"
+        },
+        {
+          "href": "chart-populations.html",
+          "title": "Animal populations"
         }
       ]
     },

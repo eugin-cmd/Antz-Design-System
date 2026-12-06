@@ -1,9 +1,9 @@
 // Docs site: renders every <div data-chart='{"type": ..., ...props}'> with the real Antz chart components.
 // Built by scripts/charts-docs.mjs into assets/charts.js; the docs pages load it with a plain <script>.
 import { createRoot } from 'react-dom/client';
-import { Bars, Lines, Donut, Sparkline, GaugeChart, Scatter } from '../src/charts';
+import { Bars, Lines, Donut, Sparkline, GaugeChart, Scatter, Lollipop, Bullet, Histogram, BoxPlot, Funnel, Waterfall, Bubble, CalendarHeatmap, PopulationPyramid, Survivorship } from '../src/charts';
 
-const TYPES: Record<string, (props: never) => JSX.Element> = { bars: Bars, lines: Lines, donut: Donut, sparkline: Sparkline, gauge: GaugeChart, scatter: Scatter } as never;
+const TYPES: Record<string, (props: never) => JSX.Element> = { bars: Bars, lines: Lines, donut: Donut, sparkline: Sparkline, gauge: GaugeChart, scatter: Scatter, lollipop: Lollipop, bullet: Bullet, histogram: Histogram, boxplot: BoxPlot, funnel: Funnel, waterfall: Waterfall, bubble: Bubble, calendar: CalendarHeatmap, pyramid: PopulationPyramid, survivorship: Survivorship } as never;
 
 function mount(el: HTMLElement) {
   if (el.dataset.chartMounted) return;

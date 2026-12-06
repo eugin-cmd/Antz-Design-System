@@ -18,6 +18,12 @@ export function chartSx(p: ChartPalette) {
   } as const;
 }
 
+/** Category axis labels: every label shown; long labels are angled so none is hidden or overlaps. */
+export function bandLabels(categories: string[]) {
+  const long = categories.length > 4 && categories.some((c) => c.length > 9);
+  return long ? { tickLabelInterval: () => true, tickLabelStyle: { angle: -30, textAnchor: 'end' as const }, height: 104 } : { tickLabelInterval: () => true };
+}
+
 /** Tooltip paper in the system surface and text, for apps that do not set an Antz MUI theme. */
 export function tooltipSx(p: ChartPalette) {
   return {

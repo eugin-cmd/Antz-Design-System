@@ -2623,6 +2623,20 @@
       "family": "data-viz",
       "status": "beta",
       "docs": "pages/charts.html"
+    },
+    {
+      "block": "chart-svg",
+      "level": "molecule",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
+    },
+    {
+      "block": "chart-tip",
+      "level": "atom",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
     }
   ]
 }

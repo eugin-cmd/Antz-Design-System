@@ -145,6 +145,16 @@ A separate entry point, so the main package stays dependency-free. Install the c
 | `Sparkline` | A small trend for figure tiles; `label` says the trend in words |
 | `GaugeChart` | One reading against its range; the status in words |
 | `Scatter` | Two measures per record; three series at most |
+| `Lollipop` | A ranking, biggest first, on thin stems |
+| `Bullet` | Actual against target within poor, fair and good ranges |
+| `Histogram` | How records spread across ranges of one measure |
+| `BoxPlot` | Quartiles, median and outliers per group, with a reference range |
+| `Bubble` | Scatter with a third measure as dot area |
+| `Funnel` | Stages of a process with the share carried on |
+| `Waterfall` | From a start through increases and decreases to a total |
+| `CalendarHeatmap` | A value per day across months |
+| `PopulationPyramid` | Animals by age band and sex |
+| `Survivorship` | Share still alive by age, with the half-way line |
 
 Colours come from the chart tokens (`--color-chart-series-1..7`, `-other`), so charts follow light, dark and high contrast.
 

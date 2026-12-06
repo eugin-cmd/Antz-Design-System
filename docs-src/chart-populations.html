@@ -1,0 +1,16 @@
+<!--meta {"title": "Animal populations", "group": "Charts", "intro": "Collection planning charts: the population pyramid (age by sex) and the survivorship curve.", "icon": "paw", "hue": "sky"}-->
+<div class="doc" id="ca-pyramid">
+  <h3>Population pyramid</h3>
+  <p class="lead">Animals by age band, males to the left and females to the right, oldest at the top. It shows ageing, gaps in breeding and the balance of the sexes.</p>
+  <div class="demo demo--canvas demo--col"><div class="" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;pyramid&quot;, &quot;title&quot;: &quot;Spotted deer herd&quot;, &quot;description&quot;: &quot;By age band (years), today&quot;, &quot;ages&quot;: [&quot;0–1&quot;, &quot;2–4&quot;, &quot;5–7&quot;, &quot;8–10&quot;, &quot;11–13&quot;, &quot;14–16&quot;, &quot;17+&quot;], &quot;males&quot;: [9, 11, 8, 6, 4, 2, 1], &quot;females&quot;: [10, 14, 12, 9, 7, 4, 2]}'></div></div></div>
+</div>
+<div class="doc" id="ca-surv">
+  <h3>Survivorship curve</h3>
+  <p class="lead">The share of animals still alive at each age, as steps, with a line at half. Curves for different groups can be compared directly.</p>
+  <div class="demo demo--canvas demo--col"><div class="" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;survivorship&quot;, &quot;title&quot;: &quot;Survivorship from birth&quot;, &quot;description&quot;: &quot;Animals born in the collection since 2000&quot;, &quot;x&quot;: [0, 1, 2, 4, 6, 8, 10, 12, 14, 16, 18], &quot;xUnit&quot;: &quot;yr&quot;, &quot;series&quot;: [{&quot;label&quot;: &quot;Leopards&quot;, &quot;data&quot;: [100, 88, 84, 80, 76, 71, 64, 52, 38, 21, 9]}, {&quot;label&quot;: &quot;Spotted deer&quot;, &quot;data&quot;: [100, 79, 72, 66, 58, 47, 33, 20, 9, 3, 0]}]}'></div></div></div>
+</div>
+<script src="../assets/charts.js" defer></script>
+<!--usage-->
+<div class="doc" id="chart-populations-usage"><h3>Animal populations</h3><div class="dd"><div class="do"><b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Do</b><ul><li>Put the oldest band at the top.</li><li>Show both sexes on one scale.</li><li>Compare survivorship curves on one chart.</li></ul></div><div class="dont"><b><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Don't</b><ul><li>Use pink and blue for sexes.</li><li>Use different scales left and right.</li><li>Smooth a survivorship curve.</li></ul></div></div></div>
+<!--code-->
+<div class="doc" id="chart-populations-code"><h3>Animal populations</h3><h4>React</h4><p><code>PopulationPyramid</code> (<code>ages</code> youngest first, <code>males</code>, <code>females</code>) and <code>Survivorship</code> (<code>x</code>, <code>xUnit</code>, survival in % per series).</p><pre class="code"><code>import { PopulationPyramid, Survivorship } from '@antz/react/charts';</code></pre><p class="t-small">Needs <code>@mui/x-charts</code> (MIT), <code>@mui/material</code> and <code>@emotion/react</code>, <code>@emotion/styled</code> in the app (TD-006). Colours come from the chart tokens, so charts follow light, dark and high contrast.</p></div>
