@@ -965,6 +965,28 @@
   --color-state-unverified-border: var(--color-border);
   --color-state-unverified-solid: var(--ink-550);
   --color-state-unverified-on-solid: var(--ink-0);
+  --color-chart-series-1: var(--teal-60);
+  --color-chart-series-2: var(--coral-60);
+  --color-chart-series-3: var(--violet-40);
+  --color-chart-series-4: var(--wine-35);
+  --color-chart-series-5: var(--bronze-60);
+  --color-chart-series-6: var(--sky-50);
+  --color-chart-series-7: var(--mint-60);
+  --color-chart-series-other: var(--neutral-50);
+  --color-chart-seq-1: var(--teal-95);
+  --color-chart-seq-2: var(--teal-80);
+  --color-chart-seq-3: var(--teal-70);
+  --color-chart-seq-4: var(--teal-60);
+  --color-chart-seq-5: var(--teal-50);
+  --color-chart-seq-6: var(--teal-40);
+  --color-chart-seq-7: var(--teal-25);
+  --color-chart-div-low-3: var(--sky-30);
+  --color-chart-div-low-2: var(--sky-50);
+  --color-chart-div-low-1: var(--sky-80);
+  --color-chart-div-mid: var(--neutral-90);
+  --color-chart-div-high-1: var(--coral-80);
+  --color-chart-div-high-2: var(--coral-60);
+  --color-chart-div-high-3: var(--coral-35);
 
   /* hue */
   --hue-green: var(--green-40);
@@ -1183,6 +1205,28 @@
     --color-text-gradient-start: var(--teal-80);
     --color-text-gradient-mid: var(--sky-80);
     --color-text-gradient-end: var(--green-80);
+    --color-chart-series-1: var(--teal-60);
+    --color-chart-series-2: var(--coral-50);
+    --color-chart-series-3: var(--violet-70);
+    --color-chart-series-4: var(--wine-60);
+    --color-chart-series-5: var(--bronze-50);
+    --color-chart-series-6: var(--sky-50);
+    --color-chart-series-7: var(--mint-60);
+    --color-chart-series-other: var(--neutral-60);
+    --color-chart-seq-1: var(--teal-20);
+    --color-chart-seq-2: var(--teal-30);
+    --color-chart-seq-3: var(--teal-40);
+    --color-chart-seq-4: var(--teal-50);
+    --color-chart-seq-5: var(--teal-60);
+    --color-chart-seq-6: var(--teal-70);
+    --color-chart-seq-7: var(--teal-80);
+    --color-chart-div-low-3: var(--sky-80);
+    --color-chart-div-low-2: var(--sky-60);
+    --color-chart-div-low-1: var(--sky-30);
+    --color-chart-div-mid: var(--night-30);
+    --color-chart-div-high-1: var(--coral-30);
+    --color-chart-div-high-2: var(--coral-50);
+    --color-chart-div-high-3: var(--coral-70);
 
     /* hue */
     --hue-green: var(--green-80);
@@ -1355,6 +1399,28 @@
   --color-text-gradient-start: var(--teal-80);
   --color-text-gradient-mid: var(--sky-80);
   --color-text-gradient-end: var(--green-80);
+  --color-chart-series-1: var(--teal-60);
+  --color-chart-series-2: var(--coral-50);
+  --color-chart-series-3: var(--violet-70);
+  --color-chart-series-4: var(--wine-60);
+  --color-chart-series-5: var(--bronze-50);
+  --color-chart-series-6: var(--sky-50);
+  --color-chart-series-7: var(--mint-60);
+  --color-chart-series-other: var(--neutral-60);
+  --color-chart-seq-1: var(--teal-20);
+  --color-chart-seq-2: var(--teal-30);
+  --color-chart-seq-3: var(--teal-40);
+  --color-chart-seq-4: var(--teal-50);
+  --color-chart-seq-5: var(--teal-60);
+  --color-chart-seq-6: var(--teal-70);
+  --color-chart-seq-7: var(--teal-80);
+  --color-chart-div-low-3: var(--sky-80);
+  --color-chart-div-low-2: var(--sky-60);
+  --color-chart-div-low-1: var(--sky-30);
+  --color-chart-div-mid: var(--night-30);
+  --color-chart-div-high-1: var(--coral-30);
+  --color-chart-div-high-2: var(--coral-50);
+  --color-chart-div-high-3: var(--coral-70);
 
   /* hue */
   --hue-green: var(--green-80);

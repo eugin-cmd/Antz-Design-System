@@ -411,6 +411,32 @@
       ]
     },
     {
+      "title": "Charts",
+      "icon": "bar-chart",
+      "links": [
+        {
+          "href": "charts.html",
+          "title": "Chart foundations"
+        },
+        {
+          "href": "chart-bars.html",
+          "title": "Bar and column charts"
+        },
+        {
+          "href": "chart-lines.html",
+          "title": "Line and area charts"
+        },
+        {
+          "href": "chart-parts.html",
+          "title": "Donut, sparkline and gauge"
+        },
+        {
+          "href": "chart-scatter.html",
+          "title": "Scatter plots"
+        }
+      ]
+    },
+    {
       "title": "Screens",
       "icon": "smartphone",
       "links": [

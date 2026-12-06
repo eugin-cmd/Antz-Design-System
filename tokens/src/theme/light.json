@@ -1102,6 +1102,103 @@
           "$value": "{ink.0}"
         }
       }
+    },
+    "chart": {
+      "$description": "Charts (DD-033). Series: identity, in fixed order, never cycled; past seven series fold into Other. Sequential: one hue for amounts (low near the surface). Diverging: below and above a norm, neutral middle. All steps of existing families, validated for colour-blind separation in light and dark.",
+      "series": {
+        "1": {
+          "$type": "color",
+          "$value": "{teal.60}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{coral.60}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{violet.40}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{wine.35}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{bronze.60}"
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{sky.50}"
+        },
+        "7": {
+          "$type": "color",
+          "$value": "{mint.60}"
+        },
+        "other": {
+          "$type": "color",
+          "$value": "{neutral.50}"
+        }
+      },
+      "seq": {
+        "1": {
+          "$type": "color",
+          "$value": "{teal.95}"
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{teal.80}"
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{teal.70}"
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{teal.60}"
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{teal.50}"
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{teal.40}"
+        },
+        "7": {
+          "$type": "color",
+          "$value": "{teal.25}"
+        }
+      },
+      "div": {
+        "low-3": {
+          "$type": "color",
+          "$value": "{sky.30}"
+        },
+        "low-2": {
+          "$type": "color",
+          "$value": "{sky.50}"
+        },
+        "low-1": {
+          "$type": "color",
+          "$value": "{sky.80}"
+        },
+        "mid": {
+          "$type": "color",
+          "$value": "{neutral.90}"
+        },
+        "high-1": {
+          "$type": "color",
+          "$value": "{coral.80}"
+        },
+        "high-2": {
+          "$type": "color",
+          "$value": "{coral.60}"
+        },
+        "high-3": {
+          "$type": "color",
+          "$value": "{coral.35}"
+        }
+      }
     }
   },
   "hue": {

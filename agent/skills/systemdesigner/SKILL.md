@@ -85,6 +85,10 @@ Look things up rather than relying on memory: names and values change between re
   opened); condition uses the status colours with its own words (Critical red, Recovering amber, Improving blue, Stable
   green); visit type is a quiet `.visit` label (only Emergency in danger); necropsy uses workflow states; length of stay
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
+- **Charts (DD-033, TD-006):** charts come from `@antz/react/charts` (`Bars`, `Lines`, `Donut`, `Sparkline`, `GaugeChart`,
+  `Scatter`, all in `ChartFrame` with a Table view); colours only from `--color-chart-series-1..7` and `-other` in fixed
+  order (never cycled, never by rank; past seven, Other), amounts from `--color-chart-seq-*`, norms from `--color-chart-div-*`.
+  One y axis; status colours only with a word; three series at most in a scatter. `component charts`.
 - **Organ findings (DD-032):** necropsy and examination findings are `.organ-findings` (systems as pressed chips, then one
   `.organ` per organ with No abnormality / Abnormal as a radio group and a text finding; `.is-abnormal` adds a side mark);
   necropsy is Incoming, Pending, Draft, Completed, Final report; record IDs are soft chips. `component organ-findings`.

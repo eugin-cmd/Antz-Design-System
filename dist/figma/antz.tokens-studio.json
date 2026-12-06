@@ -3842,6 +3842,102 @@
             "$value": "{ink.0}"
           }
         }
+      },
+      "chart": {
+        "series": {
+          "1": {
+            "$type": "color",
+            "$value": "{teal.60}"
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{coral.60}"
+          },
+          "3": {
+            "$type": "color",
+            "$value": "{violet.40}"
+          },
+          "4": {
+            "$type": "color",
+            "$value": "{wine.35}"
+          },
+          "5": {
+            "$type": "color",
+            "$value": "{bronze.60}"
+          },
+          "6": {
+            "$type": "color",
+            "$value": "{sky.50}"
+          },
+          "7": {
+            "$type": "color",
+            "$value": "{mint.60}"
+          },
+          "other": {
+            "$type": "color",
+            "$value": "{neutral.50}"
+          }
+        },
+        "seq": {
+          "1": {
+            "$type": "color",
+            "$value": "{teal.95}"
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{teal.80}"
+          },
+          "3": {
+            "$type": "color",
+            "$value": "{teal.70}"
+          },
+          "4": {
+            "$type": "color",
+            "$value": "{teal.60}"
+          },
+          "5": {
+            "$type": "color",
+            "$value": "{teal.50}"
+          },
+          "6": {
+            "$type": "color",
+            "$value": "{teal.40}"
+          },
+          "7": {
+            "$type": "color",
+            "$value": "{teal.25}"
+          }
+        },
+        "div": {
+          "low-3": {
+            "$type": "color",
+            "$value": "{sky.30}"
+          },
+          "low-2": {
+            "$type": "color",
+            "$value": "{sky.50}"
+          },
+          "low-1": {
+            "$type": "color",
+            "$value": "{sky.80}"
+          },
+          "mid": {
+            "$type": "color",
+            "$value": "{neutral.90}"
+          },
+          "high-1": {
+            "$type": "color",
+            "$value": "{coral.80}"
+          },
+          "high-2": {
+            "$type": "color",
+            "$value": "{coral.60}"
+          },
+          "high-3": {
+            "$type": "color",
+            "$value": "{coral.35}"
+          }
+        }
       }
     },
     "hue": {
@@ -4731,6 +4827,102 @@
         "end": {
           "$type": "color",
           "$value": "{green.80}"
+        }
+      },
+      "chart": {
+        "series": {
+          "1": {
+            "$type": "color",
+            "$value": "{teal.60}"
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{coral.50}"
+          },
+          "3": {
+            "$type": "color",
+            "$value": "{violet.70}"
+          },
+          "4": {
+            "$type": "color",
+            "$value": "{wine.60}"
+          },
+          "5": {
+            "$type": "color",
+            "$value": "{bronze.50}"
+          },
+          "6": {
+            "$type": "color",
+            "$value": "{sky.50}"
+          },
+          "7": {
+            "$type": "color",
+            "$value": "{mint.60}"
+          },
+          "other": {
+            "$type": "color",
+            "$value": "{neutral.60}"
+          }
+        },
+        "seq": {
+          "1": {
+            "$type": "color",
+            "$value": "{teal.20}"
+          },
+          "2": {
+            "$type": "color",
+            "$value": "{teal.30}"
+          },
+          "3": {
+            "$type": "color",
+            "$value": "{teal.40}"
+          },
+          "4": {
+            "$type": "color",
+            "$value": "{teal.50}"
+          },
+          "5": {
+            "$type": "color",
+            "$value": "{teal.60}"
+          },
+          "6": {
+            "$type": "color",
+            "$value": "{teal.70}"
+          },
+          "7": {
+            "$type": "color",
+            "$value": "{teal.80}"
+          }
+        },
+        "div": {
+          "low-3": {
+            "$type": "color",
+            "$value": "{sky.80}"
+          },
+          "low-2": {
+            "$type": "color",
+            "$value": "{sky.60}"
+          },
+          "low-1": {
+            "$type": "color",
+            "$value": "{sky.30}"
+          },
+          "mid": {
+            "$type": "color",
+            "$value": "{night.30}"
+          },
+          "high-1": {
+            "$type": "color",
+            "$value": "{coral.30}"
+          },
+          "high-2": {
+            "$type": "color",
+            "$value": "{coral.50}"
+          },
+          "high-3": {
+            "$type": "color",
+            "$value": "{coral.70}"
+          }
         }
       }
     },

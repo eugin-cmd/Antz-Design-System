@@ -691,3 +691,16 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .demo-cell--pop { min-height: calc(var(--size-popover) * 1.1); }
 .demo-cell--pop-lg { min-height: calc(var(--size-popover) * 1.4); }
 .demo-frame--narrow { max-width: calc(var(--size-popover) * 1.2); }
+
+/* Chart foundations page (DD-033): series swatches, ramps and rules */
+.chart-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-3) var(--space-4); width: 100%; }
+.chart-swatch { display: grid; grid-template-columns: var(--size-control-md) minmax(0, 1fr); gap: 0 var(--space-2-5); align-items: center; }
+.chart-swatch i { grid-row: span 3; width: var(--size-control-md); height: var(--size-control-md); border-radius: var(--radius-md); }
+.chart-swatch b { font-size: var(--text-sm); }
+.chart-swatch small { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.chart-swatch code { justify-self: start; font-size: var(--text-2xs); color: var(--color-text-muted); overflow-wrap: anywhere; }
+.chart-ramp { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--border-width); height: var(--size-control-md); border-radius: var(--radius-md); overflow: hidden; }
+.chart-ramp__ends { display: flex; justify-content: space-between; margin-top: var(--space-1); font-size: var(--text-xs); color: var(--color-text-secondary); }
+.chart-rules.chart-rules { gap: var(--space-2) var(--space-4); font-size: var(--text-sm); }
+.chart-rules dt { font-weight: var(--weight-semibold); color: var(--color-text); }
+.chart-rules dd { white-space: normal; overflow: visible; font-weight: var(--weight-regular); color: var(--color-text-secondary); }

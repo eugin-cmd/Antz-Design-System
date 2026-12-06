@@ -4,6 +4,13 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Charts (DD-033, TD-006)
+A chart collection for Antz dashboards, with every colour from the colour system:
+- **Chart tokens:** seven series colours and Other, an amounts ramp and an above-and-below scale (22 tokens, all steps of existing families, validated for colour-blind separation in light and dark; every series 3:1 on the chart surface in all four modes).
+- **React charts** in a new entry point, `@antz/react/charts`, on MUI X Charts (MIT; optional peer dependencies): `Bars`, `Lines`, `Donut`, `Sparkline`, `GaugeChart`, `Scatter`, all in the `ChartFrame` with a legend and a Table view.
+- The existing CSS charts use the series tokens.
+- Docs: a new Charts section: Chart foundations, Bar and column charts, Line and area charts, Donut sparkline and gauge, Scatter plots.
+
 ### Fixes
 - **Docs: the menu drawer collapses to its rail.** A ☰ at the top of the rail folds the page list away and keeps the ☰ and section icons visible; the ☰ or any section icon opens it again, and the page widens while it is collapsed. Collapsing and expanding move the drawer, the page and the banners together on the slow in-out curve, with the page list fading rather than reflowing; the ☰ sits centred in the collapsed rail. On phones the top-bar ☰ opens the drawer and the drawer's ☰ closes it; on wide screens the top-bar ☰ is gone, so there is one button for one job.
 - **Docs pages always link the current CSS.** `tools/docs.mjs` rewrote the theme tester's screen file after hashing the assets, so pages carried the previous hash until docs ran again (after the beta.17 and beta.18 releases, until the After commit). A self-test checks every page's hash.

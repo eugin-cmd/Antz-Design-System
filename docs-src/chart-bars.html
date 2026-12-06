@@ -1,0 +1,31 @@
+<!--meta {"title": "Bar and column charts", "group": "Charts", "intro": "Compare amounts: columns, grouped, stacked, 100% stacked, horizontal bars for rankings, and a target line.", "icon": "bar-chart", "hue": "sky"}-->
+<div class="doc" id="cb-col">
+  <h3>Columns</h3>
+  <p class="lead">One amount per category, in time order or natural order. Bars start at zero.</p>
+  <div class="demo demo--canvas demo--col"><div class="" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;Admissions by month&quot;, &quot;description&quot;: &quot;Hospital, June to November 2026&quot;, &quot;categories&quot;: [&quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;], &quot;series&quot;: [{&quot;label&quot;: &quot;Admissions&quot;, &quot;data&quot;: [18, 22, 25, 19, 27, 31]}], &quot;unit&quot;: &quot;patients&quot;}'></div></div></div>
+</div>
+<div class="doc" id="cb-group">
+  <h3>Grouped columns</h3>
+  <p class="lead">Two or three amounts side by side per category, with a legend.</p>
+  <div class="demo demo--canvas demo--col"><div class="" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;Feed prepared and eaten&quot;, &quot;description&quot;: &quot;By section, last 7 days, kg&quot;, &quot;categories&quot;: [&quot;Carnivores&quot;, &quot;Herbivores&quot;, &quot;Primates&quot;, &quot;Birds&quot;, &quot;Reptiles&quot;], &quot;series&quot;: [{&quot;label&quot;: &quot;Prepared&quot;, &quot;data&quot;: [412, 655, 128, 74, 96]}, {&quot;label&quot;: &quot;Eaten&quot;, &quot;data&quot;: [388, 610, 117, 69, 71]}], &quot;unit&quot;: &quot;kg&quot;}'></div></div></div>
+</div>
+<div class="doc" id="cb-stack">
+  <h3>Stacked and 100% stacked</h3>
+  <p class="lead">Parts that add up to a total. Stacked shows the totals; 100% shows the shares. A 2px gap separates the parts.</p>
+  <div class="demo demo--canvas demo--col"><div class="chart-grid" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;Animals by sex&quot;, &quot;description&quot;: &quot;By section, today&quot;, &quot;categories&quot;: [&quot;Carnivores&quot;, &quot;Herbivores&quot;, &quot;Primates&quot;, &quot;Birds&quot;, &quot;Reptiles&quot;], &quot;layout&quot;: &quot;stacked&quot;, &quot;series&quot;: [{&quot;label&quot;: &quot;Male&quot;, &quot;data&quot;: [14, 38, 22, 61, 19]}, {&quot;label&quot;: &quot;Female&quot;, &quot;data&quot;: [17, 44, 26, 58, 23]}, {&quot;label&quot;: &quot;Unknown&quot;, &quot;data&quot;: [0, 3, 1, 27, 12]}], &quot;unit&quot;: &quot;animals&quot;}'></div><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;Diet types&quot;, &quot;description&quot;: &quot;Share of diets by section&quot;, &quot;categories&quot;: [&quot;Carnivores&quot;, &quot;Herbivores&quot;, &quot;Primates&quot;, &quot;Birds&quot;, &quot;Reptiles&quot;], &quot;layout&quot;: &quot;percent&quot;, &quot;series&quot;: [{&quot;label&quot;: &quot;Whole prey&quot;, &quot;data&quot;: [70, 0, 0, 12, 55]}, {&quot;label&quot;: &quot;Produce&quot;, &quot;data&quot;: [5, 80, 65, 40, 30]}, {&quot;label&quot;: &quot;Pellets&quot;, &quot;data&quot;: [25, 20, 35, 48, 15]}]}'></div></div></div>
+</div>
+<div class="doc" id="cb-bars">
+  <h3>Bars (horizontal)</h3>
+  <p class="lead">For long category names and rankings: biggest first, read from the top.</p>
+  <div class="demo demo--canvas demo--col"><div class="" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;Most ordered lab tests&quot;, &quot;description&quot;: &quot;Last 30 days&quot;, &quot;orientation&quot;: &quot;bars&quot;, &quot;categories&quot;: [&quot;CBC panel&quot;, &quot;Liver function&quot;, &quot;Kidney function&quot;, &quot;Blood smear&quot;, &quot;Faecal exam&quot;, &quot;Urinalysis&quot;], &quot;series&quot;: [{&quot;label&quot;: &quot;Orders&quot;, &quot;data&quot;: [142, 98, 71, 64, 57, 33]}], &quot;unit&quot;: &quot;orders&quot;, &quot;showValues&quot;: true}'></div></div></div>
+</div>
+<div class="doc" id="cb-target">
+  <h3>Against a target</h3>
+  <p class="lead">A dashed line marks the target or budget, labelled in words.</p>
+  <div class="demo demo--canvas demo--col"><div class="" style="width:100%"><div style="width:100%;max-width:760px" data-chart='{&quot;type&quot;: &quot;bars&quot;, &quot;title&quot;: &quot;Feed spend&quot;, &quot;description&quot;: &quot;Monthly, against the ₹4.5 lakh budget&quot;, &quot;categories&quot;: [&quot;Jun&quot;, &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;], &quot;series&quot;: [{&quot;label&quot;: &quot;Spend&quot;, &quot;data&quot;: [4.1, 4.3, 4.8, 4.2, 4.6, 4.4]}], &quot;target&quot;: {&quot;value&quot;: 4.5, &quot;label&quot;: &quot;Budget&quot;}, &quot;unit&quot;: &quot;lakh&quot;}'></div></div></div>
+</div>
+<script src="../assets/charts.js" defer></script>
+<!--usage-->
+<div class="doc" id="chart-bars-usage"><h3>Bar and column charts</h3><div class="dd"><div class="do"><b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Do</b><ul><li>Start bars at zero.</li><li>Sort rankings biggest first.</li><li>Use 100% stacked for shares, stacked for totals.</li></ul></div><div class="dont"><b><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Don't</b><ul><li>Put a number on every bar of a long chart.</li><li>Use more than seven series.</li><li>Use a 3D or gradient bar.</li></ul></div></div></div>
+<!--code-->
+<div class="doc" id="chart-bars-code"><h3>Bar and column charts</h3><h4>React</h4><p><code>Bars</code> with <code>orientation</code> (columns or bars), <code>layout</code> (grouped, stacked, percent), <code>target</code>, <code>unit</code> and <code>showValues</code>.</p><pre class="code"><code>import { Bars } from '@antz/react/charts';</code></pre><p class="t-small">Needs <code>@mui/x-charts</code> (MIT), <code>@mui/material</code> and <code>@emotion/react</code>, <code>@emotion/styled</code> in the app (TD-006). Colours come from the chart tokens, so charts follow light, dark and high contrast.</p></div>

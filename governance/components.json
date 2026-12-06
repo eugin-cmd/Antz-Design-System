@@ -2602,6 +2602,27 @@
       "family": "domain-medical",
       "status": "beta",
       "docs": "pages/organ-findings.html"
+    },
+    {
+      "block": "chart",
+      "level": "organism",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
+    },
+    {
+      "block": "chart-spark",
+      "level": "atom",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
+    },
+    {
+      "block": "chart-grid",
+      "level": "utility",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
     }
   ]
 }

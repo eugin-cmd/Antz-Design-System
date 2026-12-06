@@ -29,7 +29,7 @@ const ASSET_V = (await import('node:crypto')).createHash('sha256').update(['toke
   .map((f) => { try { return fs.readFileSync(path.join(ROOT, f)); } catch { return ''; } }).join('')).digest('hex').slice(0, 10);
 const NAV = JSON.parse(fs.readFileSync(path.join(ROOT, 'pages/_nav.json'), 'utf8'));
 // Page banner band per section: one of four dark feature gradients, kept per topic and alternating across the site
-const WASH = { 'Getting started': 'deep', Foundations: 'navy', Components: 'petrol', 'Pattern components': 'green', 'Stat cards': 'navy', Screens: 'petrol', Content: 'green', Governance: 'navy', Resources: 'deep' };
+const WASH = { 'Getting started': 'deep', Foundations: 'navy', Components: 'petrol', 'Pattern components': 'green', 'Stat cards': 'navy', Charts: 'petrol', Screens: 'petrol', Content: 'green', Governance: 'navy', Resources: 'deep' };
 const washOf = (href) => { const g = NAV.groups.find((x) => x.links.some((l) => l.href === href)); return (g && WASH[g.title]) || 'deep'; };
 const SITE = 'Antz Design System';
 const label = VERSION.replace(/-beta\.(\d+)/, ' beta $1').replace(/-rc\.(\d+)/, ' RC $1');

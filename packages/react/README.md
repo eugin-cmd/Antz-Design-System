@@ -130,6 +130,24 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `FieldDef`, `FieldDefs` | DD-031: template builder rows |
 | `OrganFindings`, `Organ` | DD-032: organ systems and one finding per organ in words |
 
+## Charts (`@antz/react/charts`, DD-033, TD-006)
+
+A separate entry point, so the main package stays dependency-free. Install the chart peers in the app:
+`npm install @mui/x-charts @mui/material @emotion/react @emotion/styled`, then
+`import { Bars, Lines, Donut, Sparkline, GaugeChart, Scatter } from '@antz/react/charts'`.
+
+| Component | Use |
+|---|---|
+| `ChartFrame` | Title, description, legend and the Chart/Table switch around any chart |
+| `Bars` | Columns or bars: grouped, stacked, 100%, with a target line |
+| `Lines` | Line, area, stacked area, step line, normal-range band, target |
+| `Donut` | Seven named parts and Other, the total in the middle |
+| `Sparkline` | A small trend for figure tiles; `label` says the trend in words |
+| `GaugeChart` | One reading against its range; the status in words |
+| `Scatter` | Two measures per record; three series at most |
+
+Colours come from the chart tokens (`--color-chart-series-1..7`, `-other`), so charts follow light, dark and high contrast.
+
 ## Working on it
 
 ```sh

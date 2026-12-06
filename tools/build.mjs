@@ -179,6 +179,8 @@ const PAIRS = [
   // Stat panels on a wash: figures (large text, 3:1) and labels (4.5:1) on every stop
   ...['mint', 'rose', 'butter', 'aqua', 'sky', 'pink'].flatMap((w) => [['color.accent.text', `gradient-stop.${w}`, U], ['color.text', `gradient-stop.${w}`, T], ['color.text.secondary', `gradient-stop.${w}`, T]]),
   ...['green', 'teal', 'sky', 'coral', 'amber', 'violet', 'navy'].flatMap((h) => [[`hue.${h}.ink`, `hue.${h}.soft`, T], [`hue.${h}`, 'color.surface', U]]),
+  // Chart series (DD-033): every slot is a mark, 3:1 on the chart surface and the raised surface in every mode
+  ...['1', '2', '3', '4', '5', '6', '7', 'other'].flatMap((n) => [[`color.chart.series.${n}`, 'color.surface', U], [`color.chart.series.${n}`, 'color.surface.raised', U]]),
 ];
 const report = [];
 let gateFails = 0;
