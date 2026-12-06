@@ -1,0 +1,25 @@
+{
+  "name": "Pharmacy (example)",
+  "designSystem": "1.2.0-beta.18",
+  "screens": [
+    {
+      "file": "screens/home.html",
+      "title": "Home",
+      "devices": [
+        "mobile",
+        "tablet-p",
+        "tablet-l",
+        "desktop"
+      ]
+    },
+    {
+      "file": "screens/requests.html",
+      "title": "Requests",
+      "devices": [
+        "mobile",
+        "tablet-p",
+        "desktop"
+      ]
+    }
+  ]
+}
