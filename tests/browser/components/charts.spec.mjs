@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import { page } from '../helpers.mjs';
 
-const PAGES = ['charts', 'chart-bars', 'chart-lines', 'chart-parts', 'chart-scatter', 'chart-distribution', 'chart-flow', 'chart-calendar', 'chart-populations'];
+const PAGES = ['charts', 'chart-bars', 'chart-lines', 'chart-parts', 'chart-scatter', 'chart-distribution', 'chart-flow', 'chart-calendar', 'chart-populations', 'chart-whole', 'chart-profiles'];
 const ready = async (tab, slug) => {
   await tab.goto(page(`pages/${slug}.html`));
   await expect.poll(() => tab.evaluate(() => [...document.querySelectorAll('[data-chart]')].every((c) => c.querySelector('svg')))).toBe(true);
@@ -142,4 +142,49 @@ test('bubble sizes the dot area by the third measure and lists every record', as
   const t = await tableOf(tab, '#cs-bubble [data-chart]');
   await expect(t.locator('tbody tr')).toHaveCount(8);
   await expect(tab.locator('#cs-bubble .chart__note')).toHaveText('Dot area shows visitors a day.');
+});
+
+// ── Batch 3: treemap, waffle, Sankey, timeline, punch card, radar, small multiples ──
+test('treemap folds past seven into Other and picks a readable label ink per tile', async ({ page: tab }) => {
+  await ready(tab, 'chart-whole');
+  await expect(tab.locator('#cw-tree .chart__legend li').last()).toHaveText('Other · 3%');
+  for (const t of await tab.locator('#cw-tree text.chart-svg__label').all()) {
+    const [ink, fill] = await t.evaluate((el) => [el.getAttribute('fill'), el.parentElement.querySelector('rect').getAttribute('fill')]);
+    expect(['#0E1512', '#FFFFFF']).toContain(ink);
+    expect(fill).toBeTruthy();
+  }
+});
+
+test('waffle has exactly a hundred squares that match the shares', async ({ page: tab }) => {
+  await ready(tab, 'chart-whole');
+  await expect(tab.locator('#cw-waffle rect.chart-svg__mark')).toHaveCount(100);
+  const t = await tableOf(tab, '#cw-waffle [data-chart]');
+  const squares = (await t.locator('tbody tr td:last-child').allTextContents()).map(Number);
+  expect(squares.reduce((a, b) => a + b, 0)).toBe(100);
+});
+
+test('Sankey colours only flows leaving a coloured node, and lists every flow', async ({ page: tab }) => {
+  await ready(tab, 'chart-flow');
+  const links = tab.locator('#cf-sankey path.chart-sankey__link');
+  await expect(links).toHaveCount(9);
+  const slots = await links.evaluateAll((ls) => ls.map((l) => l.getAttribute('data-slot')));
+  expect(slots.filter((s) => s === 'other')).toHaveLength(4); // the four flows out of quarantine and hospital
+  const t = await tableOf(tab, '#cf-sankey [data-chart]');
+  await expect(t.locator('tbody tr')).toHaveCount(9);
+});
+
+test('timeline draws spans, milestones and today; punch card notes its biggest dot', async ({ page: tab }) => {
+  await ready(tab, 'chart-calendar');
+  await expect(tab.locator('#cc-timeline svg')).toContainText('Today');
+  const t = await tableOf(tab, '#cc-timeline [data-chart]');
+  await expect(t.locator('tbody tr').filter({ hasText: 'Milestone' })).toHaveCount(2);
+  await expect(tab.locator('#cc-punch .chart__note')).toContainText('the biggest dot is 95 hundred');
+});
+
+test('radar shows each profile with a legend; small multiples share one scale', async ({ page: tab }) => {
+  await ready(tab, 'chart-profiles');
+  await expect(tab.locator('#cr-radar .chart__legend li')).toHaveText(['October', 'November']);
+  await expect(tab.locator('#cr-radar .MuiRadarChart-gridStripe').first()).toHaveCSS('fill', 'none');
+  await expect(tab.locator('#cr-multiples .chart-multiples__panel')).toHaveCount(6);
+  await expect(tab.locator('#cr-multiples .chart__note')).toHaveText('Every panel uses the same scale, 66 to 88 kg.');
 });

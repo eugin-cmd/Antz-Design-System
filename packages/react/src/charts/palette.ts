@@ -74,6 +74,13 @@ export function slotColor(p: ChartPalette, slot: SeriesSlot | number): string {
   return i >= 0 && i < MAX_SERIES ? p.series[i] : p.series[7];
 }
 
+/** Label ink for text drawn on a fill: dark text ink or white, whichever contrasts more with that fill. */
+export function inkOn(fill: string, dark = '#0E1512', light = '#FFFFFF'): string {
+  const lin = (h: string) => { const m = h.replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i); if (!m) return 1; const [r, g, b] = m.slice(1).map((x) => { const c = parseInt(x, 16) / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  const f = lin(fill); return ratio(f, lin(dark)) >= ratio(f, lin(light)) ? dark : light;
+}
+
 /** ' kg', ' °C' and so on; '%' sits right after the number. */
 export const unitSuffix = (unit?: string) => (!unit ? '' : unit === '%' ? '%' : ` ${unit}`);
 

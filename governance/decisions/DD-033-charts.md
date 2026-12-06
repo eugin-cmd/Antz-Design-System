@@ -51,6 +51,15 @@ greys, darker worse), `BoxPlot` (quartiles, median, whiskers at 1.5 × IQR, outl
 tooltip as the library. Docs: Distribution, Funnel and waterfall, Calendar heatmap and Animal populations pages; lollipop
 and bullet on Bar and column; bubble on Scatter and bubble.
 
+## Batch 3 (6 December 2026)
+`Radar` on the MIT core (grid in the axis colour, no stripes; three profiles at most). As Antz SVG: `Treemap` (squarified,
+biggest first, seven parts then Other; label ink chosen per tile for contrast), `Waffle` (a hundred squares by largest
+remainder), `Sankey` (flows sized by value; only flows leaving a coloured node are coloured, mixed flows further on stay
+neutral; labels keep a surface halo), `Timeline` (spans as bars, single days as diamonds, a today line), `PunchCard` (dot area
+by value per weekday and hour) and `SmallMultiples` (one small line per animal or site on one shared scale, stated under the
+panels). Docs: Treemap and waffle, Radar and small multiples; Sankey on Flow charts; timeline and punch card on Time and
+calendar. The catalogue in this record is complete; maps wait for a decision on map data.
+
 ## Notes
 Coral (series 2) sits near the warning status colour and sky (series 6) near info. That is allowed because a status is
 never shown by colour alone.

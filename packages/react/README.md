@@ -155,6 +155,13 @@ A separate entry point, so the main package stays dependency-free. Install the c
 | `CalendarHeatmap` | A value per day across months |
 | `PopulationPyramid` | Animals by age band and sex |
 | `Survivorship` | Share still alive by age, with the half-way line |
+| `Treemap` | Many parts of a whole as rectangles, biggest first |
+| `Waffle` | A few parts of a whole as a hundred squares |
+| `Sankey` | Flows between places or stages, sized by amount |
+| `Timeline` | Spans and milestones over dates (Gantt), with today |
+| `PunchCard` | Amounts by weekday and hour as dot area |
+| `Radar` | One profile across measures on a shared scale |
+| `SmallMultiples` | The same small chart per animal or site, one scale |
 
 Colours come from the chart tokens (`--color-chart-series-1..7`, `-other`), so charts follow light, dark and high contrast.
 

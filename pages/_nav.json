@@ -431,8 +431,16 @@
           "title": "Donut, sparkline and gauge"
         },
         {
+          "href": "chart-whole.html",
+          "title": "Treemap and waffle"
+        },
+        {
           "href": "chart-scatter.html",
           "title": "Scatter and bubble"
+        },
+        {
+          "href": "chart-profiles.html",
+          "title": "Radar and small multiples"
         },
         {
           "href": "chart-distribution.html",
@@ -440,11 +448,11 @@
         },
         {
           "href": "chart-flow.html",
-          "title": "Funnel and waterfall"
+          "title": "Flow charts"
         },
         {
           "href": "chart-calendar.html",
-          "title": "Calendar heatmap"
+          "title": "Time and calendar"
         },
         {
           "href": "chart-populations.html",

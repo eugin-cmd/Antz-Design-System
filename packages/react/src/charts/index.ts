@@ -9,3 +9,6 @@ export { Lollipop, Bullet, type LollipopProps, type BulletProps, type BulletItem
 export { Histogram, BoxPlot, type HistogramProps, type BoxPlotProps, type BoxGroup, type BoxStats } from './Distribution';
 export { Funnel, Waterfall, type FunnelProps, type WaterfallProps, type WaterfallStep } from './Flow';
 export { Bubble, CalendarHeatmap, PopulationPyramid, Survivorship, type BubbleProps, type BubblePoint, type CalendarHeatmapProps, type PyramidProps, type SurvivorshipProps } from './Time';
+export { Treemap, Waffle, type TreemapProps, type WaffleProps } from './Whole';
+export { Sankey, type SankeyProps, type SankeyNode, type SankeyLink } from './Sankey';
+export { Timeline, PunchCard, Radar, SmallMultiples, type TimelineProps, type TimelineItem, type PunchCardProps, type RadarProps, type SmallMultiplesProps } from './Schedule';

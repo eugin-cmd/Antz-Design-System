@@ -3846,3 +3846,10 @@ a.reading-summary:hover { background: var(--color-surface-hover); }
 .chart__scale i { display: inline-block; width: var(--space-3); height: var(--space-3); border-radius: var(--radius-xs); }
 .chart__scale span:first-child { margin-inline-end: var(--space-1); }
 .chart__scale span:last-child { margin-inline-start: var(--space-1); }
+.chart-sankey__link { fill-opacity: .38; transition: fill-opacity var(--duration-fast) var(--ease-standard); }
+.chart-sankey__link:hover, .chart-sankey__link:focus-visible { fill-opacity: .7; }
+.chart-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: var(--space-3) var(--space-4); }
+.chart-multiples__panel { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; margin: 0; }
+.chart-multiples__panel figcaption { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); }
+.chart-multiples__panel figcaption span { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+.chart-svg__halo { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }

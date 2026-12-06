@@ -2637,6 +2637,20 @@
       "family": "data-viz",
       "status": "beta",
       "docs": "pages/charts.html"
+    },
+    {
+      "block": "chart-sankey",
+      "level": "molecule",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
+    },
+    {
+      "block": "chart-multiples",
+      "level": "molecule",
+      "family": "data-viz",
+      "status": "beta",
+      "docs": "pages/charts.html"
     }
   ]
 }
