@@ -1199,6 +1199,11 @@
           "$value": "{coral.35}"
         }
       }
+    },
+    "glass-strong": {
+      "$type": "color",
+      "$value": "{alpha.glass-strong-light}",
+      "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
     }
   },
   "hue": {

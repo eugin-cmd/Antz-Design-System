@@ -2,6 +2,15 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Glass (DD-034)
+Glass as a treatment, not a theme (the System Owner chose it over a full glass theme):
+- **Glass navigation:** `.shell--glass` makes the top bar glass with content scrolling under it, floats the rail, and on phones floats the tab bar as a glass pill.
+- **`--color-glass-strong`:** glass that keeps text and secondary text at 4.5:1 even over black or white; solid in high contrast. The contrast gate now checks translucent colours at their worst case.
+- **Solid fallbacks** for reduce transparency (OS setting or `data-transparency="reduce"`), high contrast and browsers without blur, also for the existing dock and folded header.
+- Docs: Foundations › Glass; Screens › Lab dashboard and Patient record with glass navigation.
+
 ## 1.2.0-beta.19 (6 December 2026)
 
 **Charts for Antz dashboards** (DD-033, TD-006). A full chart collection with every colour from the colour system: 22 chart tokens (seven series colours and Other, an amounts ramp, an above-and-below scale), all steps of existing colour families, chosen by a validator for colour-blind separation in light and dark and checked at 3:1 in all four modes. Twenty-three chart components in a new entry point, `@antz/react/charts`, built on MUI X Charts (MIT; the paid edition is not used): bars and columns, lines and areas, donut, sparkline, gauge, scatter, bubble, lollipop, bullet, histogram, box plot, funnel, waterfall, Sankey, treemap, waffle, calendar heatmap, timeline and Gantt, punch card, radar, small multiples, population pyramid and survivorship curve. Every chart sits in one frame with a legend and a Table view, follows light, dark and high contrast, stops animating under reduced motion, and its custom parts work from the keyboard. A new Charts section on the docs site has eleven pages with live examples. The Design System Agent can build them: React examples for products and HTML examples for /systemprototype screens on every chart page.

@@ -629,6 +629,11 @@
           "$value": "{coral.70}"
         }
       }
+    },
+    "glass-strong": {
+      "$type": "color",
+      "$value": "{alpha.glass-strong-dark}",
+      "$description": "Navigation glass over scrolling content (DD-034)."
     }
   },
   "hue": {

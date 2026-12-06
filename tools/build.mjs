@@ -179,6 +179,8 @@ const PAIRS = [
   // Stat panels on a wash: figures (large text, 3:1) and labels (4.5:1) on every stop
   ...['mint', 'rose', 'butter', 'aqua', 'sky', 'pink'].flatMap((w) => [['color.accent.text', `gradient-stop.${w}`, U], ['color.text', `gradient-stop.${w}`, T], ['color.text.secondary', `gradient-stop.${w}`, T]]),
   ...['green', 'teal', 'sky', 'coral', 'amber', 'violet', 'navy'].flatMap((h) => [[`hue.${h}.ink`, `hue.${h}.soft`, T], [`hue.${h}`, 'color.surface', U]]),
+  // Navigation glass (DD-034): text and secondary text on glass over any content, worst case over black and white
+  ['color.text', 'color.glass-strong', T], ['color.text.secondary', 'color.glass-strong', T],
   // Chart series (DD-033): every slot is a mark, 3:1 on the chart surface and the raised surface in every mode
   ...['1', '2', '3', '4', '5', '6', '7', 'other'].flatMap((n) => [[`color.chart.series.${n}`, 'color.surface', U], [`color.chart.series.${n}`, 'color.surface.raised', U]]),
 ];
@@ -188,8 +190,10 @@ for (const m of Object.keys(MODES)) {
   for (const [fg, bg, min] of PAIRS) {
     const a = resolved[m].get(fg), b = resolved[m].get(bg);
     if (!a || !b) { errors.push(`contrast pair ${fg} on ${bg}: token missing`); continue; }
-    if (a.length !== 7 || b.length !== 7) continue;
-    const r = ratio(a, b);
+    if (a.length !== 7 || (b.length !== 7 && b.length !== 9)) continue;
+    // A translucent background (glass, DD-034) is checked at its worst: composited over black and over white.
+    const over = (hex, under) => '#' + [1, 3, 5].map((i) => { const al = parseInt(hex.slice(7, 9), 16) / 255; return Math.round(parseInt(hex.slice(i, i + 2), 16) * al + parseInt(under.slice(i, i + 2), 16) * (1 - al)).toString(16).padStart(2, '0'); }).join('').toUpperCase();
+    const r = b.length === 9 ? Math.min(ratio(a, over(b, '#000000')), ratio(a, over(b, '#FFFFFF'))) : ratio(a, b);
     const ok = r >= min;
     if (!ok) gateFails++;
     report.push({ m, fg, bg, a, b, r, min, ok });

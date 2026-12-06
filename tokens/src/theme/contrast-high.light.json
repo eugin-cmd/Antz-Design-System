@@ -96,6 +96,11 @@
         "$type": "color",
         "$value": "{sky.30}"
       }
+    },
+    "glass-strong": {
+      "$type": "color",
+      "$value": "{ink.0}",
+      "$description": "High contrast: glass is solid (DD-034)."
     }
   }
 }

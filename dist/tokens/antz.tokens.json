@@ -1242,6 +1242,16 @@
           "$type": "color",
           "$value": "#FFFFFFB8",
           "$description": "White at 72%: bar fills on vivid gradients"
+        },
+        "glass-strong-light": {
+          "$type": "color",
+          "$value": "#FFFFFFCC",
+          "$description": "Glass that carries text over any content (DD-034): 80% white keeps text and secondary text at 4.5:1 even over black."
+        },
+        "glass-strong-dark": {
+          "$type": "color",
+          "$value": "#141F1AD1",
+          "$description": "Glass that carries text over any content (DD-034): 82% night keeps text and secondary text at 4.5:1 even over white."
         }
       },
       "lagoon": {
@@ -3896,6 +3906,11 @@
               "$value": "#A02104"
             }
           }
+        },
+        "glass-strong": {
+          "$type": "color",
+          "$value": "#FFFFFFCC",
+          "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
         }
       },
       "hue": {
@@ -5517,6 +5532,16 @@
           "$type": "color",
           "$value": "#FFFFFFB8",
           "$description": "White at 72%: bar fills on vivid gradients"
+        },
+        "glass-strong-light": {
+          "$type": "color",
+          "$value": "#FFFFFFCC",
+          "$description": "Glass that carries text over any content (DD-034): 80% white keeps text and secondary text at 4.5:1 even over black."
+        },
+        "glass-strong-dark": {
+          "$type": "color",
+          "$value": "#141F1AD1",
+          "$description": "Glass that carries text over any content (DD-034): 82% night keeps text and secondary text at 4.5:1 even over white."
         }
       },
       "lagoon": {
@@ -8171,6 +8196,11 @@
               "$value": "#FF8A70"
             }
           }
+        },
+        "glass-strong": {
+          "$type": "color",
+          "$value": "#141F1AD1",
+          "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
         }
       },
       "hue": {
@@ -9792,6 +9822,16 @@
           "$type": "color",
           "$value": "#FFFFFFB8",
           "$description": "White at 72%: bar fills on vivid gradients"
+        },
+        "glass-strong-light": {
+          "$type": "color",
+          "$value": "#FFFFFFCC",
+          "$description": "Glass that carries text over any content (DD-034): 80% white keeps text and secondary text at 4.5:1 even over black."
+        },
+        "glass-strong-dark": {
+          "$type": "color",
+          "$value": "#141F1AD1",
+          "$description": "Glass that carries text over any content (DD-034): 82% night keeps text and secondary text at 4.5:1 even over white."
         }
       },
       "lagoon": {
@@ -12446,6 +12486,11 @@
               "$value": "#A02104"
             }
           }
+        },
+        "glass-strong": {
+          "$type": "color",
+          "$value": "#FFFFFF",
+          "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
         }
       },
       "hue": {
@@ -14067,6 +14112,16 @@
           "$type": "color",
           "$value": "#FFFFFFB8",
           "$description": "White at 72%: bar fills on vivid gradients"
+        },
+        "glass-strong-light": {
+          "$type": "color",
+          "$value": "#FFFFFFCC",
+          "$description": "Glass that carries text over any content (DD-034): 80% white keeps text and secondary text at 4.5:1 even over black."
+        },
+        "glass-strong-dark": {
+          "$type": "color",
+          "$value": "#141F1AD1",
+          "$description": "Glass that carries text over any content (DD-034): 82% night keeps text and secondary text at 4.5:1 even over white."
         }
       },
       "lagoon": {
@@ -16721,6 +16776,11 @@
               "$value": "#FF8A70"
             }
           }
+        },
+        "glass-strong": {
+          "$type": "color",
+          "$value": "#1A2620",
+          "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
         }
       },
       "hue": {

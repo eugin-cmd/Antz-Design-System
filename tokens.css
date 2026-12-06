@@ -344,6 +344,8 @@
   --alpha-glass-on-media: #FFFFFF29;
   --alpha-glass-line-on-media: #FFFFFF52;
   --alpha-bar-on-media: #FFFFFFB8;
+  --alpha-glass-strong-light: #FFFFFFCC;
+  --alpha-glass-strong-dark: #141F1AD1;
 
   /* lagoon */
   --lagoon-0: #000000;
@@ -987,6 +989,7 @@
   --color-chart-div-high-1: var(--coral-80);
   --color-chart-div-high-2: var(--coral-60);
   --color-chart-div-high-3: var(--coral-35);
+  --color-glass-strong: var(--alpha-glass-strong-light);
 
   /* hue */
   --hue-green: var(--green-40);
@@ -1227,6 +1230,7 @@
     --color-chart-div-high-1: var(--coral-30);
     --color-chart-div-high-2: var(--coral-50);
     --color-chart-div-high-3: var(--coral-70);
+    --color-glass-strong: var(--alpha-glass-strong-dark);
 
     /* hue */
     --hue-green: var(--green-80);
@@ -1421,6 +1425,7 @@
   --color-chart-div-high-1: var(--coral-30);
   --color-chart-div-high-2: var(--coral-50);
   --color-chart-div-high-3: var(--coral-70);
+  --color-glass-strong: var(--alpha-glass-strong-dark);
 
   /* hue */
   --hue-green: var(--green-80);
@@ -1492,6 +1497,7 @@
     --color-caution-text: var(--amber-30);
     --color-danger-text: var(--red-30);
     --color-info-text: var(--sky-30);
+    --color-glass-strong: var(--ink-0);
   }
 }
 :root[data-contrast="high"] {
@@ -1516,6 +1522,7 @@
   --color-caution-text: var(--amber-30);
   --color-danger-text: var(--red-30);
   --color-info-text: var(--sky-30);
+  --color-glass-strong: var(--ink-0);
 }
 
 /* High contrast, dark */
@@ -1541,6 +1548,7 @@
     --color-caution-text: var(--amber-90);
     --color-danger-text: var(--red-90);
     --color-info-text: var(--sky-90);
+    --color-glass-strong: var(--night-15);
     --color-text-on-accent: var(--green-10);
   }
 }
@@ -1566,6 +1574,7 @@
     --color-caution-text: var(--amber-90);
     --color-danger-text: var(--red-90);
     --color-info-text: var(--sky-90);
+    --color-glass-strong: var(--night-15);
     --color-text-on-accent: var(--green-10);
   }
 }
@@ -1590,6 +1599,7 @@
   --color-caution-text: var(--amber-90);
   --color-danger-text: var(--red-90);
   --color-info-text: var(--sky-90);
+  --color-glass-strong: var(--night-15);
   --color-text-on-accent: var(--green-10);
 }
 /* High contrast, dark: the page forces dark while the OS asks for more contrast */
@@ -1615,6 +1625,7 @@
     --color-caution-text: var(--amber-90);
     --color-danger-text: var(--red-90);
     --color-info-text: var(--sky-90);
+    --color-glass-strong: var(--night-15);
     --color-text-on-accent: var(--green-10);
   }
 }

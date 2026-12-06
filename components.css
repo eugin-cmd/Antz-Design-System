@@ -3855,3 +3855,28 @@ a.reading-summary:hover { background: var(--color-surface-hover); }
 .chart-svg__halo { paint-order: stroke; stroke: var(--color-surface); stroke-width: 4px; stroke-linejoin: round; }
 /* Reduced motion: the chart library's own hover fades and entrance animations stop (its charts also get skipAnimation) */
 @media (prefers-reduced-motion: reduce) { .chart svg *, .chart-spark svg * { transition: none !important; animation: none !important; } }
+
+/* ── Glass navigation (DD-034) ─────────────────────────────────────────────── */
+/* Opt in with .shell--glass: the top bar and the rail float as glass and content scrolls beneath them. Glass is for
+   navigation over moving content and for parts on photos; cards, tables, forms, sheets and charts stay solid.
+   --color-glass-strong keeps text and secondary text at 4.5:1 over any content (checked over black and white). */
+.shell--glass { position: relative; }
+.shell--glass > .shell__main { position: relative; }
+.shell--glass .topbar { position: absolute; inset: 0 0 auto; z-index: var(--z-sticky); background: var(--color-glass-strong); box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--color-glass-border); -webkit-backdrop-filter: blur(var(--size-blur-glass)) saturate(160%); backdrop-filter: blur(var(--size-blur-glass)) saturate(160%); }
+.shell--glass .shell__main > .topbar + * { padding-top: calc(var(--size-control-lg) + var(--space-8)); scroll-padding-top: calc(var(--size-control-lg) + var(--space-8)); }
+.shell--glass > .tabbar { position: absolute; inset: auto var(--space-2) var(--space-2); z-index: var(--z-sticky); border-radius: var(--radius-2xl); background: var(--color-glass-strong); box-shadow: inset 0 0 0 var(--border-width) var(--color-glass-border), var(--shadow-md); -webkit-backdrop-filter: blur(var(--size-blur-glass)) saturate(160%); backdrop-filter: blur(var(--size-blur-glass)) saturate(160%); }
+.shell--glass .shell__main > :last-child { padding-bottom: calc(var(--size-control-lg) * 2 + var(--space-4)); }
+@container shell (min-width: 600px) {
+  .shell--glass > .tabbar { position: relative; inset: auto; align-self: stretch; margin: var(--space-2) 0 var(--space-2) var(--space-2); }
+  .shell--glass .shell__main > :last-child { padding-bottom: var(--space-5); }
+  .shell--glass .shell__main > .topbar + * { padding-top: calc(var(--size-control-lg) + var(--space-10)); }
+}
+/* Solid fallbacks: reduced transparency (the OS setting, or data-transparency="reduce" on any ancestor), high contrast
+   (the token is already solid), and browsers without backdrop blur. */
+@media (prefers-reduced-transparency: reduce) {
+  .shell--glass :is(.topbar, .tabbar), .dock, .quick-dock, .home-head.is-folded { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--color-surface-raised); }
+}
+[data-transparency="reduce"] .shell--glass :is(.topbar, .tabbar), [data-transparency="reduce"] :is(.dock, .quick-dock, .home-head.is-folded) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--color-surface-raised); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .shell--glass :is(.topbar, .tabbar) { background: var(--color-surface-raised); }
+}

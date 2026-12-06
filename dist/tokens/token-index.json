@@ -3259,6 +3259,28 @@
       "dark-hc": "#FFFFFFB8"
     },
     {
+      "name": "alpha.glass-strong-light",
+      "css": "--alpha-glass-strong-light",
+      "type": "color",
+      "tier": "primitive",
+      "description": "Glass that carries text over any content (DD-034): 80% white keeps text and secondary text at 4.5:1 even over black.",
+      "light": "#FFFFFFCC",
+      "dark": "#FFFFFFCC",
+      "light-hc": "#FFFFFFCC",
+      "dark-hc": "#FFFFFFCC"
+    },
+    {
+      "name": "alpha.glass-strong-dark",
+      "css": "--alpha-glass-strong-dark",
+      "type": "color",
+      "tier": "primitive",
+      "description": "Glass that carries text over any content (DD-034): 82% night keeps text and secondary text at 4.5:1 even over white.",
+      "light": "#141F1AD1",
+      "dark": "#141F1AD1",
+      "light-hc": "#141F1AD1",
+      "dark-hc": "#141F1AD1"
+    },
+    {
       "name": "lagoon.0",
       "css": "--lagoon-0",
       "type": "color",
@@ -10075,6 +10097,19 @@
       "dark-hc": "#FF8A70",
       "ref": "coral.35",
       "darkRef": "coral.70"
+    },
+    {
+      "name": "color.glass-strong",
+      "css": "--color-glass-strong",
+      "type": "color",
+      "tier": "semantic",
+      "description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only.",
+      "light": "#FFFFFFCC",
+      "dark": "#141F1AD1",
+      "light-hc": "#FFFFFF",
+      "dark-hc": "#1A2620",
+      "ref": "alpha.glass-strong-light",
+      "darkRef": "alpha.glass-strong-dark"
     },
     {
       "name": "hue.green",

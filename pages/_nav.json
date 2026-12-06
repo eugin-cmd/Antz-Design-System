@@ -82,6 +82,10 @@
           "isNew": true
         },
         {
+          "href": "glass.html",
+          "title": "Glass"
+        },
+        {
           "href": "icons.html",
           "title": "Icons"
         },
@@ -825,6 +829,14 @@
         {
           "href": "screen-date.html",
           "title": "Set a date"
+        },
+        {
+          "href": "screen-glass-lab.html",
+          "title": "Lab dashboard, glass navigation"
+        },
+        {
+          "href": "screen-glass-record.html",
+          "title": "Patient record, glass navigation"
         }
       ]
     },
