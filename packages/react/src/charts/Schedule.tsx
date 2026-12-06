@@ -1,6 +1,6 @@
 import { RadarChart } from '@mui/x-charts/RadarChart';
 import { ChartFrame } from './ChartFrame';
-import { fmtNumber, inkOn, slotColor, unitSuffix, useChartPalette, type SeriesSlot } from './palette';
+import { fmtNumber, inkOn, slotColor, unitSuffix, useChartPalette, useReducedMotion, type SeriesSlot } from './palette';
 import { chartSx, tooltipSx } from './style';
 import { linear, SvgPlot, useTip } from './svg';
 
@@ -13,7 +13,7 @@ export interface TimelineProps { title: string; description?: string; categories
 
 /** Timeline and Gantt: who or what is in which period, with milestones and a today line (DD-033). */
 export function Timeline({ title, description, categories, rows, today, locale = 'en-IN' }: TimelineProps) {
-  const p = useChartPalette(); const tip = useTip();
+  const p = useChartPalette(); const reduced = useReducedMotion(); const tip = useTip();
   const cat = new Map(categories.map((c, i) => [c.key, { ...c, color: slotColor(p, c.slot ?? i) }]));
   const all = rows.flatMap((r) => r.items.flatMap((it) => [toT(it.start), toT(it.end ?? it.start)]));
   const t0 = Math.min(...all), t1 = Math.max(...all) + DAY;
@@ -54,7 +54,7 @@ export interface PunchCardProps { title: string; description?: string; rows: str
 
 /** Punch card: when things happen, one dot per row and column, dot area by value (DD-033). */
 export function PunchCard({ title, description, rows, columns, values, unit, slot = '1', locale }: PunchCardProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit); const tip = useTip();
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit); const tip = useTip();
   const max = Math.max(1, ...values.flat()), L = 44, T = 4, B = 24, h = T + rows.length * 30 + B;
   return (
     <ChartFrame title={title} description={description} table={{ columns: ['', ...columns], rows: rows.map((r, i) => [r, ...values[i].map((v) => fmt(v))]) }}>
@@ -81,12 +81,12 @@ export interface RadarProps { title: string; description?: string; /** The measu
 
 /** Radar chart: one profile across several measures on a shared scale, e.g. the five welfare domains. Three profiles at most (DD-033). */
 export function Radar({ title, description, metrics, max, series, unit, height = 320, locale }: RadarProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
   const ss = series.slice(0, 3);
   return (
     <ChartFrame title={title} description={description} legend={ss.map((s, i) => ({ label: s.label, color: slotColor(p, s.slot ?? i) }))}
       table={{ columns: ['Measure', ...ss.map((s) => s.label)], rows: metrics.map((m, i) => [m, ...ss.map((s) => `${fmt(s.data[i])}${sfx}`)]) }}>
-      <RadarChart height={height} hideLegend radar={{ max, metrics }} margin={{ top: 24, bottom: 24, left: 40, right: 40 }}
+      <RadarChart skipAnimation={reduced} height={height} hideLegend radar={{ max, metrics }} margin={{ top: 24, bottom: 24, left: 40, right: 40 }}
         series={ss.map((s, i) => ({ label: s.label, data: s.data, color: slotColor(p, s.slot ?? i), fillArea: true, valueFormatter: (v: number | null) => (v == null ? '' : `${fmt(v)}${sfx}`) }))}
         sx={{ ...chartSx(p), '& .MuiRadarChart-gridStripe': { fill: 'none' }, '& .MuiRadarChart-gridRadial, & .MuiRadarChart-gridDivider': { stroke: p.axis, strokeOpacity: 0.6 }, '& .MuiRadarChart-seriesArea': { fillOpacity: 0.14, strokeWidth: 2 }, '& .MuiRadarChart-seriesMark': { stroke: p.surface, strokeWidth: 2 }, '& text': { fill: p.textSecondary, fontSize: 'var(--text-xs)', fontFamily: 'var(--font-body)' } }}
         slotProps={{ tooltip: { sx: tooltipSx(p) } as object }} />
@@ -99,7 +99,7 @@ export interface SmallMultiplesProps { title: string; description?: string; /** 
 
 /** Small multiples: the same small line for many animals or sites, on one shared scale, so the shapes compare fairly (DD-033). */
 export function SmallMultiples({ title, description, x, panels, unit, slot = '1', locale }: SmallMultiplesProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
   const vals = panels.flatMap((q) => q.data.filter((v): v is number => v != null));
   const lo = Math.min(...vals), hi = Math.max(...vals), c = slotColor(p, slot);
   return (

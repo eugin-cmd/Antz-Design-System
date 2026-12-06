@@ -1,7 +1,7 @@
 import { LineChart as MuiLineChart } from '@mui/x-charts/LineChart';
 import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
 import { ChartFrame, type LegendItem } from './ChartFrame';
-import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette } from './palette';
+import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette, useReducedMotion } from './palette';
 import { chartSx, tooltipSx } from './style';
 import type { ChartSeries } from './Bars';
 
@@ -31,7 +31,7 @@ const defaultX = (locale: string) => (v: string | number | Date) => (v instanceo
 
 /** Line and area charts: change over time (DD-033). */
 export function Lines({ title, description, x, series, fill = 'line', step, band, target, unit, height = 280, formatX, locale = 'en-IN', yMin, yMax }: LinesProps) {
-  const p = useChartPalette();
+  const p = useChartPalette(); const reduced = useReducedMotion();
   const fmt = fmtNumber(locale);
   const fx = formatX ?? defaultX(locale);
   const shown = series.slice(0, MAX_SERIES);
@@ -47,7 +47,7 @@ export function Lines({ title, description, x, series, fill = 'line', step, band
     <ChartFrame title={title} description={description} legend={legend.length > 1 ? legend : undefined}
       table={{ columns: ['', ...shown.map((s) => s.label), ...(band ? [`${band.label} (low – high)`] : [])].map((c, i) => (i === 0 ? (isDate ? 'Date' : 'Point') : c)),
         rows: x.map((xv, i) => [fx(xv), ...shown.map((s) => valueFormatter(s.data[i] ?? null)), ...(band ? [`${fmt(band.low)} – ${fmt(band.high)}${suffix}`] : [])]) }}>
-      <MuiLineChart
+      <MuiLineChart skipAnimation={reduced}
         height={height}
         xAxis={[{ data: x, scaleType: isDate ? 'time' : 'point', valueFormatter: (v: string | number | Date) => fx(v) }]}
         yAxis={[{ valueFormatter: (v: number | null) => fmt(v), width: 48, min: fill === 'line' ? yMin : yMin ?? 0, max: yMax }]}

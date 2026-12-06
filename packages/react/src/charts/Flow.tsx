@@ -1,6 +1,6 @@
 import { BarChart as MuiBarChart } from '@mui/x-charts/BarChart';
 import { ChartFrame } from './ChartFrame';
-import { fmtNumber, slotColor, unitSuffix, useChartPalette, type SeriesSlot } from './palette';
+import { fmtNumber, slotColor, unitSuffix, useChartPalette, useReducedMotion, type SeriesSlot } from './palette';
 import { bandLabels, chartSx, tooltipSx } from './style';
 import { SvgPlot, useTip } from './svg';
 
@@ -9,7 +9,7 @@ export interface FunnelProps { title: string; description?: string; stages: { la
 
 /** Funnel: a process where each stage keeps part of the last. Share carried on is said in words between stages (DD-033). */
 export function Funnel({ title, description, stages, unit, slot = '1', locale }: FunnelProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit); const tip = useTip();
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit); const tip = useTip();
   const first = stages[0]?.value || 1, rowH = 40, gap = 22, labelW = 150, h = stages.length * rowH + (stages.length - 1) * gap + 8;
   const pct = (a: number, b: number) => `${Math.round((a / (b || 1)) * 100)}%`;
   return (
@@ -39,7 +39,7 @@ export interface WaterfallProps { title: string; description?: string; start: { 
 
 /** Waterfall: from a starting total through each increase and decrease to the result (DD-033). */
 export function Waterfall({ title, description, start, steps, unit, height = 300, locale }: WaterfallProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
   const labels = [start.label], base: (number | null)[] = [0], up: (number | null)[] = [null], down: (number | null)[] = [null], tot: (number | null)[] = [start.value];
   const rows: (string | number)[][] = [[start.label, '', `${fmt(start.value)}${sfx}`]];
   let run = start.value;
@@ -56,7 +56,7 @@ export function Waterfall({ title, description, start, steps, unit, height = 300
   return (
     <ChartFrame title={title} description={description} legend={[{ label: 'Increase', color: inc }, { label: 'Decrease', color: dec }, { label: 'Total', color: total }]}
       table={{ columns: ['Step', 'Change', 'Running total'], rows }}>
-      <MuiBarChart height={height} hideLegend borderRadius={3} grid={{ horizontal: true }}
+      <MuiBarChart skipAnimation={reduced} height={height} hideLegend borderRadius={3} grid={{ horizontal: true }}
         xAxis={[{ scaleType: 'band', data: labels, categoryGapRatio: 0.35, ...bandLabels(labels) }]}
         yAxis={[{ width: 52, valueFormatter: (v: number | null) => fmt(v), min: 0 }]}
         series={[

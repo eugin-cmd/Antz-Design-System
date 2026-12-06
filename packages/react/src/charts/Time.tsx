@@ -1,7 +1,7 @@
 import { BarChart as MuiBarChart } from '@mui/x-charts/BarChart';
 import { ChartFrame } from './ChartFrame';
 import { Lines } from './Lines';
-import { fmtNumber, slotColor, unitSuffix, useChartPalette, type SeriesSlot } from './palette';
+import { fmtNumber, slotColor, unitSuffix, useChartPalette, useReducedMotion, type SeriesSlot } from './palette';
 import { chartSx, tooltipSx } from './style';
 import { linear, niceTicks, SvgPlot, useTip, XAxis, YAxis } from './svg';
 
@@ -11,7 +11,7 @@ export interface BubbleProps { title: string; description?: string; series: { la
 
 /** Bubble chart: x and y as in a scatter, and a third measure as the dot's area. Three series at most (DD-033). */
 export function Bubble({ title, description, series, xLabel, yLabel, sizeLabel, xUnit, yUnit, sizeUnit, height = 320, locale }: BubbleProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const tip = useTip();
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const tip = useTip();
   const ss = series.slice(0, 3), pts = ss.flatMap((s) => s.data);
   const xt = niceTicks(Math.min(...pts.map((d) => d.x)), Math.max(...pts.map((d) => d.x)), 6), yt = niceTicks(Math.min(...pts.map((d) => d.y)), Math.max(...pts.map((d) => d.y)), 5);
   const smax = Math.max(...pts.map((d) => d.size)), L = 52, T = 12, B = 40;
@@ -47,7 +47,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10);
 
 /** Calendar heatmap: a value per day, weeks across and weekdays down, darker for more (DD-033). */
 export function CalendarHeatmap({ title, description, data, from, to, unit, countLabel = 'records', locale = 'en-IN' }: CalendarHeatmapProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const tip = useTip();
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const tip = useTip();
   const map = new Map(data.map((d) => [d.date, d.value]));
   const start = new Date(`${from}T00:00:00Z`), end = new Date(`${to}T00:00:00Z`);
   const lead = (start.getUTCDay() + 6) % 7; // Monday first
@@ -84,13 +84,13 @@ export interface PyramidProps { title: string; description?: string; /** Age ban
 
 /** Population pyramid: animals by age band, males to the left and females to the right. The oldest band is at the top (DD-033). */
 export function PopulationPyramid({ title, description, ages, males, females, height, locale }: PyramidProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale);
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale);
   const order = ages.map((_, i) => ages.length - 1 - i); // oldest at the top
   const max = Math.max(...males, ...females), ticks = niceTicks(0, max, 3), lim = ticks[ticks.length - 1];
   return (
     <ChartFrame title={title} description={description} legend={[{ label: 'Males', color: slotColor(p, '1') }, { label: 'Females', color: slotColor(p, '2') }]}
       table={{ columns: ['Age', 'Males', 'Females', 'Total'], rows: ages.map((a, i) => [a, males[i], females[i], males[i] + females[i]]) }}>
-      <MuiBarChart height={height ?? Math.max(220, ages.length * 30 + 40)} layout="horizontal" hideLegend borderRadius={3} grid={{ vertical: true }}
+      <MuiBarChart skipAnimation={reduced} height={height ?? Math.max(220, ages.length * 30 + 40)} layout="horizontal" hideLegend borderRadius={3} grid={{ vertical: true }}
         yAxis={[{ scaleType: 'band', data: order.map((i) => ages[i]), width: 64, categoryGapRatio: 0.25 }]}
         xAxis={[{ min: -lim, max: lim, valueFormatter: (v: number | null) => fmt(Math.abs(v ?? 0)) }]}
         series={[

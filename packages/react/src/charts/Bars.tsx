@@ -1,7 +1,7 @@
 import { BarChart as MuiBarChart } from '@mui/x-charts/BarChart';
 import { ChartsReferenceLine } from '@mui/x-charts/ChartsReferenceLine';
 import { ChartFrame, type LegendItem } from './ChartFrame';
-import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette, type SeriesSlot } from './palette';
+import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette, useReducedMotion, type SeriesSlot } from './palette';
 import { bandLabels, chartSx, tooltipSx } from './style';
 
 export interface ChartSeries { label: string; data: (number | null)[]; /** Fixed colour slot; defaults to the series' position. */ slot?: SeriesSlot }
@@ -26,7 +26,7 @@ export interface BarsProps {
 
 /** Column and bar charts: compare amounts across categories (DD-033). */
 export function Bars({ title, description, categories, series, orientation = 'columns', layout = 'grouped', target, unit, height = 280, showValues, locale }: BarsProps) {
-  const p = useChartPalette();
+  const p = useChartPalette(); const reduced = useReducedMotion();
   const fmt = fmtNumber(locale);
   const shown = series.slice(0, MAX_SERIES);
   const stack = layout === 'grouped' ? undefined : 'total';
@@ -39,7 +39,7 @@ export function Bars({ title, description, categories, series, orientation = 'co
   return (
     <ChartFrame title={title} description={description} legend={legend}
       table={{ columns: ['Category', ...shown.map((s) => s.label)], rows: categories.map((c, i) => [c, ...shown.map((s) => valueFormatter(s.data[i] ?? null))]) }}>
-      <MuiBarChart
+      <MuiBarChart skipAnimation={reduced}
         height={height}
         layout={horizontal ? 'horizontal' : 'vertical'}
         xAxis={[horizontal ? value : { ...band, ...bandLabels(categories) }]}

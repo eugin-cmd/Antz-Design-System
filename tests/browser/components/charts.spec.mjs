@@ -188,3 +188,10 @@ test('radar shows each profile with a legend; small multiples share one scale', 
   await expect(tab.locator('#cr-multiples .chart-multiples__panel')).toHaveCount(6);
   await expect(tab.locator('#cr-multiples .chart__note')).toHaveText('Every panel uses the same scale, 66 to 88 kg.');
 });
+
+test('under reduced motion, chart parts do not animate', async ({ page: tab }) => {
+  await tab.emulateMedia({ reducedMotion: 'reduce' });
+  await ready(tab, 'chart-bars');
+  const t = await tab.locator('#cb-col rect.MuiBarChart-element').first().evaluate((el) => getComputedStyle(el).transitionDuration);
+  expect(t.split(',').every((d) => parseFloat(d) === 0)).toBe(true);
+});

@@ -1,6 +1,6 @@
 import { BarChart as MuiBarChart } from '@mui/x-charts/BarChart';
 import { ChartFrame } from './ChartFrame';
-import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette, type SeriesSlot } from './palette';
+import { fmtNumber, MAX_SERIES, slotColor, unitSuffix, useChartPalette, useReducedMotion, type SeriesSlot } from './palette';
 import { chartSx, tooltipSx } from './style';
 import { linear, niceTicks, quantile, SvgPlot, useTip, YAxis } from './svg';
 
@@ -9,7 +9,7 @@ export interface HistogramProps { title: string; description?: string; values: n
 
 /** Histogram: how many records fall in each range of a measure (DD-033). */
 export function Histogram({ title, description, values, binWidth, start, unit, countLabel = 'records', height = 260, slot = '1', locale }: HistogramProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit);
   const lo = start ?? Math.floor(Math.min(...values) / binWidth) * binWidth;
   const n = Math.max(1, Math.ceil((Math.max(...values) - lo + 1e-9) / binWidth));
   const counts = Array.from({ length: n }, () => 0);
@@ -17,7 +17,7 @@ export function Histogram({ title, description, values, binWidth, start, unit, c
   const labels = counts.map((_, i) => `${fmt(lo + i * binWidth)}–${fmt(lo + (i + 1) * binWidth)}`);
   return (
     <ChartFrame title={title} description={description} table={{ columns: [`Range${unit ? ` (${unit})` : ''}`, `Number of ${countLabel}`], rows: labels.map((l, i) => [l, counts[i]]) }}>
-      <MuiBarChart height={height} hideLegend borderRadius={2} grid={{ horizontal: true }}
+      <MuiBarChart skipAnimation={reduced} height={height} hideLegend borderRadius={2} grid={{ horizontal: true }}
         xAxis={[{ scaleType: 'band', data: labels, categoryGapRatio: 0.04, label: unit ? `${unit}` : undefined }]}
         yAxis={[{ width: 40, valueFormatter: (v: number | null) => fmt(v) }]}
         series={[{ data: counts, label: countLabel, color: slotColor(p, slot), valueFormatter: (v) => (v == null ? '' : `${v} ${countLabel}`) }]}
@@ -44,7 +44,7 @@ const statsOf = (g: BoxGroup): BoxStats & { outliers: number[] } => {
 
 /** Box plot: the middle half of each group as a box, the median as a line, the usual range as whiskers, outliers as dots (DD-033). */
 export function BoxPlot({ title, description, groups, unit, band, height = 300, locale }: BoxPlotProps) {
-  const p = useChartPalette(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit); const tip = useTip();
+  const p = useChartPalette(); const reduced = useReducedMotion(); const fmt = fmtNumber(locale); const sfx = unitSuffix(unit); const tip = useTip();
   const gs = groups.slice(0, MAX_SERIES).map((g) => ({ ...g, st: statsOf(g) }));
   const all = gs.flatMap((g) => [g.st.min, g.st.max, ...g.st.outliers]).concat(band ? [band.low, band.high] : []);
   const ticks = niceTicks(Math.min(...all), Math.max(...all), 5);

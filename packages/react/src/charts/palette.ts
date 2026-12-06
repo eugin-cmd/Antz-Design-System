@@ -67,6 +67,14 @@ export function useChartPalette(): ChartPalette {
   return p;
 }
 
+/** True when the viewer asked for reduced motion: charts then skip their entrance and hover animations. */
+export function useReducedMotion(): boolean {
+  const q = '(prefers-reduced-motion: reduce)';
+  const [r, setR] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
+  useEffect(() => { const m = window.matchMedia(q); const on = () => setR(m.matches); on(); m.addEventListener('change', on); return () => m.removeEventListener('change', on); }, []);
+  return r;
+}
+
 /** Colour for a series: by its fixed slot, never by rank, so filtering never repaints the survivors. */
 export function slotColor(p: ChartPalette, slot: SeriesSlot | number): string {
   if (slot === 'other') return p.series[7];
