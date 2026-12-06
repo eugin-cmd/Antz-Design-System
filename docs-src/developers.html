@@ -20,7 +20,7 @@
     <li><b>Once per developer:</b> create a GitHub token with only the <code>read:packages</code> permission (GitHub › Settings › Developer settings › Personal access tokens), and keep it in your environment as <code>GITHUB_TOKEN</code>. GitHub Packages asks for one even for public packages. In GitHub Actions, the built-in <code>GITHUB_TOKEN</code> works.</li>
     <li><b>Once per app,</b> add an <code>.npmrc</code> next to <code>package.json</code>:<pre><code>@eugin-cmd:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}</code></pre></li>
-    <li><b>Install</b> the version that matches the system, under the short name <code>@antz/react</code>:<pre><code>npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.18 react</code></pre></li>
+    <li><b>Install</b> the version that matches the system, under the short name <code>@antz/react</code>:<pre><code>npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.19 react</code></pre></li>
     <li><b>Use it.</b> Load the CSS once (it ships in the package, at the same version), then the components:<pre><code>import '@antz/react/tokens.css';
 import '@antz/react/components.css';
 import { Button, StatusBadge, TextField } from '@antz/react';

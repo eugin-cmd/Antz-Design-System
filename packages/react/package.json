@@ -1,6 +1,6 @@
 {
   "name": "@eugin-cmd/antz-react",
-  "version": "1.2.0-beta.18",
+  "version": "1.2.0-beta.19",
   "description": "Antz Design System React components (TD-004, TD-005). They render the system's own CSS, which ships in the package: import '@eugin-cmd/antz-react/tokens.css' and '@eugin-cmd/antz-react/components.css' once.",
   "license": "UNLICENSED",
   "repository": {
