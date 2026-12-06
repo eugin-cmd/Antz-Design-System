@@ -28,4 +28,42 @@
 <!--usage-->
 <div class="doc" id="chart-lines-usage"><h3>Line and area charts</h3><div class="dd"><div class="do"><b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Do</b><ul><li>Use a line for change over time.</li><li>Shade the normal range and name it.</li><li>Use a step line for stock.</li></ul></div><div class="dont"><b><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Don't</b><ul><li>Use two y axes.</li><li>Smooth away real spikes.</li><li>Stack lines that do not add up.</li></ul></div></div></div>
 <!--code-->
-<div class="doc" id="chart-lines-code"><h3>Line and area charts</h3><h4>React</h4><p><code>Lines</code> with <code>fill</code> (line, area, stacked), <code>step</code>, <code>band</code>, <code>target</code>, <code>yMin</code> and <code>yMax</code>.</p><pre class="code"><code>import { Lines } from '@antz/react/charts';</code></pre><p class="t-small">Needs <code>@mui/x-charts</code> (MIT), <code>@mui/material</code> and <code>@emotion/react</code>, <code>@emotion/styled</code> in the app (TD-006). Colours come from the chart tokens, so charts follow light, dark and high contrast.</p></div>
+<div class="doc" id="chart-lines-code"><h3>Line and area charts</h3><h4>React</h4><p><code>Lines</code> with <code>fill</code> (line, area, stacked), <code>step</code>, <code>band</code>, <code>target</code>, <code>yMin</code> and <code>yMax</code>.</p><pre class="code"><code>import { Lines } from '@antz/react/charts';</code></pre><p class="t-small">Needs <code>@mui/x-charts</code> (MIT), <code>@mui/material</code> and <code>@emotion/react</code>, <code>@emotion/styled</code> in the app (TD-006). Colours come from the chart tokens, so charts follow light, dark and high contrast.</p></div><p class="t-small">Each chart below has a React example for products and a Prototype (HTML) example for /systemprototype screens, which need the charts script from <code>antz.mjs starter</code>. Both use the data of the live chart on the Overview tab.</p><div class="doc" id="ex-0"><h3>Weight: Prabhas</h3><details><summary>React</summary><pre><code>&lt;Lines
+  title="Weight: Prabhas"
+  description="Indian leopard, June to November 2026"
+  x={[new Date('2026-06-01'), new Date('2026-06-15'), new Date('2026-07-01'), new Date('2026-07-15'), new Date('2026-08-01'), new Date('2026-08-15'), new Date('2026-09-01'), new Date('2026-09-15'), new Date('2026-10-01'), new Date('2026-10-15'), new Date('2026-11-01'), new Date('2026-11-15')]}
+  series={[{"label": "Weight", "data": [58.2, 58.6, 59.1, 58.8, 59.4, 60.0, 60.3, 60.1, 60.8, 61.2, 61.0, 61.5]}]}
+  unit="kg"
+  yMin={56}
+  yMax={63}
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "lines", "title": "Weight: Prabhas", "description": "Indian leopard, June to November 2026", "x": ["2026-06-01", "2026-06-15", "2026-07-01", "2026-07-15", "2026-08-01", "2026-08-15", "2026-09-01", "2026-09-15", "2026-10-01", "2026-10-15", "2026-11-01", "2026-11-15"], "xDates": true, "series": [{"label": "Weight", "data": [58.2, 58.6, 59.1, 58.8, 59.4, 60.0, 60.3, 60.1, 60.8, 61.2, 61.0, 61.5]}], "unit": "kg", "yMin": 56, "yMax": 63}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-1225"><h3>Admissions and discharges</h3><details><summary>React</summary><pre><code>&lt;Lines
+  title="Admissions and discharges"
+  description="Hospital, by month"
+  x={["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"]}
+  series={[{"label": "Admissions", "data": [18, 22, 25, 19, 27, 31]}, {"label": "Discharges", "data": [15, 20, 24, 21, 23, 28]}]}
+  unit="patients"
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "lines", "title": "Admissions and discharges", "description": "Hospital, by month", "x": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], "series": [{"label": "Admissions", "data": [18, 22, 25, 19, 27, 31]}, {"label": "Discharges", "data": [15, 20, 24, 21, 23, 28]}], "unit": "patients"}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-2051"><h3>Visitors by gate</h3><details><summary>React</summary><pre><code>&lt;Lines
+  title="Visitors by gate"
+  description="Weekly, thousands"
+  x={["W40", "W41", "W42", "W43", "W44", "W45", "W46", "W47"]}
+  fill="stacked"
+  series={[{"label": "North gate", "data": [8.2, 7.9, 9.4, 11.0, 12.3, 10.1, 9.6, 10.8]}, {"label": "South gate", "data": [5.1, 4.8, 5.9, 6.7, 7.4, 6.2, 5.8, 6.5]}, {"label": "School entry", "data": [2.4, 3.1, 2.8, 1.2, 0.9, 2.6, 3.0, 2.7]}]}
+  unit="thousand"
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "lines", "title": "Visitors by gate", "description": "Weekly, thousands", "x": ["W40", "W41", "W42", "W43", "W44", "W45", "W46", "W47"], "fill": "stacked", "series": [{"label": "North gate", "data": [8.2, 7.9, 9.4, 11.0, 12.3, 10.1, 9.6, 10.8]}, {"label": "South gate", "data": [5.1, 4.8, 5.9, 6.7, 7.4, 6.2, 5.8, 6.5]}, {"label": "School entry", "data": [2.4, 3.1, 2.8, 1.2, 0.9, 2.6, 3.0, 2.7]}], "unit": "thousand"}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-3138"><h3>Meloxicam stock</h3><details><summary>React</summary><pre><code>&lt;Lines
+  title="Meloxicam stock"
+  description="Hospital pharmacy, units"
+  x={[new Date('2026-06-01'), new Date('2026-06-15'), new Date('2026-07-01'), new Date('2026-07-15'), new Date('2026-08-01'), new Date('2026-08-15'), new Date('2026-09-01'), new Date('2026-09-15'), new Date('2026-10-01'), new Date('2026-10-15'), new Date('2026-11-01'), new Date('2026-11-15')]}
+  step
+  series={[{"label": "In stock", "data": [240, 240, 180, 180, 120, 300, 300, 260, 210, 210, 150, 150]}]}
+  target={{"value": 100, "label": "Reorder level"}}
+  unit="units"
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "lines", "title": "Meloxicam stock", "description": "Hospital pharmacy, units", "x": ["2026-06-01", "2026-06-15", "2026-07-01", "2026-07-15", "2026-08-01", "2026-08-15", "2026-09-01", "2026-09-15", "2026-10-01", "2026-10-15", "2026-11-01", "2026-11-15"], "xDates": true, "step": true, "series": [{"label": "In stock", "data": [240, 240, 180, 180, 120, 300, 300, 260, 210, 210, 150, 150]}], "target": {"value": 100, "label": "Reorder level"}, "unit": "units"}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-4403"><h3>Reptile house temperature</h3><details><summary>React</summary><pre><code>&lt;Lines
+  title="Reptile house temperature"
+  description="Today, every two hours"
+  x={["00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"]}
+  band={{"low": 26, "high": 32, "label": "Safe range"}}
+  series={[{"label": "Temperature", "data": [27.4, 26.8, 26.2, 26.0, 27.1, 29.2, 31.0, 32.4, 31.8, 30.2, 28.9, 28.0]}]}
+  unit="°C"
+  yMin={22}
+  yMax={36}
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "lines", "title": "Reptile house temperature", "description": "Today, every two hours", "x": ["00:00", "02:00", "04:00", "06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"], "band": {"low": 26, "high": 32, "label": "Safe range"}, "series": [{"label": "Temperature", "data": [27.4, 26.8, 26.2, 26.0, 27.1, 29.2, 31.0, 32.4, 31.8, 30.2, 28.9, 28.0]}], "unit": "°C", "yMin": 22, "yMax": 36}'&gt;&lt;/div&gt;</code></pre></details></div>

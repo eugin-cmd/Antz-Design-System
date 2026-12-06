@@ -29,6 +29,10 @@ The helper is the plugin's `antz.mjs`: run it as `node <skill-dir>/../../scripts
    system's screen templates (`screen-*` pages) for whole layouts and the Animal card for animals on phones.
    Headers are the Hero, figures the Stat and Stat group, and states the status badge's workflow states (see
    /systemdesigner, "What sets the look, and which parts to reach for"); the look is Style 7's (DD-010).
+   **Charts** (DD-033): pick the chart by its question (`component charts`), copy the **Prototype (HTML)** example from
+   its page (`component chart-bars`, `chart-lines`, …) and change only the data: a `<div data-chart='{"type": …}'>`
+   becomes the real Antz chart, with its legend and Table view. Add the charts script line from `starter` to the
+   `<head>` of screens that have charts (only those). Never pick chart colours: series take the chart tokens in order.
 3. **Preview.** "Preview it":
    ```sh
    node <skill-dir>/../../scripts/antz.mjs preview pharmacy-prototype --open

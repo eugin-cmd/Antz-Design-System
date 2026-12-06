@@ -18,4 +18,30 @@
 <!--usage-->
 <div class="doc" id="chart-parts-usage"><h3>Donut, sparkline and gauge</h3><div class="dd"><div class="do"><b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Do</b><ul><li>Fold small parts into Other.</li><li>Say the trend in words beside a sparkline.</li><li>Write the gauge status out.</li></ul></div><div class="dont"><b><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Don't</b><ul><li>Use a donut for change over time.</li><li>Use more than seven slices.</li><li>Show a status by colour alone.</li></ul></div></div></div>
 <!--code-->
-<div class="doc" id="chart-parts-code"><h3>Donut, sparkline and gauge</h3><h4>React</h4><p><code>Donut</code> (<code>totalLabel</code>), <code>Sparkline</code> (<code>label</code> is required), <code>GaugeChart</code> (<code>bands</code> with a status and a word).</p><pre class="code"><code>import { Donut, Sparkline, GaugeChart } from '@antz/react/charts';</code></pre><p class="t-small">Needs <code>@mui/x-charts</code> (MIT), <code>@mui/material</code> and <code>@emotion/react</code>, <code>@emotion/styled</code> in the app (TD-006). Colours come from the chart tokens, so charts follow light, dark and high contrast.</p></div>
+<div class="doc" id="chart-parts-code"><h3>Donut, sparkline and gauge</h3><h4>React</h4><p><code>Donut</code> (<code>totalLabel</code>), <code>Sparkline</code> (<code>label</code> is required), <code>GaugeChart</code> (<code>bands</code> with a status and a word).</p><pre class="code"><code>import { Donut, Sparkline, GaugeChart } from '@antz/react/charts';</code></pre><p class="t-small">Needs <code>@mui/x-charts</code> (MIT), <code>@mui/material</code> and <code>@emotion/react</code>, <code>@emotion/styled</code> in the app (TD-006). Colours come from the chart tokens, so charts follow light, dark and high contrast.</p></div><p class="t-small">Each chart below has a React example for products and a Prototype (HTML) example for /systemprototype screens, which need the charts script from <code>antz.mjs starter</code>. Both use the data of the live chart on the Overview tab.</p><div class="doc" id="ex-0"><h3>Dissolved oxygen</h3><details><summary>React</summary><pre><code>&lt;GaugeChart
+  title="Dissolved oxygen"
+  description="Pond 3, now"
+  value={4.2}
+  min={0}
+  max={10}
+  unit="mg/L"
+  bands={[{"upTo": 3, "status": "danger", "label": "Too low"}, {"upTo": 5, "status": "caution", "label": "Watch"}, {"upTo": 10, "status": "success", "label": "In range"}]}
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "gauge", "title": "Dissolved oxygen", "description": "Pond 3, now", "value": 4.2, "min": 0, "max": 10, "unit": "mg/L", "bands": [{"upTo": 3, "status": "danger", "label": "Too low"}, {"upTo": 5, "status": "caution", "label": "Watch"}, {"upTo": 10, "status": "success", "label": "In range"}]}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-835"><h3>Audit compliance</h3><details><summary>React</summary><pre><code>&lt;GaugeChart
+  title="Audit compliance"
+  description="Enclosure audits, November"
+  value={86}
+  min={0}
+  max={100}
+  unit="%"
+  bands={[{"upTo": 60, "status": "danger", "label": "Needs work"}, {"upTo": 80, "status": "caution", "label": "Fair"}, {"upTo": 100, "status": "success", "label": "Good"}]}
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "gauge", "title": "Audit compliance", "description": "Enclosure audits, November", "value": 86, "min": 0, "max": 100, "unit": "%", "bands": [{"upTo": 60, "status": "danger", "label": "Needs work"}, {"upTo": 80, "status": "caution", "label": "Fair"}, {"upTo": 100, "status": "success", "label": "Good"}]}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-1698"><h3>Mortality causes</h3><details><summary>React</summary><pre><code>&lt;Donut
+  title="Mortality causes"
+  description="2026 to date"
+  totalLabel="deaths"
+  data={[{"label": "Disease", "value": 42}, {"label": "Unknown", "value": 30}, {"label": "Injury", "value": 23}, {"label": "Natural", "value": 18}, {"label": "Trauma", "value": 15}, {"label": "Predation", "value": 6}, {"label": "Poisoning", "value": 3}, {"label": "Drowning", "value": 2}, {"label": "Heat stress", "value": 1}]}
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "donut", "title": "Mortality causes", "description": "2026 to date", "totalLabel": "deaths", "data": [{"label": "Disease", "value": 42}, {"label": "Unknown", "value": 30}, {"label": "Injury", "value": 23}, {"label": "Natural", "value": 18}, {"label": "Trauma", "value": 15}, {"label": "Predation", "value": 6}, {"label": "Poisoning", "value": 3}, {"label": "Drowning", "value": 2}, {"label": "Heat stress", "value": 1}]}'&gt;&lt;/div&gt;</code></pre></details></div><div class="doc" id="ex-2791"><h3>Sparkline</h3><details><summary>React</summary><pre><code>&lt;Sparkline
+  data={[18, 22, 25, 19, 27, 31]}
+  label="Admissions, last six months, rising"
+  slot="1"
+  height={44}
+/&gt;</code></pre></details><details><summary>Prototype (HTML)</summary><pre><code>&lt;div data-chart='{"type": "sparkline", "data": [18, 22, 25, 19, 27, 31], "label": "Admissions, last six months, rising", "slot": "1", "height": 44}'&gt;&lt;/div&gt;</code></pre></details></div>

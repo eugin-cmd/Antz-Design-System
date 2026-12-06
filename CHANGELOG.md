@@ -10,6 +10,7 @@ A chart collection for Antz dashboards, with every colour from the colour system
 - **React charts** in a new entry point, `@antz/react/charts`, on MUI X Charts (MIT; optional peer dependencies): `Bars`, `Lines`, `Donut`, `Sparkline`, `GaugeChart`, `Scatter`, all in the `ChartFrame` with a legend and a Table view.
 - **Batch 2:** `Lollipop`, `Bullet`, `Histogram`, `BoxPlot`, `Bubble`, `Funnel`, `Waterfall`, `CalendarHeatmap`, `PopulationPyramid` and `Survivorship`; custom charts take keyboard focus and show values like the library's.
 - **Batch 3:** `Treemap`, `Waffle`, `Sankey`, `Timeline` (Gantt), `PunchCard`, `Radar` and `SmallMultiples`; labels on coloured tiles pick dark or white ink by contrast.
+- **The agent can build charts:** it lists the Charts pages, every chart page has a React example and a Prototype (HTML) example built from the live chart's data, the prototype starter offers the chart script so a `<div data-chart>` becomes the real chart, and /systemprototype says how. Every React example is typechecked in the React build.
 - The existing CSS charts use the series tokens.
 - Docs: a new Charts section: Chart foundations, Bar and column charts, Line and area charts, Donut sparkline and gauge, Treemap and waffle, Scatter and bubble, Radar and small multiples, Distribution charts, Flow charts, Time and calendar, Animal populations.
 

@@ -130,6 +130,7 @@ const commands = {
 <link rel="stylesheet" href="${base}/tokens.css">
 <link rel="stylesheet" href="${base}/components.css">
 <script src="${base}/components.js" defer></script>  <!-- optional: tab and animal card motion -->
+<script src="${base}/assets/charts.js" defer></script>  <!-- only on screens with charts: each <div data-chart='{"type": ...}'> becomes an Antz chart (DD-033) -->
 <!-- Light/dark follow the OS. Force one with <html data-theme="light|dark">. -->`);
     if (source.kind === 'url') console.log('\nNote: linking the team site works for quick prototypes. For anything shared or long-lived, clone the repository and link the local releases/ folder.');
   },
@@ -151,7 +152,7 @@ const commands = {
   async components() {
     const nav = await readJson(await rel('pages/_nav.json'));
     for (const g of nav.groups) {
-      if (!/component|pattern|stat|screen/i.test(g.title)) continue;
+      if (!/component|pattern|stat|chart|screen/i.test(g.title)) continue;
       console.log(`\n${g.title}`);
       for (const l of g.links) console.log(`  ${l.href.replace(/\.html$/, '').padEnd(22)} ${l.title}`);
     }

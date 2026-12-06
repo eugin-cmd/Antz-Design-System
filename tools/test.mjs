@@ -224,6 +224,18 @@ ok(!/\.(device|demo-)[a-z_-]*/.test(fs.readFileSync(path.join(ROOT, 'components.
     const stale = fs.readdirSync(path.join(ROOT, 'pages')).filter((f) => f.endsWith('.html') && !fs.readFileSync(path.join(ROOT, 'pages', f), 'utf8').includes(`components.css?v=${assetV}`));
     ok(stale.length === 0, `every docs page links the current assets (?v=${assetV}), so browsers fetch new CSS after a deploy${stale.length ? ' (stale: ' + stale.length + ' pages; run node tools/docs.mjs)' : ''}`);
   }
+  // DD-033: the agent can build charts. It lists the Charts pages, its starter loads the chart script for prototypes,
+  // and every live chart on a chart page has a React example and a Prototype (HTML) example the agent can copy.
+  {
+    const helper = path.join(ROOT, 'agent', 'scripts', 'antz.mjs');
+    const list = spawnSync(process.execPath, [helper, '--source', ROOT, '--version', 'working', 'components'], { encoding: 'utf8' }).stdout || '';
+    const starter = spawnSync(process.execPath, [helper, '--source', ROOT, '--version', 'working', 'starter'], { encoding: 'utf8' }).stdout || '';
+    const chartPages = fs.readdirSync(path.join(ROOT, 'docs-src')).filter((f) => /^chart.*\.html$/.test(f));
+    const unexampled = chartPages.filter((f) => { const s = fs.readFileSync(path.join(ROOT, 'docs-src', f), 'utf8'); const live = (s.split('<!--usage-->')[0].match(/data-chart='/g) || []).length, sparks = (s.split('<!--usage-->')[0].match(/&quot;type&quot;: &quot;sparkline&quot;/g) || []).length; const react = (s.match(/<summary>React<\/summary>/g) || []).length, protoEx = (s.match(/<summary>Prototype \(HTML\)<\/summary>/g) || []).length; return react !== protoEx || react < live - Math.max(0, sparks - 1); });
+    ok(/\nCharts\n/.test(list) && list.includes('chart-flow'), 'the agent lists the Charts pages (node antz.mjs components)');
+    ok(starter.includes('/assets/charts.js'), 'the agent starter offers the chart script for prototype screens');
+    ok(chartPages.length >= 11 && unexampled.length === 0, `every chart on the chart pages has a React and a Prototype example for the agent${unexampled.length ? ' (missing: ' + unexampled.join(', ') + ')' : ''}`);
+  }
   const navHrefs = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'pages', '_nav.json'), 'utf8')).groups.flatMap((g) => g.links.map((l) => l.href)));
   const offNav = fs.readdirSync(path.join(ROOT, 'pages')).filter((f) => f.endsWith('.html') && !navHrefs.has(f));
   ok(offNav.length === 0, `every docs page is in pages/_nav.json, so the sidebar and the agent's component list reach it${offNav.length ? ' (missing: ' + offNav.join(', ') + ')' : ''}`);

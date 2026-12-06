@@ -42,7 +42,7 @@
   },
   "scripts": {
     "icons": "node scripts/icons.mjs",
-    "build": "node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/copy-css.mjs",
+    "build": "node scripts/icons.mjs && tsc -p tsconfig.json && node scripts/copy-css.mjs && node scripts/check-examples.mjs",
     "prepublishOnly": "npm run build",
     "playground": "node scripts/playground.mjs",
     "charts-docs": "node scripts/charts-docs.mjs"
