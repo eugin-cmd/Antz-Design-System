@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.20 (7 December 2026)
+
+**Animals, glass and polish.** Any list of animals is now a grid of Animal cards on every screen size, with a new selectable Animal card for picking animals in a form; the small record card is deprecated (DD-036). Sex tags are pink and blue with dark letters, and the mortality tag stays deep red in every mode (DD-035). Glass arrives as a treatment for navigation over scrolling content, from tablet up; phones stay solid, because blur slows them (DD-034). Record rows get a padded, rounded hover, and dividers inside the measure field and the split button no longer touch the border.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.20`. CSS, themes and React: change `v1.2.0-beta.19` to `v1.2.0-beta.20` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.20 react`). No markup changes are required. Sex tags, record row hovers and the phone home's docks look different after the upgrade; replace `animal-card--record` with the Animal card when you next touch a list of animals. 973 tokens.
 
 ### Record rows: a padded, rounded hover
 - **The hover and focus fill on record rows (`.rec`) has space on both sides and rounded corners,** at every width. The row now carries the side padding, so its content sits where it did. The hairline between rows is inset to the content and clears around the hovered row. No markup changes.
