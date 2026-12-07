@@ -58,7 +58,7 @@ Look things up rather than relying on memory: names and values change between re
   expand button, AAID, the Name, Species and Enclosure facts and the age and weight pills) inside `.animal-cards`. This
   holds wherever animals are listed or attached to a record, in any module; a fourth fact may say what the list is
   about. To **pick animals in a form**, use the selectable card (`<label class="animal-card animal-card--select">` with
-  a checkbox or radio in `.animal-card__tick`), never a plain checkbox list of names. Lists of something else that only
+  a checkbox or radio in `.animal-card__tick`, and no CITES badge), never a plain checkbox list of names. Lists of something else that only
   feature an animal (admissions, lab requests, activities, necropsy cases) stay record rows with the photo and sex
   tag. The small record card (`animal-card--record`) is deprecated. Sex is the **sex tag** (`.sex-tag`, `--f`, `--ud`, `--id`, `--g`): female pink, male blue, set by the
   tag itself (DD-035); never recolour it, and never tint a card by sex. `component animal-card`.

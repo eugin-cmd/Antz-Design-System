@@ -2,6 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Selectable Animal card: no CITES badge
+- The selectable Animal card's photo now carries only the sex tag and the tick. The CITES badge crowded the photo on a phone, where the card is narrow. Markup that still includes the badge has it hidden.
+
 ## 1.2.0-beta.20 (7 December 2026)
 
 **Animals, glass and polish.** Any list of animals is now a grid of Animal cards on every screen size, with a new selectable Animal card for picking animals in a form; the small record card is deprecated (DD-036). Sex tags are pink and blue with dark letters, and the mortality tag stays deep red in every mode (DD-035). Glass arrives as a treatment for navigation over scrolling content, from tablet up; phones stay solid, because blur slows them (DD-034). Record rows get a padded, rounded hover, and dividers inside the measure field and the split button no longer touch the border.

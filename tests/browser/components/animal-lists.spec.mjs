@@ -48,6 +48,10 @@ test('selectable Animal card: a click anywhere ticks it, the keyboard works, and
   const tick = await second.locator('.animal-card__tick').boundingBox();
   expect(Math.min(tick.width, tick.height)).toBeGreaterThanOrEqual(24);
   expect(await box.evaluate((el) => !!el.closest('label'))).toBe(true); // the card is the label: its text names the checkbox
+  // the photo carries only the sex tag and the tick: no CITES badge on the selectable card, even if markup includes one
+  expect(await cards.locator('.animal-card__badge').count()).toBe(0);
+  await second.locator('.animal-card__top').evaluate((top) => { const b = document.createElement('span'); b.className = 'animal-card__badge'; b.textContent = 'C I'; top.append(b); });
+  expect(await second.locator('.animal-card__badge').isVisible()).toBe(false);
   // the group is a grid with a gap, not cards touching
   const a = await cards.nth(0).boundingBox(), b = await cards.nth(1).boundingBox();
   expect(b.y >= a.y + a.height + 4 || b.x >= a.x + a.width + 4).toBe(true);

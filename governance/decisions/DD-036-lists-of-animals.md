@@ -26,7 +26,8 @@ as a card (`references-private/explorations/animal-lists/`, not part of the syst
 2. **A fourth fact may say what the list is about** (for example Added: Today), keeping the limit of four facts.
 3. **Picking animals in a form uses the selectable Animal card** (`animal-card--select`): the card is the label of a
    checkbox, or a radio for one animal, that sits on the photo. A tap anywhere ticks it; a ticked card has the accent
-   ring and the selected surface. Never a plain checkbox list of names.
+   ring and the selected surface. Its photo carries only the sex tag and the tick: no CITES badge (amended
+   7 December 2026, after 1.2.0-beta.20: the badge crowded the photo on a phone). Never a plain checkbox list of names.
 4. **Lists of something else stay record rows.** A row that is an admission, a transfer, a lab request, a death record,
    a necropsy case or an activity keeps its record row, with the animal's photo and sex tag. As a card it would lose
    the reason, the day count and the columns people scan. The same holds for dashboard photo tiles and pedigree nodes

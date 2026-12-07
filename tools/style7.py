@@ -606,7 +606,7 @@ def animal_pick(aaid, name, species, encl, sex, age, kg, img, alt, cites, select
     kind = select[2] if len(select) > 2 else 'checkbox'
     photo = f'<img src="{IMG}{img}" alt="{esc(alt)}">' if img else I('paw')
     return (f'<label class="animal-card animal-card--select" data-state="compact"><div class="animal-card__media">{photo}'
-            f'<div class="animal-card__top"><span class="sex-tag{cls}" title="{word}">{sex}<span class="sr-only"> ({word})</span></span><span class="animal-card__badge" title="CITES appendix"><span class="ac-c">{cites}</span></span></div>'
+            f'<div class="animal-card__top"><span class="sex-tag{cls}" title="{word}">{sex}<span class="sr-only"> ({word})</span></span></div>'
             f'<span class="animal-card__tick"><input type="{kind}" name="{esc(field)}" value="{esc(aaid)}"{" checked" if checked else ""}>{I("check")}</span></div>'
             f'<div class="animal-card__body"><b class="animal-card__id">AAID: {esc(aaid)}</b>'
             f'<dl class="animal-card__facts"><dt>Name</dt><dd>{esc(name)}</dd><dt>Species</dt><dd>{esc(species)}</dd><dt>Enclosure</dt><dd>{esc(encl)}</dd></dl>'
@@ -1146,7 +1146,7 @@ def pick_card(a): return animal_card(*a[:9], cites=a[9], select=('animals', a[10
 REC_DOC = ('<div class="doc" id="p-animal-record"><h3>Lists of animals</h3>'
            '<p class="lead">Any list whose items are animals is a grid of <b>Animal cards</b>, on phones, tablets and desktop (DD-036): recently added, the animals in an enclosure, animals overdue for something, the animals attached to a record. Put the compact cards in <code>.animal-cards</code>; the grid fits three, two or one to the space, and a card expands in place. A fourth fact can say what the list is about (here, when each was added). Lists of something else that only feature an animal, such as admissions, lab requests or necropsy cases, stay record rows with the photo and sex tag.</p>'
            '<div class="demo demo--canvas">' + '<div class="animal-cards">' + ''.join(recent_card(r, i) for i, r in enumerate(RECENT[:6])) + '</div></div>'
-           '<h4>Picking animals in a form</h4><p>The <b>selectable Animal card</b> (<code>animal-card--select</code>): the whole card is the label of a checkbox on the photo, so a tap anywhere ticks it. Use a radio input when only one animal can be chosen. Never a plain checkbox list of animal names.</p>'
+           '<h4>Picking animals in a form</h4><p>The <b>selectable Animal card</b> (<code>animal-card--select</code>): the whole card is the label of a checkbox on the photo, so a tap anywhere ticks it. Its photo carries only the sex tag and the tick: no CITES badge, which crowds the photo on a phone. Use a radio input when only one animal can be chosen. Never a plain checkbox list of animal names.</p>'
            '<div class="demo demo--canvas"><div class="animal-cards" role="group" aria-label="Animals that took part">' + ''.join(pick_card(a) for a in PICKS) + '</div></div>'
            '<h4>The record card is deprecated</h4><p>The small record card (<code>animal-card--record</code>) still works but is no longer used for new work: replace it with the Animal card. The checker reports it.</p></div>')
 REC_CODE = ('<div class="doc" id="p-animal-record-code"><h3>Lists of animals</h3><h4>Classes</h4><div class="chips">'
