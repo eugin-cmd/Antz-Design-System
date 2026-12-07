@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Animal card: long facts wrap instead of being cut off
+- On a narrow Animal card (a phone, or a tight grid) a long name, species or enclosure now wraps to a second line. Before, it was cut off after a few letters with an ellipsis. A value never takes more than two lines.
+
 ### Selectable Animal card: no CITES badge
 - The selectable Animal card's photo now carries only the sex tag and the tick. The CITES badge crowded the photo on a phone, where the card is narrow. Markup that still includes the badge has it hidden.
 

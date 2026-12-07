@@ -56,3 +56,24 @@ test('selectable Animal card: a click anywhere ticks it, the keyboard works, and
   const a = await cards.nth(0).boundingBox(), b = await cards.nth(1).boundingBox();
   expect(b.y >= a.y + a.height + 4 || b.x >= a.x + a.width + 4).toBe(true);
 });
+
+test('on a narrow card a long fact wraps to a second line and is not cut off; a very long one stops at two lines', async ({ page: tab }) => {
+  await tab.setViewportSize({ width: 390, height: 844 });
+  await tab.goto(page('pages/animal-card.html'));
+  const card = tab.locator('#p-animal-record .animal-card--select').first();
+  await card.evaluate((el) => { el.style.width = '300px'; });
+  const dd = card.locator('.animal-card__facts dd').nth(2);
+  const one = await card.locator('.animal-card__facts dd').first().evaluate((el) => el.getBoundingClientRect().height);
+  const read = () => dd.evaluate((el) => ({ h: el.getBoundingClientRect().height, clippedX: el.scrollWidth > el.clientWidth + 1, clippedY: el.scrollHeight > el.clientHeight + 1 }));
+  await dd.evaluate((el) => { el.textContent = 'Leopard Ridge · L2'; });
+  const fits = await read();
+  expect(fits.clippedX).toBe(false);
+  expect(fits.clippedY).toBe(false);
+  await dd.evaluate((el) => { el.textContent = 'Himalayan black bear and sloth bear shared outdoor enclosure, north ridge, block 4'; });
+  const long = await read();
+  expect(long.h).toBeLessThanOrEqual(one * 2 + 2); // never more than two lines
+  expect(long.clippedX).toBe(false);
+  // the label stays on the first line of its value
+  const tops = await card.evaluate((el) => { const dt = el.querySelectorAll('.animal-card__facts dt')[2], v = el.querySelectorAll('.animal-card__facts dd')[2]; return [dt.getBoundingClientRect().top, v.getBoundingClientRect().top]; });
+  expect(Math.abs(tops[0] - tops[1])).toBeLessThan(6);
+});
