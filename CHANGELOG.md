@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.21 (7 December 2026)
+
+**Polish, and one new check.** Long facts on a narrow Animal card wrap instead of being cut off. The side rail's highlights ease in. Full-width pill tabs are taller and padded on all four sides. The selectable Animal card drops the CITES badge. The guardrail check now fails an animal offered in a plain tick or radio list (ANTZ-CMP-03). No markup changes are needed.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.21`. CSS, themes and React: change `v1.2.0-beta.20` to `v1.2.0-beta.21` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.21 react`).
 
 ### Pill tabs: taller, with room on all four sides
 - The pill segmented control used as a row of tabs (full width, `segmented--pill segmented--block`) is now as tall as a control (42px, 36px in compact density) with padding around the tabs and inside them. It was 28px, which left a count badge almost touching the edges. A pill tab that carries a count outside a full-width row also gets more height. The small pill toggle is unchanged. No markup change.
