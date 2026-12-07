@@ -26,8 +26,8 @@ The helper is the plugin's `antz.mjs`: run it as `node <skill-dir>/../../scripts
    Devices: `mobile`, `tablet-p`, `tablet-l`, `desktop` (default: all four). Then **build the screen** inside
    `<main class="proto-page">` exactly as /systemdesigner would: look components up (`components`, `component`),
    use tokens, keep the page's own CSS to layout glue, run `check` on the folder and fix until it passes. Prefer the
-   system's screen templates (`screen-*` pages) for whole layouts and the compact Animal card for animals on phones and tablets
-   (the record card only on desktop; see /systemdesigner, "Animals").
+   system's screen templates (`screen-*` pages) for whole layouts and Animal cards for any list of animals, on every size
+   (the selectable card in forms; see /systemdesigner, "Animals").
    Headers are the Hero, figures the Stat and Stat group, and states the status badge's workflow states (see
    /systemdesigner, "What sets the look, and which parts to reach for"); the look is Style 7's (DD-010).
    **Charts** (DD-033): pick the chart by its question (`component charts`), copy the **Prototype (HTML)** example from

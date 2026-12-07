@@ -15,8 +15,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 - **The mortality tag stays deep red with a white letter in every mode.** In dark mode it used to turn a light pinkish red.
 - Ten new tokens (`--color-sex-…`): 973 tokens. No markup changes. React Native: `roles.sex.M` and `roles.sex.F` carry the new colours, and `roles.sex.mortality` is new.
 
-### Animal cards on phones and tablets
-- **Rule for teams and the agent:** on phones and tablets every animal shown as a card is the compact Animal card, wherever animals are listed or attached to a record. The small record card is for desktop grids. The System Owner set this after an agent trial used record cards on phones. It is now in the Animal card page and in the agent's /systemdesigner and /systemprototype guidance.
+### Lists of animals (DD-036)
+- **Any list whose items are animals is a grid of Animal cards on every size,** phone, tablet and desktop. Compact cards go in `.animal-cards`; a fourth fact can say what the list is about. Recently added, the Animals home and the enclosure sheet are converted.
+- **New: the selectable Animal card** (`animal-card--select`) for picking animals in a form. The card is the label of a checkbox or radio on the photo.
+- **Deprecated: the record card** (`animal-card--record`). It still works and the checker reports it. Replace it with the Animal card.
+- Lists of something else that feature an animal (admissions, lab requests, necropsy cases, activities) stay record rows.
 
 ### Glass (DD-034)
 Glass as a treatment, not a theme (the System Owner chose it over a full glass theme):

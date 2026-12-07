@@ -53,12 +53,14 @@ Look things up rather than relying on memory: names and values change between re
 - **Page and record headers:** the **Hero** (`.hero` with one setting: `hero--photo`, `--band`, `--split`, `--sheet`,
   `--record`, `--entity`, `--row`, `--lg`; parts `hero__title`, `hero__overline`, `hero__stats`, `hero__foot` …).
   `component module-homes` and the screens show it composed.
-- **Animals:** on phones and tablets, every animal shown as a card is the **Animal card** in its compact state
-  (`<article class="animal-card" data-state="compact">` with the photo, sex tag, CITES badge, expand button, AAID, the
-  Name, Species and Enclosure facts and the age and weight pills; it expands in place). This holds wherever animals are
-  listed or attached to a record, in any module. The small **record card** (`animal-card--record` in `.animal-cards`) is
-  for desktop grids only: give a list both, the compact cards with `hide-desktop` and the record grid with
-  `show-desktop`. Sex is the **sex tag** (`.sex-tag`, `--f`, `--ud`, `--id`, `--g`): female pink, male blue, set by the
+- **Animals (DD-036):** any list whose items are animals is a grid of **Animal cards** on every size, phone, tablet
+  and desktop: compact cards (`<article class="animal-card" data-state="compact">` with the photo, sex tag, CITES badge,
+  expand button, AAID, the Name, Species and Enclosure facts and the age and weight pills) inside `.animal-cards`. This
+  holds wherever animals are listed or attached to a record, in any module; a fourth fact may say what the list is
+  about. To **pick animals in a form**, use the selectable card (`<label class="animal-card animal-card--select">` with
+  a checkbox or radio in `.animal-card__tick`), never a plain checkbox list of names. Lists of something else that only
+  feature an animal (admissions, lab requests, activities, necropsy cases) stay record rows with the photo and sex
+  tag. The small record card (`animal-card--record`) is deprecated. Sex is the **sex tag** (`.sex-tag`, `--f`, `--ud`, `--id`, `--g`): female pink, male blue, set by the
   tag itself (DD-035); never recolour it, and never tint a card by sex. `component animal-card`.
 - **Figures:** **Stat** (`.stat`, with `stat--glass`, `stat--tone`, `stat--chart`) and **Stat group**
   (`stat-group--row`, `--panel`, `--meters`). Never a hand-made figure card.

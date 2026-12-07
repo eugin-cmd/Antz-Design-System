@@ -55,3 +55,7 @@ Design: `docs/superpowers/specs/2026-11-25-animals-recent-style-options-design.m
 - **Found, not changed here:** in dark and high-contrast dark, every solid icon tile (`tile-icon--solid`) puts a
   white icon on a light hue (for example 1.71:1 on light sky). It predates this decision and affects all modules; it
   needs its own fix (a dark icon on solid tiles in dark modes).
+
+## Superseded in part (7 December 2026)
+DD-036 replaces the record cards on Recently added with a grid of Animal cards and deprecates the record card
+(`animal-card--record`). The rest of this decision stands.

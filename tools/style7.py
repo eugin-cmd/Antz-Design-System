@@ -581,20 +581,36 @@ def tag_chip(name, prio=None, private=False, by=None, remove=False, button=True,
     tag = 'button' if button and not remove else 'span'
     chip = f'<{tag} class="{cls}"' + (' type="button"' if tag == 'button' else '') + f'{attrs}>{inner}</{tag}>'
     return chip + (' <span class="tag tag--soft">New</span>' if new else '')
-def animal_card(aaid, name, species, encl, sex, age, kg, img, alt, cites='C I', cites_long='CITES I', section='Big cats', site='North campus', alert='Weight updated 3 months ago'):
-    """The system Animal card (compact; the photo button expands it), as on the Animal card page."""
+def animal_card(aaid, name, species, encl, sex, age, kg, img, alt, cites='C I', cites_long='CITES I', section='Big cats', site='North campus', alert='Weight updated 3 months ago', fact=None, select=None):
+    """The system Animal card (compact; the photo button expands it), as on the Animal card page.
+    img None shows the paw; fact=(label, value) adds a fourth fact; select=(name, checked) makes the tickable card for forms (DD-036)."""
+    if select: return animal_pick(aaid, name, species, encl, sex, age, kg, img, alt, cites, select)
+    photo = f'<img src="{IMG}{img}" alt="{esc(alt)}">' if img else I('paw')
+    extra = f'<dt>{esc(fact[0])}</dt><dd>{esc(fact[1])}</dd>' if fact else ''
     cls, word = {'M': ('', 'Male'), 'F': (' sex-tag--f', 'Female'), 'UD': (' sex-tag--ud', 'Undetermined'), 'ID': (' sex-tag--id', 'Indeterminate')}[sex]
     pills = lambda extra='': (f'<span class="ac-pill{" ac-pill--age" if extra else ""}">{I("calendar")}<span class="sr-only">Age </span>{esc(age)}</span>'
                               f'<span class="ac-pill{" ac-pill--weight" if extra else ""}">{I("scale")}<span class="sr-only">Weight </span>{esc(kg)}</span>')
     counts = ''.join(f'<span class="ac-count" title="{t}">{I(ic)}{n}<span class="sr-only"> {t.lower()}</span></span>' for ic, n, t in [('treatment', 3, 'Treatments'), ('test-tube', 3, 'Lab tests'), ('syringe', 3, 'Vaccinations'), ('medicine', 3, 'Medicines')])
-    return (f'<article class="animal-card" data-state="compact"><div class="animal-card__media"><img src="{IMG}{img}" alt="{esc(alt)}">'
+    return (f'<article class="animal-card" data-state="compact"><div class="animal-card__media">{photo}'
             f'<div class="animal-card__top"><span class="sex-tag{cls}" title="{word}">{sex}<span class="sr-only"> ({word})</span></span><span class="animal-card__badge" title="CITES appendix"><span class="ac-x">{cites_long}</span><span class="ac-c">{cites}</span></span></div>'
             f'<div class="animal-card__overlay ac-x"><b class="animal-card__id">AAID: {esc(aaid)}</b><span class="animal-card__pills">{pills(1)}</span></div>'
             f'<button class="animal-card__toggle" type="button" data-animal-toggle aria-expanded="false" aria-label="Show more about {esc(name)}">{I("maximize")}</button></div>'
             f'<div class="animal-card__body"><b class="animal-card__id ac-c">AAID: {esc(aaid)}</b><p class="animal-card__alert ac-x">{I("alert")}{esc(alert)}</p>'
-            f'<dl class="animal-card__facts"><dt>Name</dt><dd>{esc(name)}</dd><dt>Species</dt><dd>{esc(species)}</dd><dt>Enclosure</dt><dd>{esc(encl)}</dd><dt class="ac-x">Section</dt><dd class="ac-x">{esc(section)}</dd><dt class="ac-x">Site</dt><dd class="ac-x">{esc(site)}</dd></dl>'
+            f'<dl class="animal-card__facts"><dt>Name</dt><dd>{esc(name)}</dd><dt>Species</dt><dd>{esc(species)}</dd><dt>Enclosure</dt><dd>{esc(encl)}</dd>{extra}<dt class="ac-x">Section</dt><dd class="ac-x">{esc(section)}</dd><dt class="ac-x">Site</dt><dd class="ac-x">{esc(site)}</dd></dl>'
             f'<div class="animal-card__pills ac-c">{pills()}</div></div>'
             f'<footer class="animal-card__foot ac-x">{counts}<a class="animal-card__more" href="#">View details<span class="sr-only"> for {esc(name)}</span>{I("chevron-right")}</a></footer></article>')
+def animal_pick(aaid, name, species, encl, sex, age, kg, img, alt, cites, select):
+    """The selectable Animal card (DD-036): the whole card is the label of a checkbox (or radio) that sits on the photo."""
+    cls, word = {'M': ('', 'Male'), 'F': (' sex-tag--f', 'Female'), 'UD': (' sex-tag--ud', 'Undetermined'), 'ID': (' sex-tag--id', 'Indeterminate')}[sex]
+    field, checked = select[0], select[1]
+    kind = select[2] if len(select) > 2 else 'checkbox'
+    photo = f'<img src="{IMG}{img}" alt="{esc(alt)}">' if img else I('paw')
+    return (f'<label class="animal-card animal-card--select" data-state="compact"><div class="animal-card__media">{photo}'
+            f'<div class="animal-card__top"><span class="sex-tag{cls}" title="{word}">{sex}<span class="sr-only"> ({word})</span></span><span class="animal-card__badge" title="CITES appendix"><span class="ac-c">{cites}</span></span></div>'
+            f'<span class="animal-card__tick"><input type="{kind}" name="{esc(field)}" value="{esc(aaid)}"{" checked" if checked else ""}>{I("check")}</span></div>'
+            f'<div class="animal-card__body"><b class="animal-card__id">AAID: {esc(aaid)}</b>'
+            f'<dl class="animal-card__facts"><dt>Name</dt><dd>{esc(name)}</dd><dt>Species</dt><dd>{esc(species)}</dd><dt>Enclosure</dt><dd>{esc(encl)}</dd></dl>'
+            f'<div class="animal-card__pills"><span class="ac-pill">{I("calendar")}<span class="sr-only">Age </span>{esc(age)}</span><span class="ac-pill">{I("scale")}<span class="sr-only">Weight </span>{esc(kg)}</span></div></div></label>')
 TAG_ANIMALS = [('000482', 'Sheru', 'Bengal tiger', 'Tiger enclosure 2', 'M', '4y 2m', '210 kg', 'banners/tiger.webp', 'Sheru, a Bengal tiger', 'C I', 'CITES I'),
                ('87546/24', 'Ramu', 'Leopard', 'Leopard Hill · L2', 'M', '4y 6m', '92 kg', 'leopard.webp', 'Ramu, a leopard, resting on a log', 'C I', 'CITES I'),
                ('000311', 'Rani', 'Asiatic lion', 'Lion safari A', 'F', '6y 1m', '128 kg', 'species/asiatic-lion.webp', 'Rani, an Asiatic lion', 'C I', 'CITES I')]
@@ -1093,17 +1109,26 @@ RECENT = [('428169', 'Mouna · Black kite', 'Milvus migrans', 'F', 'Today', 'Big
           ('427948', 'Chital', 'Axis axis', 'UD', '6 days ago', 'Primate 1', 'Herbivore range', 'Crimson Frosted', 'species/chital.webp')]
 AN_NAV = [('Pages', [('clock', 'sky', 'Recently added', '148'), ('paw', 'green', 'All animals', '26.2K'), ('swap', 'navy', 'Transferred animals', '497'),
                      ('trash', 'coral', 'Deleted animals', '120'), ('alert', 'amber', 'Missing / escaped', '140')])]
-REC_CARDS = '<div class="animal-cards">' + ''.join(animal_rec(*r) for r in RECENT) + '</div>'
+# DD-036: a list of animals is a grid of Animal cards on every size (the record card is deprecated)
+REC_SIZES = [('2y 3m', '780 g'), ('6y', '96 kg'), ('3y 8m', '11 kg'), ('1y 2m', '210 g'), ('4y 6m', '58 kg'), ('12y', '74 kg'), ('2y', '4.1 kg'), ('5y 4m', '162 kg'), ('3y', '6.8 kg'), ('1y', '120 g'), ('7y 1m', '205 kg'), ('9y', '790 kg'), ('2y 6m', '14 kg'), ('3y 2m', '46 kg')]
+REC_CITES = {'Black kite': 'II', 'Sloth bear': 'I', 'Indian rock python': 'I', 'Hill myna': 'II', 'Indian leopard': 'I', 'Sumatran orangutan': 'I', 'Indian peafowl': 'III', 'Asiatic lion': 'I', 'Bonnet macaque': 'II', 'Rose-ringed parakeet': 'III', 'Bengal tiger': 'I', 'Gaur': 'I', 'Mahseer': 'III', 'Chital': 'III'}
+def recent_card(r, i):
+    aaid, title, sci, sex, when, encl, zone, site, img = r
+    name, species = title.split(' · ') if ' · ' in title else ('Not named', title)
+    c = REC_CITES.get(species, 'II')
+    return animal_card(aaid, name, species, encl, sex, REC_SIZES[i][0], REC_SIZES[i][1], img, f'{name}, {species}' if name != 'Not named' else species,
+                       cites='C ' + c, cites_long='CITES ' + c, section=zone, site=site, alert=f'Added {when.lower()}', fact=('Added', when))
+REC_CARDS = '<div class="animal-cards">' + ''.join(recent_card(r, i) for i, r in enumerate(RECENT)) + '</div>'
 AN_RECENT = module_page('Animals', 'All sites', AN_NAV, 'Add animal',
     '<div class="list-head"><div><h2>Recently added <small>148</small></h2><p>Animals added in the last 7 days.</p></div></div>'
     + f'<section class="list-panel"><div class="toolbar">{search("Search AAID, name, species or enclosure")}'
     + f'<button class="btn btn--outline btn--sm" type="button">{I("sliders")}Filters</button>{sort_pick("sort-pick")}</div>'
     + REC_CARDS + pagination(14, 148, 3) + '</section>', active='Recently added',
     bar={'crumbs': False, 'bell_dot': True, 'avatar_img': 'species/portrait.webp', 'switch_tone': 'vivid'}, nav={'soft': True}, strip=True, tinted=True)
-screen_page('animals-recent', 'Recently added', 'Animals added in the last 7 days as record cards: photo and sex, AAID and names, how long ago, and where each animal lives.', 'paw', 'sky', AN_RECENT,
+screen_page('animals-recent', 'Recently added', 'Animals added in the last 7 days as a grid of Animal cards: photo and sex, AAID, name, species, enclosure and when each was added. A card expands in place.', 'paw', 'sky', AN_RECENT,
             ['One card per row; the side panel becomes a strip above the list.', 'Two cards per row; the side panel stacks above the list.', 'Side panel beside the list; two cards per row.', 'Side panel beside the list; three cards per row.'],
-            ['Use record cards when the photo helps people recognise the animal; use record rows for long lists to scan.', 'Say how long ago in words (Today, 3 days ago).'],
-            ['Colour the card to show status: put alerts on the full animal card.', 'Drop the scientific name: it tells similar species apart.'])
+            ['List animals as Animal cards on every size (DD-036); a card expands in place for more.', 'Say how long ago in words (Today, 3 days ago).'],
+            ['Use the small record card or a plain row for a list of animals.', 'Colour the card to show status: use the alert line.'])
 add_link('Screens', 'screen-animals-recent.html', 'Recently added', 'screen-animals.html')
 
 # The record card on the Animal card page (hand-written page; this section is generated between markers)
@@ -1114,12 +1139,19 @@ def put_section(path, start, end, html, before):
         assert t.count(before) == 1, before
         t = t.replace(before, start + html + end + before, 1)
     open(path, 'w').write(t)
-REC_DOC = ('<div class="doc" id="p-animal-record"><h3>Record cards</h3>'
-           '<p class="lead">A grid of small cards for a list of animals, for example <b>Recently added</b>. Each shows the photo (or a paw) with a solid <b>sex tag</b> on its corner, the AAID, the name and the scientific name, a <b>time pill</b> and, under a hairline, where the animal lives: enclosure, zone and site. It is a variant of the animal card (<code>animal-card--record</code>), not a new card. The grid fits three, two or one cards to the space.</p>'
-           '<div class="demo demo--canvas">' + '<div class="animal-cards">' + ''.join(animal_rec(*r) for r in RECENT[:6]) + '</div></div></div>')
-REC_CODE = ('<div class="doc" id="p-animal-record-code"><h3>Record cards</h3><h4>Classes</h4><div class="chips">'
-            + ''.join(f'<code>{c}</code>' for c in ['.animal-cards', '.animal-card--record', '.animal-card__media', '.sex-tag', '.animal-card__id', '.animal-card__name', '.animal-card__sci', '.animal-card__when', '.animal-card__foot', '.ac-place', '.ac-place--sub', '--size-thumb'])
-            + '</div><details class="code" open><summary>Markup</summary><pre><code>' + esc(animal_rec(*RECENT[3]).replace('><', '>\n<')) + '</code></pre></details></div>')
+PICKS = [('427811', 'Rani', 'Indian leopard', 'Leopard Ridge · L2', 'F', '5y 8m', '38 kg', 'species/indian-leopard.webp', 'Rani, an Indian leopard', 'C I', True),
+         ('427812', 'Veer', 'Indian leopard', 'Leopard Ridge · L2', 'M', '5y 8m', '52 kg', 'species/indian-leopard.webp', 'Veer, an Indian leopard', 'C I', False),
+         ('418206', 'Bholu', 'Sloth bear', 'Bear Ridge · B4', 'M', '9y 2m', '112 kg', 'species/sloth-bear.webp', 'Bholu, a sloth bear', 'C I', False)]
+def pick_card(a): return animal_card(*a[:9], cites=a[9], select=('animals', a[10]))
+REC_DOC = ('<div class="doc" id="p-animal-record"><h3>Lists of animals</h3>'
+           '<p class="lead">Any list whose items are animals is a grid of <b>Animal cards</b>, on phones, tablets and desktop (DD-036): recently added, the animals in an enclosure, animals overdue for something, the animals attached to a record. Put the compact cards in <code>.animal-cards</code>; the grid fits three, two or one to the space, and a card expands in place. A fourth fact can say what the list is about (here, when each was added). Lists of something else that only feature an animal, such as admissions, lab requests or necropsy cases, stay record rows with the photo and sex tag.</p>'
+           '<div class="demo demo--canvas">' + '<div class="animal-cards">' + ''.join(recent_card(r, i) for i, r in enumerate(RECENT[:6])) + '</div></div>'
+           '<h4>Picking animals in a form</h4><p>The <b>selectable Animal card</b> (<code>animal-card--select</code>): the whole card is the label of a checkbox on the photo, so a tap anywhere ticks it. Use a radio input when only one animal can be chosen. Never a plain checkbox list of animal names.</p>'
+           '<div class="demo demo--canvas"><div class="animal-cards" role="group" aria-label="Animals that took part">' + ''.join(pick_card(a) for a in PICKS) + '</div></div>'
+           '<h4>The record card is deprecated</h4><p>The small record card (<code>animal-card--record</code>) still works but is no longer used for new work: replace it with the Animal card. The checker reports it.</p></div>')
+REC_CODE = ('<div class="doc" id="p-animal-record-code"><h3>Lists of animals</h3><h4>Classes</h4><div class="chips">'
+            + ''.join(f'<code>{c}</code>' for c in ['.animal-cards', '.animal-card', 'data-state="compact"', '.animal-card--select', '.animal-card__tick'])
+            + '</div><details class="code" open><summary>Selectable Animal card</summary><pre><code>' + esc(('<div class="animal-cards" role="group" aria-label="Animals that took part">\n' + pick_card(PICKS[0]).replace('><', '>\n<') + '\n</div>')) + '</code></pre></details></div>')
 put_section('pages/animal-card.html', '<!--record-cards-->', '<!--/record-cards-->', REC_DOC, '</div></section><section class="tab-panel" id="panel-usage"')
 put_section('pages/animal-card.html', '<!--record-cards-code-->', '<!--/record-cards-code-->', REC_CODE, '</section>\n<nav class="pager"')
 print('animal record cards ok')
@@ -1417,12 +1449,12 @@ write_doc('browse-panel', {'title': 'Browse panel', 'group': 'Pattern components
 # ═══ Housing · site: the site overview with the browse panel and the enclosure sheet (DD-008) ═══
 def sheet_animal(aaid, sex, name='Sarus crane', sci='Antigone antigone', img='sarus-crane'):
     cls, word = SEX[sex]
-    left = f'<span class="item__media"><img src="{SP}{img}.webp" alt="{esc(name)}"><span class="sex-tag{cls}" title="{word}">{sex}<span class="sr-only"> ({word})</span></span></span>'
-    return item(left, f'AAID: {aaid}', name, sci)
+    n = int(aaid) % 7
+    return animal_card(aaid, 'Not named', name, 'Aviary 10', sex, f'{2 + n}y', f'{6.2 + n * 0.3:.1f} kg', f'species/{img}.webp', name, cites='C II', cites_long='CITES II', section='Aviary section', site='Adirampattinam', alert='Health check due this month')
 ENC_ANIMALS = [('421063', 'M'), ('421194', 'F'), ('421325', 'UD'), ('421456', 'F'), ('421587', 'M'), ('421718', 'M'), ('421849', 'ID'), ('421980', 'F')]
 def enclosure_sheet(sid='sheet-enclosure', inline=False):
     body = (figures([('100', 'Animals'), ('1', 'Species'), ('Ravi', 'Keeper')]) + status('Inspection due', 'caution')
-            + '<div class="section-head"><b>Animals here</b><span class="t-small t-secondary">8 of 100</span></div><div class="list">' + ''.join(sheet_animal(*a) for a in ENC_ANIMALS) + '</div>')
+            + '<div class="section-head"><b>Animals here</b><span class="t-small t-secondary">8 of 100</span></div><div class="animal-cards">' + ''.join(sheet_animal(*a) for a in ENC_ANIMALS) + '</div>')
     head = (f'<header class="drawer__head"><div><span class="drawer__meta">Adirampattinam › Aviary section</span><h2 class="drawer__title" id="{sid}-title">Aviary 10</h2></div>'
             f'<button class="icon-btn" type="button" aria-label="Close" data-drawer-close>{I("x")}</button></header>')
     foot = f'<div class="drawer__foot drawer__foot--split"><button class="btn btn--outline" type="button">{I("swap")}Move animals</button><button class="btn btn--primary" type="button">{I("plus")}Add animal</button></div>'
