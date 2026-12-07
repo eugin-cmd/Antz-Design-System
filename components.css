@@ -188,6 +188,10 @@ button { font: inherit; color: inherit; }
 .segmented--block { display: grid; width: 100%; }
 .segmented--pill { border-radius: var(--radius-full); padding: 3px; gap: 2px; }
 .segmented--pill > button { min-height: 28px; padding: 0 var(--space-2-5); border-radius: var(--radius-full); font-size: var(--text-xs); }
+/* the pill as a row of tabs: full width, or carrying a count. The compact pill is too tight for either, so it gets a control's height and room on all four sides */
+.segmented--pill.segmented--block { padding: var(--space-1); gap: var(--space-1); }
+.segmented--pill.segmented--block > button { min-height: var(--size-control-md); padding: var(--space-1-5) var(--space-4); font-size: var(--text-sm); }
+.segmented--pill:not(.segmented--block) > button:has(> .count) { min-height: var(--size-control-sm); padding: var(--space-1) var(--space-3); }
 
 /* ── Count badge ──────────────────────────────────────────────────────── */
 .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 var(--space-1-5); border-radius: var(--radius-full); font-size: var(--text-2xs); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; color: var(--color-text-secondary); background: var(--color-neutral-bg); }

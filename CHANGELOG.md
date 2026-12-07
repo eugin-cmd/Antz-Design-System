@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Pill tabs: taller, with room on all four sides
+- The pill segmented control used as a row of tabs (full width, `segmented--pill segmented--block`) is now as tall as a control (42px, 36px in compact density) with padding around the tabs and inside them. It was 28px, which left a count badge almost touching the edges. A pill tab that carries a count outside a full-width row also gets more height. The small pill toggle is unchanged. No markup change.
+
 ### Side rail: highlights ease in
 - The tab bar shown as a side rail on tablet and desktop now eases its hover and current-page highlight and its text colour, as the bottom bar's pill already did. Before, they snapped. Instant under reduced motion. No markup change.
 
