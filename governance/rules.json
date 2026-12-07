@@ -212,6 +212,15 @@
       "source": "Library v2 WOVL-01, D5"
     },
     {
+      "id": "ANTZ-CMP-03",
+      "area": "components",
+      "severity": "error",
+      "enforcedBy": "check",
+      "owner": "System Owner",
+      "statement": "Animals are listed with the Animal card and picked with the selectable Animal card, on every screen size. An animal is never an option in a plain tick or radio list.",
+      "source": "DD-036"
+    },
+    {
       "id": "ANTZ-REL-01",
       "area": "release",
       "severity": "error",

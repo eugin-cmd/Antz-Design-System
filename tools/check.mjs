@@ -198,6 +198,12 @@ function checkMarkup(file, text) {
     if (!visible && !/aria-label(ledby)?\s*=/.test(attrs) && !/class="[^"]*sr-only/.test(inner)) add(file, lineAt(text, m.index), 'ANTZ-A11Y-02', 'Icon-only button without aria-label', m[0].slice(0, 120));
   }
   for (const m of text.matchAll(/<img\b([^>]*)>/gi)) if (!/\balt\s*=/.test(m[1])) add(file, lineAt(text, m.index), 'ANTZ-A11Y-03', 'Image without alt text', m[0]);
+  // Lists of animals (DD-036): an animal is picked with the selectable Animal card, never from a plain tick or radio list.
+  // An option counts as an animal when it carries a sex tag; the selectable card itself (animal-card--select) passes.
+  for (const m of text.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/gi)) {
+    if (/animal-card--select/.test(m[1])) continue;
+    if (/type\s*=\s*["'](checkbox|radio)["']/i.test(m[2]) && /class(Name)?\s*=\s*["'][^"']*(?<![\w-])sex-tag(?![\w-])/.test(m[2])) add(file, lineAt(text, m.index), 'ANTZ-CMP-03', 'Animal in a plain tick or radio list: use the selectable Animal card (label.animal-card.animal-card--select in .animal-cards)', m[0].slice(0, 120));
+  }
 }
 
 for (const f of files) {

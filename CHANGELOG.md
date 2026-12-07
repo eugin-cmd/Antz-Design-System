@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Guardrail check: animals in a plain tick list (ANTZ-CMP-03)
+- New rule, checked automatically: an animal offered as an option in a plain tick or radio list fails the check, and the message names the selectable Animal card (DD-036). The check recognises an animal option by its sex tag. A list of bare names has nothing to recognise, so that case still relies on the design agent's instructions and on review.
+
 ### Animal card: long facts wrap instead of being cut off
 - On a narrow Animal card (a phone, or a tight grid) a long name, species or enclosure now wraps to a second line. Before, it was cut off after a few letters with an ellipsis. A value never takes more than two lines.
 
