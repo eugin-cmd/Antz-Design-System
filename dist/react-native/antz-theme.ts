@@ -264,6 +264,16 @@ export const antzTheme = {
       "chartDivHigh2": "#F65F3E",
       "chartDivHigh3": "#A02104",
       "glassStrong": "#FFFFFFCC",
+      "sexFemaleSolid": "#F99196",
+      "sexFemaleOnSolid": "#350009",
+      "sexFemaleSoft": "#FFE2E3",
+      "sexFemaleText": "#870E28",
+      "sexMaleSolid": "#8DD1E8",
+      "sexMaleOnSolid": "#001F28",
+      "sexMaleSoft": "#DEF2F9",
+      "sexMaleText": "#006278",
+      "sexMortalitySolid": "#BD0538",
+      "sexMortalityOnSolid": "#FFFFFF",
       "hueGreen": "#006D35",
       "hueGreenSoft": "#E8F6EE",
       "hueGreenInk": "#006D35",
@@ -541,6 +551,16 @@ export const antzTheme = {
       "chartDivHigh2": "#D44627",
       "chartDivHigh3": "#FF8A70",
       "glassStrong": "#141F1AD1",
+      "sexFemaleSolid": "#F99196",
+      "sexFemaleOnSolid": "#350009",
+      "sexFemaleSoft": "#350009",
+      "sexFemaleText": "#FFB9BB",
+      "sexMaleSolid": "#8DD1E8",
+      "sexMaleOnSolid": "#001F28",
+      "sexMaleSoft": "#001F28",
+      "sexMaleText": "#B6E2F1",
+      "sexMortalitySolid": "#BD0538",
+      "sexMortalityOnSolid": "#FFFFFF",
       "hueGreen": "#5EDF86",
       "hueGreenSoft": "#123A24",
       "hueGreenInk": "#5EDF86",
@@ -818,6 +838,16 @@ export const antzTheme = {
       "chartDivHigh2": "#F65F3E",
       "chartDivHigh3": "#A02104",
       "glassStrong": "#FFFFFF",
+      "sexFemaleSolid": "#F99196",
+      "sexFemaleOnSolid": "#350009",
+      "sexFemaleSoft": "#FFE2E3",
+      "sexFemaleText": "#870E28",
+      "sexMaleSolid": "#8DD1E8",
+      "sexMaleOnSolid": "#001F28",
+      "sexMaleSoft": "#DEF2F9",
+      "sexMaleText": "#006278",
+      "sexMortalitySolid": "#BD0538",
+      "sexMortalityOnSolid": "#FFFFFF",
       "hueGreen": "#006D35",
       "hueGreenSoft": "#E8F6EE",
       "hueGreenInk": "#006D35",
@@ -1095,6 +1125,16 @@ export const antzTheme = {
       "chartDivHigh2": "#D44627",
       "chartDivHigh3": "#FF8A70",
       "glassStrong": "#1A2620",
+      "sexFemaleSolid": "#F99196",
+      "sexFemaleOnSolid": "#350009",
+      "sexFemaleSoft": "#350009",
+      "sexFemaleText": "#FFB9BB",
+      "sexMaleSolid": "#8DD1E8",
+      "sexMaleOnSolid": "#001F28",
+      "sexMaleSoft": "#001F28",
+      "sexMaleText": "#B6E2F1",
+      "sexMortalitySolid": "#BD0538",
+      "sexMortalityOnSolid": "#FFFFFF",
       "hueGreen": "#5EDF86",
       "hueGreenSoft": "#123A24",
       "hueGreenInk": "#5EDF86",
@@ -1178,16 +1218,16 @@ export const antzTheme = {
       },
       "sex": {
         "M": {
-          "text": "#004E60",
-          "bg": "#E1F5FB",
-          "solid": "#004E60",
-          "onSolid": "#FFFFFF"
+          "text": "#006278",
+          "bg": "#DEF2F9",
+          "solid": "#8DD1E8",
+          "onSolid": "#001F28"
         },
         "F": {
-          "text": "#A02104",
-          "bg": "#FFEBE5",
-          "solid": "#A02104",
-          "onSolid": "#FFFFFF"
+          "text": "#870E28",
+          "bg": "#FFE2E3",
+          "solid": "#F99196",
+          "onSolid": "#350009"
         },
         "UD": {
           "text": "#655000",
@@ -1205,6 +1245,10 @@ export const antzTheme = {
           "text": "#1F415B",
           "bg": "#E3ECF3",
           "solid": "#1F415B",
+          "onSolid": "#FFFFFF"
+        },
+        "mortality": {
+          "solid": "#BD0538",
           "onSolid": "#FFFFFF"
         }
       },
@@ -1280,16 +1324,16 @@ export const antzTheme = {
       },
       "sex": {
         "M": {
-          "text": "#51D5FE",
-          "bg": "#0B2C35",
-          "solid": "#51D5FE",
-          "onSolid": "#141F1A"
+          "text": "#B6E2F1",
+          "bg": "#001F28",
+          "solid": "#8DD1E8",
+          "onSolid": "#001F28"
         },
         "F": {
-          "text": "#FFB4A4",
-          "bg": "#3A1A12",
-          "solid": "#FFB4A4",
-          "onSolid": "#141F1A"
+          "text": "#FFB9BB",
+          "bg": "#350009",
+          "solid": "#F99196",
+          "onSolid": "#350009"
         },
         "UD": {
           "text": "#EEC126",
@@ -1308,6 +1352,10 @@ export const antzTheme = {
           "bg": "#142636",
           "solid": "#A9CAEA",
           "onSolid": "#141F1A"
+        },
+        "mortality": {
+          "solid": "#BD0538",
+          "onSolid": "#FFFFFF"
         }
       },
       "tagChip": {
@@ -1382,16 +1430,16 @@ export const antzTheme = {
       },
       "sex": {
         "M": {
-          "text": "#004E60",
-          "bg": "#E1F5FB",
-          "solid": "#004E60",
-          "onSolid": "#FFFFFF"
+          "text": "#006278",
+          "bg": "#DEF2F9",
+          "solid": "#8DD1E8",
+          "onSolid": "#001F28"
         },
         "F": {
-          "text": "#A02104",
-          "bg": "#FFEBE5",
-          "solid": "#A02104",
-          "onSolid": "#FFFFFF"
+          "text": "#870E28",
+          "bg": "#FFE2E3",
+          "solid": "#F99196",
+          "onSolid": "#350009"
         },
         "UD": {
           "text": "#655000",
@@ -1409,6 +1457,10 @@ export const antzTheme = {
           "text": "#1F415B",
           "bg": "#E3ECF3",
           "solid": "#1F415B",
+          "onSolid": "#FFFFFF"
+        },
+        "mortality": {
+          "solid": "#BD0538",
           "onSolid": "#FFFFFF"
         }
       },
@@ -1484,16 +1536,16 @@ export const antzTheme = {
       },
       "sex": {
         "M": {
-          "text": "#51D5FE",
-          "bg": "#0B2C35",
-          "solid": "#51D5FE",
-          "onSolid": "#141F1A"
+          "text": "#B6E2F1",
+          "bg": "#001F28",
+          "solid": "#8DD1E8",
+          "onSolid": "#001F28"
         },
         "F": {
-          "text": "#FFB4A4",
-          "bg": "#3A1A12",
-          "solid": "#FFB4A4",
-          "onSolid": "#141F1A"
+          "text": "#FFB9BB",
+          "bg": "#350009",
+          "solid": "#F99196",
+          "onSolid": "#350009"
         },
         "UD": {
           "text": "#EEC126",
@@ -1512,6 +1564,10 @@ export const antzTheme = {
           "bg": "#142636",
           "solid": "#A9CAEA",
           "onSolid": "#141F1A"
+        },
+        "mortality": {
+          "solid": "#BD0538",
+          "onSolid": "#FFFFFF"
         }
       },
       "tagChip": {

@@ -695,12 +695,12 @@ button.tag-chip:hover { box-shadow: inset 0 0 0 1px var(--tc-fg); }
 .post.is-cancelled .post__title { text-decoration: line-through; text-decoration-thickness: 1px; }
 
 /* ── Animal card and sex tag (Figma Animal card, Tag) ─────────────────── */
-.sex-tag { --c: var(--hue-sky-ink); --c-soft: var(--hue-sky-soft); display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 var(--space-1-5); border-radius: var(--radius-xs); font-size: var(--text-2xs); font-weight: var(--weight-bold); color: var(--c); background: var(--c-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); }
-.sex-tag--f { --c: var(--hue-coral-ink); --c-soft: var(--hue-coral-soft); }
-.sex-tag--ud { --c: var(--hue-amber-ink); --c-soft: var(--hue-amber-soft); }
-.sex-tag--id { --c: var(--hue-teal-ink); --c-soft: var(--hue-teal-soft); }
-.sex-tag--g { --c: var(--hue-navy-ink); --c-soft: var(--hue-navy-soft); }
-.sex-tag--mortality { color: var(--color-danger-on-solid); background: var(--color-danger-solid); box-shadow: none; }
+.sex-tag { --c: var(--color-sex-male-text); --c-soft: var(--color-sex-male-soft); --c-solid: var(--color-sex-male-solid); --c-on: var(--color-sex-male-on-solid); display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 var(--space-1-5); border-radius: var(--radius-xs); font-size: var(--text-2xs); font-weight: var(--weight-bold); color: var(--c); background: var(--c-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); }
+.sex-tag--f { --c: var(--color-sex-female-text); --c-soft: var(--color-sex-female-soft); --c-solid: var(--color-sex-female-solid); --c-on: var(--color-sex-female-on-solid); } /* DD-035: female pink, male blue, dark letters */
+.sex-tag--ud { --c: var(--hue-amber-ink); --c-soft: var(--hue-amber-soft); --c-solid: var(--c); --c-on: var(--color-surface); }
+.sex-tag--id { --c: var(--hue-teal-ink); --c-soft: var(--hue-teal-soft); --c-solid: var(--c); --c-on: var(--color-surface); }
+.sex-tag--g { --c: var(--hue-navy-ink); --c-soft: var(--hue-navy-soft); --c-solid: var(--c); --c-on: var(--color-surface); }
+.sex-tag--mortality { color: var(--color-sex-mortality-on-solid); background: var(--color-sex-mortality-solid); box-shadow: none; }
 .animal { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-2-5); border-radius: var(--radius-lg); color: var(--color-text); background: var(--color-surface-sunken); text-decoration: none; transition: background var(--duration-fast); }
 a.animal:hover { background: var(--color-surface-hover); }
 .animal__thumb { --c: var(--hue-coral-ink); --c-soft: var(--hue-coral-soft); position: relative; flex: none; display: grid; place-items: center; width: 92px; height: 92px; border-radius: var(--radius-md); color: var(--c); background: var(--c-soft); overflow: hidden; }
@@ -995,7 +995,7 @@ a.animal:hover { background: var(--color-surface-hover); }
 .animal-card[data-state="expanded"] .animal-card__media::after { opacity: 1; }
 .animal-card__top { position: absolute; z-index: 1; top: var(--space-2); left: var(--space-2); right: var(--space-2); display: flex; align-items: center; gap: var(--space-2); }
 .animal-card[data-state="compact"] .animal-card__badge { margin-left: auto; }
-.animal-card .sex-tag { min-width: 32px; height: 32px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-md); color: var(--color-surface); background: var(--c); box-shadow: none; }
+.animal-card .sex-tag { min-width: 32px; height: 32px; padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-md); color: var(--c-on); background: var(--c-solid); box-shadow: none; }
 .animal-card__badge { display: inline-flex; align-items: center; height: 32px; padding: 0 var(--space-2-5); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--weight-semibold); letter-spacing: .02em; color: var(--color-media-text); background: var(--color-media-chip); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .animal-card__toggle { position: absolute; z-index: 2; right: var(--space-2); bottom: var(--space-2); display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-sm); color: var(--color-media-text); background: var(--color-media-chip); cursor: pointer; transition: transform var(--duration-base) var(--ease-move), background var(--duration-fast); }
 .animal-card__toggle:hover { transform: scale(1.08); }
@@ -1041,7 +1041,7 @@ a.animal:hover { background: var(--color-surface-hover); }
 @media (pointer: coarse) { .animal-card__toggle { width: var(--size-touch-min); height: var(--size-touch-min); } }
 @media (max-width: 420px) { .animal-card[data-state="compact"] { grid-template-columns: 104px minmax(0, 1fr); } .animal-card__facts dd { font-size: var(--text-md); } }
 /* Mortality: the danger tag, a red line that shows in both states, a muted photo */
-.animal-card .sex-tag--mortality { color: var(--color-danger-on-solid); background: var(--color-danger-solid); }
+.animal-card .sex-tag--mortality { color: var(--color-sex-mortality-on-solid); background: var(--color-sex-mortality-solid); }
 .animal-card--mortality .animal-card__media > img { filter: grayscale(.7); }
 .animal-card--mortality .animal-card__media { color: var(--hue-coral-ink); background: var(--hue-coral-soft); }
 .animal-card .sex-tag, .animal-card__badge { white-space: nowrap; }
@@ -2237,7 +2237,7 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 @media (hover: hover) { .animal-card--record:hover .animal-card__media > img { transform: none; } }
 .animal-card--record .animal-card__media::after { display: none; }
 .animal-card--record .animal-card__media > .icon { width: var(--size-icon-lg); height: var(--size-icon-lg); stroke-width: var(--icon-stroke); }
-.animal-card--record .sex-tag { position: absolute; z-index: 1; right: calc(var(--space-1-5) * -1); bottom: calc(var(--space-1-5) * -1); min-width: var(--space-5); height: var(--space-4-5); padding: 0 var(--space-1); border-radius: var(--radius-xs); font-size: var(--text-2xs); color: var(--color-surface); background: var(--c); box-shadow: 0 0 0 var(--space-0-5) var(--color-surface-sunken); }
+.animal-card--record .sex-tag { position: absolute; z-index: 1; right: calc(var(--space-1-5) * -1); bottom: calc(var(--space-1-5) * -1); min-width: var(--space-5); height: var(--space-4-5); padding: 0 var(--space-1); border-radius: var(--radius-xs); font-size: var(--text-2xs); color: var(--c-on); background: var(--c-solid); box-shadow: 0 0 0 var(--space-0-5) var(--color-surface-sunken); }
 .animal-card--record .animal-card__body { justify-content: flex-start; gap: 0; }
 .animal-card--record .animal-card__id { font-size: var(--text-xs); letter-spacing: normal; color: var(--color-text-muted); }
 .animal-card__name { margin-top: var(--space-0-5); font-size: var(--text-md); font-weight: var(--weight-semibold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2350,7 +2350,7 @@ fieldset.field, .drawer fieldset.filter-panel, .dialog fieldset.filter-panel { m
 .table__media { position: relative; display: grid; place-items: center; width: var(--size-thumb); height: var(--size-thumb); border-radius: var(--radius-md); color: var(--color-text-muted); background: var(--color-surface-sunken); }
 .table__media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .table__media > .icon { width: var(--size-icon-lg); height: var(--size-icon-lg); }
-.table__media .sex-tag { position: absolute; z-index: 1; top: var(--space-1); left: var(--space-1); min-width: var(--space-5); height: var(--space-4-5); padding: 0 var(--space-1); border-radius: var(--radius-xs); font-size: var(--text-2xs); color: var(--color-surface); background: var(--c); box-shadow: none; }
+.table__media .sex-tag { position: absolute; z-index: 1; top: var(--space-1); left: var(--space-1); min-width: var(--space-5); height: var(--space-4-5); padding: 0 var(--space-1); border-radius: var(--radius-xs); font-size: var(--text-2xs); color: var(--c-on); background: var(--c-solid); box-shadow: none; }
 .table__record { display: flex; flex-direction: column; min-width: 0; }
 .table__record b { font-weight: var(--weight-bold); color: var(--color-text); font-variant-numeric: tabular-nums; }
 .table__record span { margin-top: var(--space-0-5); font-weight: var(--weight-medium); }

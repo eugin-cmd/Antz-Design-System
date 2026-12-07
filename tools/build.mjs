@@ -181,6 +181,8 @@ const PAIRS = [
   ...['green', 'teal', 'sky', 'coral', 'amber', 'violet', 'navy'].flatMap((h) => [[`hue.${h}.ink`, `hue.${h}.soft`, T], [`hue.${h}`, 'color.surface', U]]),
   // Navigation glass (DD-034): text and secondary text on glass over any content, worst case over black and white
   ['color.text', 'color.glass-strong', T], ['color.text.secondary', 'color.glass-strong', T],
+  // Sex tags (DD-035): the letter on the solid tag, and the small soft tag's letter on its fill
+  ...['female', 'male'].flatMap((x) => [[`color.sex.${x}.on-solid`, `color.sex.${x}.solid`, T], [`color.sex.${x}.text`, `color.sex.${x}.soft`, T]]), ['color.sex.mortality.on-solid', 'color.sex.mortality.solid', T],
   // Chart series (DD-033): every slot is a mark, 3:1 on the chart surface and the raised surface in every mode
   ...['1', '2', '3', '4', '5', '6', '7', 'other'].flatMap((n) => [[`color.chart.series.${n}`, 'color.surface', U], [`color.chart.series.${n}`, 'color.surface.raised', U]]),
 ];
@@ -463,7 +465,9 @@ function rnRoles(cs) {
   return {
     status: { success: st('success', 'signalSuccess'), warning: st('warning', 'signalWarning'), caution: st('caution', 'signalCaution'), danger: st('danger', 'signalDanger'), info: st('info', 'signalInfo'), neutral: { bg: cs.neutralBg, text: cs.neutralText, dot: cs.neutralText } },
     priority: { urgent: { bg: cs.dangerBg, text: cs.dangerText }, high: { bg: cs.warningBg, text: cs.warningText }, info: { bg: cs.infoBg, text: cs.infoText }, plain: { bg: cs.tertiarySoft, text: cs.tertiaryText } },
-    sex: { M: hue('Sky'), F: hue('Coral'), UD: hue('Amber'), ID: hue('Teal'), G: hue('Navy') },
+    // DD-035: female pink and male blue with a dark letter; mortality deep red with a white letter in every mode
+    sex: { M: { text: cs.sexMaleText, bg: cs.sexMaleSoft, solid: cs.sexMaleSolid, onSolid: cs.sexMaleOnSolid }, F: { text: cs.sexFemaleText, bg: cs.sexFemaleSoft, solid: cs.sexFemaleSolid, onSolid: cs.sexFemaleOnSolid },
+      UD: hue('Amber'), ID: hue('Teal'), G: hue('Navy'), mortality: { solid: cs.sexMortalitySolid, onSolid: cs.sexMortalityOnSolid } },
     // DD-009: tag chip, on the priority picker's scale (no priority, Normal, High, Critical)
     tagChip: { none: { bg: cs.neutralBg, text: cs.neutralText }, normal: { bg: cs.infoBg, text: cs.infoText }, high: { bg: cs.cautionBg, text: cs.cautionText }, critical: { bg: cs.dangerBg, text: cs.dangerText } },
   };

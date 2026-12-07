@@ -3953,6 +3953,54 @@
         "$type": "color",
         "$value": "{alpha.glass-strong-light}",
         "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+      },
+      "sex": {
+        "female": {
+          "solid": {
+            "$type": "color",
+            "$value": "{scale.error.300}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{scale.error.900}"
+          },
+          "soft": {
+            "$type": "color",
+            "$value": "{scale.error.100}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{scale.error.700}"
+          }
+        },
+        "male": {
+          "solid": {
+            "$type": "color",
+            "$value": "{scale.info.300}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{scale.info.900}"
+          },
+          "soft": {
+            "$type": "color",
+            "$value": "{scale.info.100}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{scale.info.700}"
+          }
+        },
+        "mortality": {
+          "solid": {
+            "$type": "color",
+            "$value": "{red.40}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
+          }
+        }
       }
     },
     "hue": {
@@ -4944,6 +4992,54 @@
         "$type": "color",
         "$value": "{alpha.glass-strong-dark}",
         "$description": "Navigation glass over scrolling content (DD-034)."
+      },
+      "sex": {
+        "female": {
+          "solid": {
+            "$type": "color",
+            "$value": "{scale.error.300}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{scale.error.900}"
+          },
+          "soft": {
+            "$type": "color",
+            "$value": "{scale.error.900}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{scale.error.200}"
+          }
+        },
+        "male": {
+          "solid": {
+            "$type": "color",
+            "$value": "{scale.info.300}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{scale.info.900}"
+          },
+          "soft": {
+            "$type": "color",
+            "$value": "{scale.info.900}"
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{scale.info.200}"
+          }
+        },
+        "mortality": {
+          "solid": {
+            "$type": "color",
+            "$value": "{red.40}"
+          },
+          "on-solid": {
+            "$type": "color",
+            "$value": "{ink.0}"
+          }
+        }
       }
     },
     "hue": {

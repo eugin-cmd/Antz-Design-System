@@ -4,6 +4,11 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Sex tag colours (DD-035)
+- **Female is pink and male is blue,** with dark letters: Error 300 and Info 300 on the animal card, record card and table thumbnails, and matching soft versions for the small tag in lists. The old female brick red sat too close to the mortality red.
+- **The mortality tag stays deep red with a white letter in every mode.** In dark mode it used to turn a light pinkish red.
+- Ten new tokens (`--color-sex-…`): 973 tokens. No markup changes. React Native: `roles.sex.M` and `roles.sex.F` carry the new colours, and `roles.sex.mortality` is new.
+
 ### Animal cards on phones and tablets
 - **Rule for teams and the agent:** on phones and tablets every animal shown as a card is the compact Animal card, wherever animals are listed or attached to a record. The small record card is for desktop grids. The System Owner set this after an agent trial used record cards on phones. It is now in the Animal card page and in the agent's /systemdesigner and /systemprototype guidance.
 

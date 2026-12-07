@@ -990,6 +990,16 @@
   --color-chart-div-high-2: var(--coral-60);
   --color-chart-div-high-3: var(--coral-35);
   --color-glass-strong: var(--alpha-glass-strong-light);
+  --color-sex-female-solid: var(--scale-error-300);
+  --color-sex-female-on-solid: var(--scale-error-900);
+  --color-sex-female-soft: var(--scale-error-100);
+  --color-sex-female-text: var(--scale-error-700);
+  --color-sex-male-solid: var(--scale-info-300);
+  --color-sex-male-on-solid: var(--scale-info-900);
+  --color-sex-male-soft: var(--scale-info-100);
+  --color-sex-male-text: var(--scale-info-700);
+  --color-sex-mortality-solid: var(--red-40);
+  --color-sex-mortality-on-solid: var(--ink-0);
 
   /* hue */
   --hue-green: var(--green-40);
@@ -1231,6 +1241,16 @@
     --color-chart-div-high-2: var(--coral-50);
     --color-chart-div-high-3: var(--coral-70);
     --color-glass-strong: var(--alpha-glass-strong-dark);
+    --color-sex-female-solid: var(--scale-error-300);
+    --color-sex-female-on-solid: var(--scale-error-900);
+    --color-sex-female-soft: var(--scale-error-900);
+    --color-sex-female-text: var(--scale-error-200);
+    --color-sex-male-solid: var(--scale-info-300);
+    --color-sex-male-on-solid: var(--scale-info-900);
+    --color-sex-male-soft: var(--scale-info-900);
+    --color-sex-male-text: var(--scale-info-200);
+    --color-sex-mortality-solid: var(--red-40);
+    --color-sex-mortality-on-solid: var(--ink-0);
 
     /* hue */
     --hue-green: var(--green-80);
@@ -1426,6 +1446,16 @@
   --color-chart-div-high-2: var(--coral-50);
   --color-chart-div-high-3: var(--coral-70);
   --color-glass-strong: var(--alpha-glass-strong-dark);
+  --color-sex-female-solid: var(--scale-error-300);
+  --color-sex-female-on-solid: var(--scale-error-900);
+  --color-sex-female-soft: var(--scale-error-900);
+  --color-sex-female-text: var(--scale-error-200);
+  --color-sex-male-solid: var(--scale-info-300);
+  --color-sex-male-on-solid: var(--scale-info-900);
+  --color-sex-male-soft: var(--scale-info-900);
+  --color-sex-male-text: var(--scale-info-200);
+  --color-sex-mortality-solid: var(--red-40);
+  --color-sex-mortality-on-solid: var(--ink-0);
 
   /* hue */
   --hue-green: var(--green-80);

@@ -634,6 +634,55 @@
       "$type": "color",
       "$value": "{alpha.glass-strong-dark}",
       "$description": "Navigation glass over scrolling content (DD-034)."
+    },
+    "sex": {
+      "$description": "Sex tags (DD-035). Female is pink (a light Error step), male is blue (the matching Info step), both with a dark letter; the pink and blue are the same in light and dark because the solid tag sits on photographs. Mortality stays deep red with a white letter in every mode so it never reads as the female pink.",
+      "female": {
+        "solid": {
+          "$type": "color",
+          "$value": "{scale.error.300}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{scale.error.900}"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{scale.error.900}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{scale.error.200}"
+        }
+      },
+      "male": {
+        "solid": {
+          "$type": "color",
+          "$value": "{scale.info.300}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{scale.info.900}"
+        },
+        "soft": {
+          "$type": "color",
+          "$value": "{scale.info.900}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{scale.info.200}"
+        }
+      },
+      "mortality": {
+        "solid": {
+          "$type": "color",
+          "$value": "{red.40}"
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{ink.0}"
+        }
+      }
     }
   },
   "hue": {

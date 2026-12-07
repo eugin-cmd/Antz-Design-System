@@ -3096,6 +3096,46 @@
       "$value": "#FFFFFFCC",
       "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
     },
+    "color-sex-female-solid": {
+      "$type": "color",
+      "$value": "#F99196"
+    },
+    "color-sex-female-on-solid": {
+      "$type": "color",
+      "$value": "#350009"
+    },
+    "color-sex-female-soft": {
+      "$type": "color",
+      "$value": "#FFE2E3"
+    },
+    "color-sex-female-text": {
+      "$type": "color",
+      "$value": "#870E28"
+    },
+    "color-sex-male-solid": {
+      "$type": "color",
+      "$value": "#8DD1E8"
+    },
+    "color-sex-male-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-sex-male-soft": {
+      "$type": "color",
+      "$value": "#DEF2F9"
+    },
+    "color-sex-male-text": {
+      "$type": "color",
+      "$value": "#006278"
+    },
+    "color-sex-mortality-solid": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-sex-mortality-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "hue-green": {
       "$type": "color",
       "$value": "#006D35"
@@ -6299,6 +6339,46 @@
       "$type": "color",
       "$value": "#141F1AD1",
       "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+    },
+    "color-sex-female-solid": {
+      "$type": "color",
+      "$value": "#F99196"
+    },
+    "color-sex-female-on-solid": {
+      "$type": "color",
+      "$value": "#350009"
+    },
+    "color-sex-female-soft": {
+      "$type": "color",
+      "$value": "#350009"
+    },
+    "color-sex-female-text": {
+      "$type": "color",
+      "$value": "#FFB9BB"
+    },
+    "color-sex-male-solid": {
+      "$type": "color",
+      "$value": "#8DD1E8"
+    },
+    "color-sex-male-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-sex-male-soft": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-sex-male-text": {
+      "$type": "color",
+      "$value": "#B6E2F1"
+    },
+    "color-sex-mortality-solid": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-sex-mortality-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "hue-green": {
       "$type": "color",
@@ -9504,6 +9584,46 @@
       "$value": "#FFFFFF",
       "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
     },
+    "color-sex-female-solid": {
+      "$type": "color",
+      "$value": "#F99196"
+    },
+    "color-sex-female-on-solid": {
+      "$type": "color",
+      "$value": "#350009"
+    },
+    "color-sex-female-soft": {
+      "$type": "color",
+      "$value": "#FFE2E3"
+    },
+    "color-sex-female-text": {
+      "$type": "color",
+      "$value": "#870E28"
+    },
+    "color-sex-male-solid": {
+      "$type": "color",
+      "$value": "#8DD1E8"
+    },
+    "color-sex-male-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-sex-male-soft": {
+      "$type": "color",
+      "$value": "#DEF2F9"
+    },
+    "color-sex-male-text": {
+      "$type": "color",
+      "$value": "#006278"
+    },
+    "color-sex-mortality-solid": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-sex-mortality-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
+    },
     "hue-green": {
       "$type": "color",
       "$value": "#006D35"
@@ -12707,6 +12827,46 @@
       "$type": "color",
       "$value": "#1A2620",
       "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+    },
+    "color-sex-female-solid": {
+      "$type": "color",
+      "$value": "#F99196"
+    },
+    "color-sex-female-on-solid": {
+      "$type": "color",
+      "$value": "#350009"
+    },
+    "color-sex-female-soft": {
+      "$type": "color",
+      "$value": "#350009"
+    },
+    "color-sex-female-text": {
+      "$type": "color",
+      "$value": "#FFB9BB"
+    },
+    "color-sex-male-solid": {
+      "$type": "color",
+      "$value": "#8DD1E8"
+    },
+    "color-sex-male-on-solid": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-sex-male-soft": {
+      "$type": "color",
+      "$value": "#001F28"
+    },
+    "color-sex-male-text": {
+      "$type": "color",
+      "$value": "#B6E2F1"
+    },
+    "color-sex-mortality-solid": {
+      "$type": "color",
+      "$value": "#BD0538"
+    },
+    "color-sex-mortality-on-solid": {
+      "$type": "color",
+      "$value": "#FFFFFF"
     },
     "hue-green": {
       "$type": "color",

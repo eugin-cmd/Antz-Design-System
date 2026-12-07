@@ -3911,6 +3911,54 @@
           "$type": "color",
           "$value": "#FFFFFFCC",
           "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+        },
+        "sex": {
+          "female": {
+            "solid": {
+              "$type": "color",
+              "$value": "#F99196"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#350009"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#FFE2E3"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#870E28"
+            }
+          },
+          "male": {
+            "solid": {
+              "$type": "color",
+              "$value": "#8DD1E8"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#001F28"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#DEF2F9"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#006278"
+            }
+          },
+          "mortality": {
+            "solid": {
+              "$type": "color",
+              "$value": "#BD0538"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          }
         }
       },
       "hue": {
@@ -8201,6 +8249,54 @@
           "$type": "color",
           "$value": "#141F1AD1",
           "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+        },
+        "sex": {
+          "female": {
+            "solid": {
+              "$type": "color",
+              "$value": "#F99196"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#350009"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#350009"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFB9BB"
+            }
+          },
+          "male": {
+            "solid": {
+              "$type": "color",
+              "$value": "#8DD1E8"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#001F28"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#001F28"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6E2F1"
+            }
+          },
+          "mortality": {
+            "solid": {
+              "$type": "color",
+              "$value": "#BD0538"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          }
         }
       },
       "hue": {
@@ -12491,6 +12587,54 @@
           "$type": "color",
           "$value": "#FFFFFF",
           "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+        },
+        "sex": {
+          "female": {
+            "solid": {
+              "$type": "color",
+              "$value": "#F99196"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#350009"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#FFE2E3"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#870E28"
+            }
+          },
+          "male": {
+            "solid": {
+              "$type": "color",
+              "$value": "#8DD1E8"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#001F28"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#DEF2F9"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#006278"
+            }
+          },
+          "mortality": {
+            "solid": {
+              "$type": "color",
+              "$value": "#BD0538"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          }
         }
       },
       "hue": {
@@ -16781,6 +16925,54 @@
           "$type": "color",
           "$value": "#1A2620",
           "$description": "Navigation glass over scrolling content (DD-034): rail, top bar, floating tab bar. Text and secondary text only."
+        },
+        "sex": {
+          "female": {
+            "solid": {
+              "$type": "color",
+              "$value": "#F99196"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#350009"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#350009"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#FFB9BB"
+            }
+          },
+          "male": {
+            "solid": {
+              "$type": "color",
+              "$value": "#8DD1E8"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#001F28"
+            },
+            "soft": {
+              "$type": "color",
+              "$value": "#001F28"
+            },
+            "text": {
+              "$type": "color",
+              "$value": "#B6E2F1"
+            }
+          },
+          "mortality": {
+            "solid": {
+              "$type": "color",
+              "$value": "#BD0538"
+            },
+            "on-solid": {
+              "$type": "color",
+              "$value": "#FFFFFF"
+            }
+          }
         }
       },
       "hue": {
