@@ -87,7 +87,8 @@ Look things up rather than relying on memory: names and values change between re
   is `.stay`; grouped lists use `.list-group`. `component hospital-parts` shows them.
 - **Glass (DD-034):** glass marks what floats: navigation over scrolling content (`.shell--glass`) and parts on photos
   (the glass parts on the photo scrim). Cards, tables, forms, sheets and charts stay solid; no glass on glass; text on glass
-  is `--color-text` or `--color-text-secondary` on `--color-glass-strong`, never muted or accent text. `component glass`.
+  is `--color-text` or `--color-text-secondary` on `--color-glass-strong`, never muted or accent text. Phones (under 600px) are solid automatically: no blur over scrolling content there, and
+  no blur view in React Native navigation. `component glass`.
 - **Charts (DD-033, TD-006):** charts come from `@antz/react/charts` (`Bars`, `Lines`, `Donut`, `Sparkline`, `GaugeChart`,
   `Scatter`, `Lollipop`, `Bullet`, `Histogram`, `BoxPlot`, `Bubble`, `Funnel`, `Waterfall`, `CalendarHeatmap`,
   `PopulationPyramid`, `Survivorship`, `Treemap`, `Waffle`, `Sankey`, `Timeline`, `PunchCard`, `Radar`,

@@ -6,8 +6,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ### Glass (DD-034)
 Glass as a treatment, not a theme (the System Owner chose it over a full glass theme):
-- **Glass navigation:** `.shell--glass` makes the top bar glass with content scrolling under it, floats the rail, and on phones floats the tab bar as a glass pill.
+- **Glass navigation:** `.shell--glass` makes the top bar glass with content scrolling under it, and floats the rail.
 - **`--color-glass-strong`:** glass that keeps text and secondary text at 4.5:1 even over black or white; solid in high contrast. The contrast gate now checks translucent colours at their worst case.
+- **Phones stay solid:** under 600px nothing blurs over scrolling content, because blur slows lower-end phones. Glass navigation keeps its layout on a solid surface, and the docks and the folded home header from beta.14 are now solid on phones too. Glass parts on photos are unchanged. React Native: solid navigation, no blur view.
 - **Solid fallbacks** for reduce transparency (OS setting or `data-transparency="reduce"`), high contrast and browsers without blur, also for the existing dock and folded header.
 - Docs: Foundations › Glass; Screens › Lab dashboard and Patient record with glass navigation.
 

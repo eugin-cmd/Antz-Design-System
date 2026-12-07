@@ -206,8 +206,17 @@
       frame.style.setProperty('--frame-scale', s);
     });
   }
-  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fitDevices(); }); $$('.devices').forEach(function (w) { ro.observe(w); }); }
-  window.addEventListener('resize', function () { requestAnimationFrame(fitDevices); });
+  /* Glass page: the tablet-width demos keep their 640px shell (glass is tablet and up) and scale down to fit the column */
+  function fitGlassDemos() {
+    $$('.glass-demo--tablet').forEach(function (d) {
+      var avail = d.parentElement.clientWidth; if (avail <= 0) return;
+      var s = Math.min(1, avail / d.offsetWidth);
+      d.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+      d.style.marginRight = s < 1 ? -Math.ceil(d.offsetWidth * (1 - s)) + 'px' : ''; d.style.marginBottom = s < 1 ? -Math.floor(d.offsetHeight * (1 - s)) + 'px' : '';
+    });
+  }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(function () { fitDevices(); fitGlassDemos(); }); $$('.devices, .glass-demos').forEach(function (w) { ro.observe(w); }); }
+  window.addEventListener('resize', function () { requestAnimationFrame(fitDevices); requestAnimationFrame(fitGlassDemos); });
 
   /* ════════ Screen preview: open any screen larger, in a full-window dialog ════════
      Every device frame and every phone frame (.app-frame) gets an "Open larger" button. The preview holds a live

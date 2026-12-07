@@ -712,10 +712,12 @@ body { background: var(--color-bg-canvas); overflow-x: hidden; }
 .glass-swatch__over span { padding: var(--space-2) var(--space-4); border-radius: var(--radius-md); color: var(--color-text); font-weight: var(--weight-semibold); -webkit-backdrop-filter: blur(var(--size-blur-glass)); backdrop-filter: blur(var(--size-blur-glass)); }
 .glass-swatch small { font-size: var(--text-xs); color: var(--color-text-secondary); }
 .glass-swatch code { font-size: var(--text-2xs); color: var(--color-text-muted); }
-.glass-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-4); width: 100%; }
-.glass-demos figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-1-5); }
+.glass-demos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 600px), 1fr)); gap: var(--space-4); width: 100%; }
+.glass-demos figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1-5); }
 .glass-demos figcaption { font-size: var(--text-sm); color: var(--color-text-secondary); }
-.glass-demo { position: relative; display: flex; height: calc(var(--size-control-lg) * 9); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-bg-app); box-shadow: 0 0 0 var(--border-width) var(--color-border); }
+.glass-demo { position: relative; isolation: isolate; display: flex; height: calc(var(--size-control-lg) * 9); border-radius: var(--radius-xl); overflow: hidden; background: var(--color-bg-app); box-shadow: 0 0 0 var(--border-width) var(--color-border); }
+.glass-demo--tablet { flex: none; width: 640px; transform-origin: top left; } /* a tablet-width shell, scaled to fit by site.js (glass needs 600px or more) */
+.glass-demo--phone { width: 100%; max-width: 390px; } /* under 600px: phones stay solid */
 .glass-demo__scroll { display: flex; flex-direction: column; gap: var(--space-2); height: 100%; overflow-y: auto; padding: var(--space-3); }
-.glass-demo__scroll .card { display: flex; flex-direction: column; gap: var(--space-0-5); padding: var(--space-3); }
+.glass-demo__scroll .card { flex: none; display: flex; flex-direction: column; gap: var(--space-0-5); padding: var(--space-3); }
 .glass-demo__photo { width: 100%; height: calc(var(--size-control-lg) * 3); object-fit: cover; border-radius: var(--radius-lg); flex: none; }

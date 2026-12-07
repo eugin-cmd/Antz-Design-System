@@ -30,12 +30,31 @@ test('in high contrast the glass colour is solid', async ({ page: tab }) => {
   expect(await css(tab.locator('#gl-nav .glass-demo').first().locator('.topbar'), 'backgroundColor')).toBe('rgb(255, 255, 255)');
 });
 
-test('glass navigation screens: phones get a floating glass tab bar; nothing widens a phone', async ({ page: tab }) => {
+test('glass navigation screens: phones get solid navigation (no blur over scrolling content), tablets get glass; nothing widens a phone', async ({ page: tab }) => {
   for (const s of ['screen-glass-lab', 'screen-glass-record']) {
     await tab.goto(page(`pages/${s}.html`));
     for (const d of ['mobile', 'tablet-p']) expect(await tab.locator(`[data-device="${d}"] .device__frame`).evaluate((x) => x.scrollWidth <= x.clientWidth + 1)).toBe(true);
+    const solid = await token(tab, '--color-surface-raised');
+    for (const part of ['.shell--glass > .tabbar', '.shell--glass .topbar']) {
+      const phone = tab.locator(`[data-device="mobile"] .device__frame ${part}`);
+      expect(await css(phone, 'backdropFilter')).toBe('none');
+      expect(await phone.evaluate((el, v) => { const p = document.createElement('i'); p.style.color = v; el.append(p); const c = getComputedStyle(p).color; p.remove(); return getComputedStyle(el).backgroundColor === c; }, solid)).toBe(true);
+      expect(await css(tab.locator(`[data-device="tablet-p"] .device__frame ${part}`), 'backdropFilter')).toContain('blur');
+    }
   }
-  const tabbar = tab.locator('[data-device="mobile"] .device__frame .shell--glass > .tabbar');
-  expect(await css(tabbar, 'position')).toBe('absolute');
-  expect(await css(tabbar, 'backdropFilter')).toContain('blur');
+  expect(await css(tab.locator('[data-device="mobile"] .device__frame .shell--glass > .tabbar'), 'position')).toBe('absolute'); // still a floating pill
+});
+
+test('on phones the docks and the folded home header are solid; the desktop dock stays glass', async ({ page: tab }) => {
+  await tab.goto(page('pages/screen-mobile-home.html'));
+  const frame = tab.locator('[data-device="mobile"] .device__frame');
+  expect(await css(frame.locator('.quick-dock'), 'backdropFilter')).toBe('none');
+  const head = frame.locator('.home-head');
+  await head.evaluate((h) => h.classList.add('is-folded'));
+  expect(await css(head, 'backdropFilter')).toBe('none');
+  await tab.goto(page('pages/screen-home.html'));
+  expect(await css(tab.locator('[data-device="desktop"] .device__frame .dock').first(), 'backdropFilter')).toContain('blur');
+  const dock = tab.locator('[data-device="desktop"] .device__frame .dock').first();
+  await dock.evaluate((d) => { const host = d.closest('.shell-host'); host.style.width = '390px'; });
+  expect(await css(dock, 'backdropFilter')).toBe('none');
 });

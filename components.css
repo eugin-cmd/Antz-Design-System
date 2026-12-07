@@ -3880,3 +3880,13 @@ a.reading-summary:hover { background: var(--color-surface-hover); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .shell--glass :is(.topbar, .tabbar) { background: var(--color-surface-raised); }
 }
+/* Phones stay solid (DD-034 amendment): nothing blurs over scrolling content below 600px, because backdrop blur is redrawn
+   on every scroll frame and is costly on phones. Glass navigation keeps its layout (the floating pill, content under the
+   top bar) on a solid surface; the docks and the folded home header are solid too. Glass parts on photos are unaffected.
+   The container query covers screens in a shell host; the media query covers parts used outside one. */
+@container shell (max-width: 599.98px) {
+  .shell--glass :is(.topbar, .tabbar), .dock, .quick-dock, .quick-dock__top, .home-head.is-folded { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--color-surface-raised); }
+}
+@media (max-width: 599.98px) {
+  .shell--glass :is(.topbar, .tabbar), .dock, .quick-dock, .quick-dock__top, .home-head.is-folded { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--color-surface-raised); }
+}
