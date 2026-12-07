@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Record rows: a padded, rounded hover
+- **The hover and focus fill on record rows (`.rec`) has space on both sides and rounded corners,** at every width. The row now carries the side padding, so its content sits where it did. The hairline between rows is inset to the content and clears around the hovered row. No markup changes.
+
 ### Sex tag colours (DD-035)
 - **Female is pink and male is blue,** with dark letters: Error 300 and Info 300 on the animal card, record card and table thumbnails, and matching soft versions for the small tag in lists. The old female brick red sat too close to the mortality red.
 - **The mortality tag stays deep red with a white letter in every mode.** In dark mode it used to turn a light pinkish red.
