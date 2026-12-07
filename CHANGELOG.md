@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Side rail: highlights ease in
+- The tab bar shown as a side rail on tablet and desktop now eases its hover and current-page highlight and its text colour, as the bottom bar's pill already did. Before, they snapped. Instant under reduced motion. No markup change.
+
 ### Guardrail check: animals in a plain tick list (ANTZ-CMP-03)
 - New rule, checked automatically: an animal offered as an option in a plain tick or radio list fails the check, and the message names the selectable Animal card (DD-036). The check recognises an animal option by its sex tag. A list of bare names has nothing to recognise, so that case still relies on the design agent's instructions and on review.
 
