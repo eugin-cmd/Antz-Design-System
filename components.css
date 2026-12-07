@@ -2028,7 +2028,9 @@ a.rec:hover::before, a.rec:hover + .rec::before { background: transparent; }
 /* The menu trigger may sit directly in the split or inside .pop-anchor (so its menu can open). */
 .btn-split > .pop-anchor { flex: none; }
 .btn-split > .btn + .btn,
-.btn-split > .pop-anchor > .btn { flex: none; padding-inline: var(--space-3); border-start-start-radius: 0; border-end-start-radius: 0; box-shadow: inset var(--border-width) 0 0 color-mix(in srgb, currentColor 30%, transparent); }
+.btn-split > .pop-anchor > .btn { position: relative; flex: none; padding-inline: var(--space-3); border-start-start-radius: 0; border-end-start-radius: 0; }
+.btn-split > .btn + .btn::before,
+.btn-split > .pop-anchor > .btn::before { content: ''; position: absolute; inset-block: var(--space-2); inset-inline-start: 0; width: var(--border-width); background: color-mix(in srgb, currentColor 30%, transparent); pointer-events: none; }
 /* Quick dock: Quick actions and chat, floating at the foot of the board */
 .quick-dock { position: sticky; bottom: var(--space-4); z-index: var(--z-sticky); display: inline-flex; align-items: center; gap: var(--space-2); align-self: center; padding: var(--space-1-5); border-radius: var(--radius-full); background: var(--color-glass); box-shadow: var(--shadow-lg), inset 0 0 0 var(--border-width) var(--color-glass-border); -webkit-backdrop-filter: blur(var(--size-blur-glass)); backdrop-filter: blur(var(--size-blur-glass)); }
 .quick-dock > .btn { border-radius: var(--radius-full); }
@@ -2853,7 +2855,8 @@ a.breakdown__row:hover { background: var(--color-surface-hover); }
 .measure > .input, .measure > .select-wrap > .select { border: 0; box-shadow: none; background: transparent; }
 .measure > .input:focus-visible, .measure > .select-wrap > .select:focus-visible { outline: 0; } /* focus-replaced: ring on .measure:focus-within */
 .measure > .input { min-width: 0; font-variant-numeric: tabular-nums; }
-.measure > .select-wrap { box-shadow: inset var(--border-width) 0 0 var(--color-border-subtle); }
+/* A divider inside a control stops short of its edge, so it never touches the border or the focus ring */
+.measure > .select-wrap::before { content: ''; position: absolute; inset-block: var(--space-2); inset-inline-start: 0; width: var(--border-width); background: var(--color-border); pointer-events: none; }
 .measure > output, .measure > .measure__value { display: flex; align-items: center; min-height: var(--size-control-md); padding: 0 var(--space-3); font-variant-numeric: tabular-nums; color: var(--color-text); }
 .measure--read { background: var(--color-surface-sunken); box-shadow: none; }
 .measure--read > .measure__unit { display: flex; align-items: center; padding: 0 var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
