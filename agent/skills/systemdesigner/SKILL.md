@@ -53,6 +53,12 @@ Look things up rather than relying on memory: names and values change between re
 - **Page and record headers:** the **Hero** (`.hero` with one setting: `hero--photo`, `--band`, `--split`, `--sheet`,
   `--record`, `--entity`, `--row`, `--lg`; parts `hero__title`, `hero__overline`, `hero__stats`, `hero__foot` …).
   `component module-homes` and the screens show it composed.
+- **Animals:** on phones and tablets, every animal shown as a card is the **Animal card** in its compact state
+  (`<article class="animal-card" data-state="compact">` with the photo, sex tag, CITES badge, expand button, AAID, the
+  Name, Species and Enclosure facts and the age and weight pills; it expands in place). This holds wherever animals are
+  listed or attached to a record, in any module. The small **record card** (`animal-card--record` in `.animal-cards`) is
+  for desktop grids only: give a list both, the compact cards with `hide-desktop` and the record grid with
+  `show-desktop`. `component animal-card`.
 - **Figures:** **Stat** (`.stat`, with `stat--glass`, `stat--tone`, `stat--chart`) and **Stat group**
   (`stat-group--row`, `--panel`, `--meters`). Never a hand-made figure card.
 - **Phone home pages (DD-011):** every phone home uses the **launcher dock** (`.quick-dock--home`: Modules, Quick

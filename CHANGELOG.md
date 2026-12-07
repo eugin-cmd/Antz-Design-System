@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Animal cards on phones and tablets
+- **Rule for teams and the agent:** on phones and tablets every animal shown as a card is the compact Animal card, wherever animals are listed or attached to a record. The small record card is for desktop grids. The System Owner set this after an agent trial used record cards on phones. It is now in the Animal card page and in the agent's /systemdesigner and /systemprototype guidance.
+
 ### Glass (DD-034)
 Glass as a treatment, not a theme (the System Owner chose it over a full glass theme):
 - **Glass navigation:** `.shell--glass` makes the top bar glass with content scrolling under it, and floats the rail.
