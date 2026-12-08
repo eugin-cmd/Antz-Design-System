@@ -31,6 +31,7 @@ They work inside MUI apps; the generated MUI theme (`@antz/design-system/mui`) s
 | `TextField` | `specs/components/text-field.md` (draft) |
 | `SearchField` | `specs/components/search-field.md` (draft) |
 | `SegmentedControl` | `specs/components/segmented-control.md` (draft); tabs move with the arrow keys |
+| `SideNav` | The side nav on the Navigation page: light or deep green, the current page marked by the component, counts and separators |
 | `StatusBadge`, `WORKFLOW_STATES` | `specs/components/status-badge.md` (draft), RFC-006 and RFC-007 workflow states; `solid` for sample states |
 | `Chip` | RFC-005 |
 | `TagChip` | DD-009 |

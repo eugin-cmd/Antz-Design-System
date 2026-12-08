@@ -7,6 +7,7 @@ export { IconButton, type IconButtonProps, type IconButtonVariant, type AntzHue 
 export { TextField, type TextFieldProps } from './TextField';
 export { SearchField, type SearchFieldProps } from './SearchField';
 export { SegmentedControl, type SegmentedControlProps, type SegmentOption } from './SegmentedControl';
+export { SideNav, type SideNavProps, type SideNavItem, type SideNavLink, type SideNavSeparator } from './SideNav';
 export { StatusBadge, WORKFLOW_STATES, type StatusBadgeProps, type WorkflowState, type StatusKind } from './StatusBadge';
 export { Chip, type ChipProps } from './Chip';
 export { TagChip, type TagChipProps, type TagPriority } from './TagChip';

@@ -17,7 +17,7 @@ Read the section for the platform you are working on.
   `@eugin-cmd:registry=https://npm.pkg.github.com` and `//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}`, and each
   developer a GitHub token with `read:packages` (the docs site's Developers page has the steps). Load
   `@antz/react/tokens.css` and `@antz/react/components.css` once. Components: `Button`, `IconButton`, `TextField`,
-  `SearchField`, `SegmentedControl`, `StatusBadge` (with the workflow states), `Chip`, `TagChip`, `Hero`, `Stat`,
+  `SearchField`, `SegmentedControl`, `SideNav` (the product's main areas; never re-colour an existing menu), `StatusBadge` (with the workflow states), `Chip`, `TagChip`, `Hero`, `Stat`,
   `StatGroup`, `Icon`, and for phone home pages (DD-011) `QuickDock`, `Launcher`, `ActionGroups`, `HomeHeader` and
   `Observation`, and for lab work (DD-012) `Result`, `Results`, `Barcode`, `Barcodes`, `Sample`, `ContainerRow`,
   `ScanSheet`, `SelectionBar`, `LabCard` and `SwipeRow`, and for announcements (DD-013) `Comment`, `Comments`,

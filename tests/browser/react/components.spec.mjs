@@ -123,3 +123,23 @@ test('React solid badges match the CSS solid badges (RFC-007)', async ({ page: t
   }
   await other.close();
 });
+
+test('side nav: the current page is marked by the component and matches the CSS side nav; it follows navigation', async ({ page: tab }) => {
+  const nav = tab.getByRole('navigation', { name: 'Main', exact: true });
+  const current = nav.locator('.sidenav__item[aria-current="page"]');
+  await expect(current).toHaveCount(1);
+  await expect(current).toHaveText('Dashboard');
+  await expect(current).toHaveCSS('background-color', rgb(token('--color-accent-soft')));
+  await expect(current).toHaveCSS('color', rgb(token('--color-accent-text')));
+  await expect(nav.locator('.count--danger')).toHaveText('1');
+  await expect(nav.locator('.sidenav__sep')).toHaveCount(1);
+  await nav.getByRole('link', { name: 'Species management' }).click();
+  await expect(tab.getByTestId('nav-value')).toHaveText('#species');
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Species management');
+  // the same markup as the documented CSS component
+  const html = await nav.evaluate((el) => [el.className, ...[...el.children].map((c) => c.tagName + '.' + c.className)].join(' '));
+  expect(html).toBe('sidenav A.sidenav__item A.sidenav__item A.sidenav__item DIV.sidenav__sep A.sidenav__item');
+  const deep = tab.getByRole('navigation', { name: 'Main, deep green' });
+  await expect(deep).toHaveClass(/sidenav--deep/);
+  await expect(deep.locator('.sidenav__brand')).toHaveText('ANTZ');
+});

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, IconButton, TextField, SearchField, SegmentedControl, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, EggCard, EggCondition, EggStage, CountGrid, ShareSplit, ParentSlot, LineChart, Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, RouteSteps, ChangeDiff, OrderLine, OrderLines, LocationPicker, DayDivider, Rating, RatingShow, Slider, IncidentSeverityBadge, SeverityPick, TypePick, Involved, Statement, CapaItem, Lightbox, FeedBand, RationTable, Nutrition, ScopeLadder, Money, BillLines, AmountStack, Match, Ageing, VendorPick, QuoteGrid, AgeBuckets, ProgressChip, Wait, ResultGrid, ReportRow, Question, AnswerRules, ComplianceScore, ScheduleRow, PermMatrix, DeviceCard, ThresholdAssessment, SplitBar, RadiologyReport, SessionCard, ReadingSummary, ReadingLog, ScanResult, AccessPass, Coverage, FieldDef, FieldDefs, OrganFindings, type FromNowUnit, type WorkflowState } from '../src';
+import { Button, IconButton, TextField, SearchField, SegmentedControl, SideNav, StatusBadge, WORKFLOW_STATES, Chip, TagChip, Hero, Stat, StatGroup, Icon, QuickDock, Launcher, ActionGroups, HomeHeader, Observation, Result, Results, Barcodes, Sample, ContainerRow, ScanSheet, SelectionBar, LabCard, SwipeRow, Comment, Comments, Composer, Place, Audience, AudienceGroup, PickGroup, Acknowledgement, Carousel, AudienceSummary, CountCheck, Breakdown, Attestation, TreatmentCard, DoseCalc, RateField, DoseRate, FromNowField, Stock, PatientCard, VisitType, Condition, Stay, ListGroup, RecordSection, ScrollRow, VitalTile, Severity, Finding, MedicationCourse, PrecautionCard, SectionTabs, MonitorCard, TimeGrid, NoteEditor, TaxonLadder, TaxonPath, IucnStatus, IucnPicker, AddSelect, ParentPair, EggCard, EggCondition, EggStage, CountGrid, ShareSplit, ParentSlot, LineChart, Pedigree, PedigreeNode, PedigreePlaceholder, PedigreeStem, PedigreePill, PedigreePair, Litter, PedigreeRef, Kinship, RouteSteps, ChangeDiff, OrderLine, OrderLines, LocationPicker, DayDivider, Rating, RatingShow, Slider, IncidentSeverityBadge, SeverityPick, TypePick, Involved, Statement, CapaItem, Lightbox, FeedBand, RationTable, Nutrition, ScopeLadder, Money, BillLines, AmountStack, Match, Ageing, VendorPick, QuoteGrid, AgeBuckets, ProgressChip, Wait, ResultGrid, ReportRow, Question, AnswerRules, ComplianceScore, ScheduleRow, PermMatrix, DeviceCard, ThresholdAssessment, SplitBar, RadiologyReport, SessionCard, ReadingSummary, ReadingLog, ScanResult, AccessPass, Coverage, FieldDef, FieldDefs, OrganFindings, type FromNowUnit, type WorkflowState } from '../src';
 
 const IMG = '../../../assets/img/';
 
@@ -14,6 +14,7 @@ function Mode() {
 function App() {
   const [q, setQ] = useState('');
   const [tab, setTab] = useState<'pending' | 'shipped' | 'disputes'>('pending');
+  const [nav, setNav] = useState('#dashboard');
   const [period, setPeriod] = useState<'7d' | '30d' | 'all'>('7d');
   const [filters, setFilters] = useState<Record<string, boolean>>({ All: true, Medical: false, Lab: false, Pharmacy: false });
   const [weight, setWeight] = useState('');
@@ -112,6 +113,23 @@ function App() {
               options={[{ value: 'pending', label: 'Pending' }, { value: 'shipped', label: 'Shipped' }, { value: 'disputes', label: 'Disputes' }]} />
             <p className="pg-out">Selected: <span data-testid="tab-value">{tab}</span> · period <span data-testid="period-value">{period}</span></p>
           </div>
+        </section>
+
+        <section id="side-nav"><h2>Side nav</h2><p className="pg-lead">The current page is marked by the component: a soft tint and accent text on light, a glass tint on deep green.</p>
+          <div className="pg-panel pg-grid2">
+            <SideNav label="Main" current={nav} items={[
+              { label: 'Dashboard', href: '#dashboard', icon: 'home', onClick: () => setNav('#dashboard') },
+              { label: 'Species management', href: '#species', icon: 'paw', onClick: () => setNav('#species') },
+              { label: 'Team', href: '#team', icon: 'users', count: 1, countTone: 'danger', onClick: () => setNav('#team') },
+              { separator: true },
+              { label: 'Settings', href: '#settings', icon: 'settings', onClick: () => setNav('#settings') },
+            ]} />
+            <SideNav label="Main, deep green" tone="deep" brand="ANTZ" current={nav} items={[
+              { label: 'Dashboard', href: '#dashboard', icon: 'home', onClick: () => setNav('#dashboard') },
+              { label: 'Species management', href: '#species', icon: 'paw', onClick: () => setNav('#species') },
+            ]} />
+          </div>
+          <p className="pg-out">Current: <span data-testid="nav-value">{nav}</span></p>
         </section>
 
         <section id="status"><h2>Status badge and workflow states</h2>

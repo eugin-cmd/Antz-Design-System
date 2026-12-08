@@ -2,6 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### React: Side nav
+- New `SideNav` component in the React package: the side nav from the Navigation page, light or deep green, with icons, counts and separators. The component marks the current page (soft tint and accent text), so a dashboard menu no longer has to be styled by hand or re-coloured from an older one. The agent's platform notes list it.
+
 ## 1.2.0-beta.21 (7 December 2026)
 
 **Polish, and one new check.** Long facts on a narrow Animal card wrap instead of being cut off. The side rail's highlights ease in. Full-width pill tabs are taller and padded on all four sides. The selectable Animal card drops the CITES badge. The guardrail check now fails an animal offered in a plain tick or radio list (ANTZ-CMP-03). No markup changes are needed.
