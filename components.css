@@ -1627,8 +1627,17 @@ a.animal:hover { background: var(--color-surface-hover); }
 @media not (prefers-contrast: more) { :root:not([data-contrast="high"]) .modnav--soft .sidenav__home { box-shadow: none; } }
 @media (prefers-contrast: more) { :root[data-contrast="standard"] .modnav--soft .sidenav__home { box-shadow: none; } } /* high contrast keeps the outline */
 .modnav--soft .modnav__item[aria-current="page"] > small { font-weight: var(--weight-semibold); color: var(--color-accent-text); }
-.modnav.is-folded { width: auto; align-items: center; }
-.modnav.is-folded .modnav__label, .modnav.is-folded .modnav__item > span:not(.tile-icon), .modnav.is-folded .modnav__item > small, .modnav.is-folded .sidenav__home > div, .modnav.is-folded .btn--primary > span { display: none; }
+/* Fold and expand ease: the panel's width eases between --size-sidenav and --size-sidenav-folded and the words fade out
+   before they leave; on expanding, the growing panel uncovers them. The durations are tokens, so reduced motion is instant. */
+.modnav { overflow-x: clip; transition: width var(--duration-moderate) var(--ease-standard); }
+.modnav__item > span:not(.tile-icon):not(.count), .modnav .sidenav__home > div { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line, so nothing rewraps while the width moves */
+.modnav__label, .modnav__item > span:not(.tile-icon), .modnav__item > small, .modnav .sidenav__home > div, .modnav .btn--primary > span, .modnav .modnav__sub { transition: opacity var(--duration-fast) var(--ease-standard), display var(--duration-fast) allow-discrete; }
+.modnav.is-folded { width: var(--size-sidenav-folded); }
+.modnav.is-folded .modnav__label, .modnav.is-folded .modnav__item > span:not(.tile-icon), .modnav.is-folded .modnav__item > small, .modnav.is-folded .sidenav__home > div, .modnav.is-folded .btn--primary > span { display: none; opacity: 0; }
+.modnav.is-folded .modnav__fold { align-self: center; }
+.modnav.is-folded .sidenav__home { justify-content: center; padding: var(--space-1); }
+.modnav.is-folded .modnav__item { justify-content: center; padding: 0; }
+.modnav.is-folded .btn--primary { min-width: 0; padding-inline: 0; }
 @container shell (max-width: 599.98px) {
   /* Phones: the side panel becomes rows that wrap (no sideways scroll, nothing clipped); the overview tile takes the first row */
   .modnav { flex-direction: row; flex-wrap: wrap; align-items: center; width: auto; }
@@ -2049,7 +2058,7 @@ a.rec:hover::before, a.rec:hover + .rec::before { background: transparent; }
 .modnav__sub a[aria-current="page"] { font-weight: var(--weight-semibold); color: var(--color-text); }
 .modnav__sub a[aria-current="page"]::before { background: var(--color-accent-indicator); }
 .modnav__item > .icon:last-child { width: var(--size-icon-sm); height: var(--size-icon-sm); margin-inline-start: auto; color: var(--color-text-muted); }
-.modnav.is-folded .modnav__sub { display: none; }
+.modnav.is-folded .modnav__sub { display: none; opacity: 0; }
 
 /* Quick add dialog: tabs with icons, choice chips, a toggle row, a person field and a footer note */
 .dialog__tabs { margin: 0 var(--space-6) var(--space-2); }

@@ -10,6 +10,10 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 - New check **ANTZ-NAV-01**: a tab bar on a prototype screen that `screens.json` lists for tablet landscape or desktop fails. A tab bar on a phone-only screen still passes.
 - Reference screens that still show the tab bar as a desktop rail are unchanged and are to be reviewed.
 
+### Side panel: folding and expanding ease
+- The module side panel no longer snaps when it folds to icons or expands. Its width eases (`--duration-moderate`, `--ease-standard`) and the words fade; the icons stay in place. Instant under reduced motion.
+- Folded, the panel is now the system's folded width (`--size-sidenav-folded`, 68px; it was 82px), and page names in the panel stay on one line.
+
 ## 1.2.0-beta.22 (8 December 2026)
 
 **For teams adopting the system.** The agent now warns, unprompted, when it is behind the latest release. The React package gains a side nav (`SideNav`), so dashboard menus are placed, not re-coloured. A new five-page guide for designers walks through building a module's screens with the agent. No markup changes are needed.
