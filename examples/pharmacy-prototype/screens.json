@@ -1,6 +1,6 @@
 {
   "name": "Pharmacy (example)",
-  "designSystem": "1.2.0-beta.21",
+  "designSystem": "1.2.0-beta.22",
   "screens": [
     {
       "file": "screens/home.html",
