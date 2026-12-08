@@ -364,6 +364,8 @@
     if ((t = e.target.closest('[data-modnav-fold]'))) {
       var nav = t.closest('.modnav'); if (!nav) return;
       var folded = nav.classList.toggle('is-folded'); t.setAttribute('aria-expanded', String(!folded)); t.setAttribute('aria-label', folded ? 'Expand the side panel' : 'Fold the side panel');
+      // the fold icon points the way the panel will go (only the system's two panel icons are swapped)
+      var use = t.querySelector('use'); if (use && /^#i-panel-(close|open)$/.test(use.getAttribute('href') || '')) use.setAttribute('href', folded ? '#i-panel-open' : '#i-panel-close');
     }
   });
   // Modal dialogs keep focus inside while open (Tab and Shift+Tab wrap)

@@ -56,7 +56,7 @@ Look things up rather than relying on memory: names and values change between re
 - **A module's screens (DD-037):** any module screen that is shown on **tablet landscape or desktop** is built on the
   **module home layout**: the module bar (`.modbar`) over `.modhome__body`, with the **module side panel**
   (`<nav class="modnav modnav--soft">`) beside the main column (`.modhome__main`), all inside `.shell-host > .modhome`.
-  The panel is the module's menu: the fold button (`.modnav__fold` with `data-modnav-fold`, folds it to icons), the
+  The panel is the module's menu: the fold button (`.modnav__fold` with `data-modnav-fold` and the `#i-panel-close` icon, never the menu icon; folds it to icons), the
   module home tile (`.sidenav__home`), then one `.modnav__item` per page with its icon tile (`.tile-icon`, a `--hue-*`),
   its name and its count in `<small>`; groups are split by `.modnav__divider` or a `.modnav__label` heading; the page
   you are on has `aria-current="page"`. Use the same panel on every screen of the module. It becomes page chips on

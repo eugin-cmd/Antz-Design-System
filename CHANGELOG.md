@@ -14,6 +14,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 - The module side panel no longer snaps when it folds to icons or expands. Its width eases (`--duration-moderate`, `--ease-standard`) and the words fade; the icons stay in place. Instant under reduced motion.
 - Folded, the panel is now the system's folded width (`--size-sidenav-folded`, 68px; it was 82px), and page names in the panel stay on one line.
 
+### Side panel: its own fold icon
+- The fold button now shows a side panel icon with a chevron (`#i-panel-close`; `#i-panel-open` once folded) instead of the menu icon. Two new interface icons, drawn in the interface icon style; the ANTZ Rounded set has no equivalent yet.
+
 ## 1.2.0-beta.22 (8 December 2026)
 
 **For teams adopting the system.** The agent now warns, unprompted, when it is behind the latest release. The React package gains a side nav (`SideNav`), so dashboard menus are placed, not re-coloured. A new five-page guide for designers walks through building a module's screens with the agent. No markup changes are needed.

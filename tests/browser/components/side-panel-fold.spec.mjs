@@ -50,3 +50,15 @@ test('with reduced motion the panel folds at once', async ({ page: tab }) => {
   await nav.locator('[data-modnav-fold]').click();
   expect(await width(nav)).toBe(68);
 });
+
+test('the fold button shows the side panel icon, and it points the other way once folded', async ({ page: tab }) => {
+  const nav = await open(tab);
+  const use = nav.locator('[data-modnav-fold] use');
+  await expect(use).toHaveAttribute('href', '#i-panel-close');
+  await nav.locator('[data-modnav-fold]').click();
+  await expect(use).toHaveAttribute('href', '#i-panel-open');
+  await nav.locator('[data-modnav-fold]').click();
+  await expect(use).toHaveAttribute('href', '#i-panel-close');
+  // both icons are in the page's icon set, so neither draws empty
+  expect(await tab.evaluate(() => !!document.getElementById('i-panel-close') && !!document.getElementById('i-panel-open'))).toBe(true);
+});
