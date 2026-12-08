@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · {{NAME}}</title>
+<!-- Antz Design System {{VERSION}}: pinned release. Upgrade by changing the version in these three links. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{RELEASE}}/tokens.css">
+<link rel="stylesheet" href="{{RELEASE}}/components.css">
+<script src="{{RELEASE}}/components.js" defer></script>
+<style>
+  /* Layout glue only, with tokens (the system's rules apply to this file too). */
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; font-family: var(--font-body); background: var(--color-bg-app); color: var(--color-text); }
+  [hidden] { display: none !important; }
+  .proto-page { display: flex; flex-direction: column; gap: var(--space-4); }
+  /* The screen's container: the system's components size themselves to it, as in the docs' device frames. */
+  .proto-host { display: flex; flex-direction: column; min-height: 100%; }
+  .proto-host > .modhome { flex: 1; }
+</style>
+</head>
+<body>
+{{ICONS}}
+<!-- A module screen (DD-037): the module bar over the module side panel and the main column. The side panel is this
+     module's menu on tablet landscape and desktop and becomes page chips on phones, so never add a tab bar here.
+     List the module's pages in the panel (one modnav__item each: an icon tile, the name, a count if it has one), keep
+     the same panel on every screen of the module, and mark the page you are on with aria-current="page". -->
+<div class="shell-host proto-host">
+<div class="modhome modhome--strip">
+  <header class="modbar">
+    <a class="icon-btn" href="#" aria-label="Back to Home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></a>
+    <button class="module-switch" type="button"><span class="tile-icon tile-icon--solid" style="--c:var(--hue-teal-ink)"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><span>{{NAME}}</span></button>
+    <nav class="crumbs show-desktop" aria-label="Breadcrumb"><a href="#">Home</a><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg><span aria-current="page">{{TITLE}}</span></nav>
+    <div class="modbar__end"><span class="show-tablet-up"><button class="icon-btn" type="button" aria-label="Notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button></span></div>
+  </header>
+  <div class="modhome__body">
+    <nav class="modnav modnav--soft" aria-label="{{NAME}} pages">
+      <button class="icon-btn icon-btn--ghost modnav__fold show-tablet-up" type="button" aria-label="Fold the side panel" aria-expanded="true" data-modnav-fold><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <a class="sidenav__home" href="home.html" style="--c:var(--hue-teal-ink)"><span class="tile-icon tile-icon--solid" style="--c:var(--hue-teal-ink)"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span><div><b>{{NAME}} overview</b><small>Module home</small></div></a>
+      <hr class="modnav__divider">
+      <a class="modnav__item" href="#" aria-current="page"><span class="tile-icon" style="--c:var(--hue-navy)"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><span>{{TITLE}}</span></a>
+    </nav>
+    <main class="modhome__main">
+      <div class="proto-page">
+        <div class="empty">
+          <span class="tile-icon" style="--c:var(--hue-teal)"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+          <b>{{TITLE}}</b>
+          <span>Ask /systemdesigner to build this screen from the Antz Design System.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</div>
+</body>
+</html>

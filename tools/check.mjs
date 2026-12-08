@@ -189,6 +189,19 @@ function checkDeprecations(file, text) {
     for (const m of text.matchAll(re)) add(file, lineAt(text, m.index), 'ANTZ-DEP-01', `Deprecated ${d.type} ${d.name} (since ${d.since}): use ${d.replacement}`, text.slice(m.index, text.indexOf('\n', m.index) > 0 ? text.indexOf('\n', m.index) : undefined));
   }
 }
+// Module screens (DD-037): which devices a prototype screen is for, from the prototype's screens.json (beside the file or
+// one folder up). null when the file is not a listed prototype screen: then the tab bar rule cannot be judged.
+const manifests = new Map();
+function protoDevices(file) {
+  const abs = path.resolve(file);
+  for (const dir of [path.dirname(abs), path.dirname(path.dirname(abs))]) {
+    const f = path.join(dir, 'screens.json');
+    if (!manifests.has(f)) { let m = null; try { m = JSON.parse(fs.readFileSync(f, 'utf8')); } catch {} manifests.set(f, m); }
+    const s = manifests.get(f)?.screens?.find?.((x) => x && typeof x.file === 'string' && path.resolve(dir, x.file) === abs);
+    if (s) return Array.isArray(s.devices) ? s.devices : [];
+  }
+  return null;
+}
 let currentFile = '';
 let localProps = new Set();
 function checkMarkup(file, text) {
@@ -203,6 +216,13 @@ function checkMarkup(file, text) {
   for (const m of text.matchAll(/<label\b([^>]*)>([\s\S]*?)<\/label>/gi)) {
     if (/animal-card--select/.test(m[1])) continue;
     if (/type\s*=\s*["'](checkbox|radio)["']/i.test(m[2]) && /class(Name)?\s*=\s*["'][^"']*(?<![\w-])sex-tag(?![\w-])/.test(m[2])) add(file, lineAt(text, m.index), 'ANTZ-CMP-03', 'Animal in a plain tick or radio list: use the selectable Animal card (label.animal-card.animal-card--select in .animal-cards)', m[0].slice(0, 120));
+  }
+  // Module screens (DD-037): on tablet landscape and desktop a module's pages use the module side panel, never the
+  // bottom tab bar stretched into a side list.
+  const tab = text.match(/<nav\b[^>]*class(Name)?\s*=\s*["'][^"']*(?<![\w-])tabbar(?![\w-])[^"']*["'][^>]*>/i);
+  if (tab && !/(?<![\w-])show-mobile(?![\w-])/.test(tab[0])) {   // a tab bar hidden above phones (show-mobile) does not stretch
+    const wide = (protoDevices(file) || []).filter((d) => d === 'tablet-l' || d === 'desktop');
+    if (wide.length) add(file, lineAt(text, tab.index), 'ANTZ-NAV-01', `Tab bar on a screen listed for ${wide.join(' and ')}: build it on the module home layout with the module side panel (.modhome with .modbar and .modnav; it becomes page chips on phones), or list the screen for phones only`, tab[0].slice(0, 120));
   }
 }
 

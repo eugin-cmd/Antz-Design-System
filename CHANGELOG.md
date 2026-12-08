@@ -2,6 +2,14 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
+## Unreleased
+
+### Agent: module screens use the module side panel on desktop (DD-037)
+- A module screen shown on tablet landscape or desktop is now built on the module home layout with the **module side panel** (icon tiles, counts, the module home tile and the fold button), as in the source of truth. Before, the agent built every screen on the phone shell, whose tab bar stretched into a plain side list on desktop.
+- The agent's instructions name the side panel and when to use it; `component module-bar` returns the whole screen's markup to copy; a new prototype screen listed for tablet landscape or desktop starts on that layout.
+- New check **ANTZ-NAV-01**: a tab bar on a prototype screen that `screens.json` lists for tablet landscape or desktop fails. A tab bar on a phone-only screen still passes.
+- Reference screens that still show the tab bar as a desktop rail are unchanged and are to be reviewed.
+
 ## 1.2.0-beta.22 (8 December 2026)
 
 **For teams adopting the system.** The agent now warns, unprompted, when it is behind the latest release. The React package gains a side nav (`SideNav`), so dashboard menus are placed, not re-coloured. A new five-page guide for designers walks through building a module's screens with the agent. No markup changes are needed.

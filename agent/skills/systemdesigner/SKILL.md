@@ -20,7 +20,7 @@ node <skill-dir>/../../scripts/antz.mjs component <name>     # classes, do/don't
 node <skill-dir>/../../scripts/antz.mjs tokens <words>       # approved tokens, e.g. "tokens text secondary"
 node <skill-dir>/../../scripts/antz.mjs classes <word>       # component classes without a docs page, e.g. "classes drawer"
 node <skill-dir>/../../scripts/antz.mjs icons [--sprite]     # the approved icon set (and the sprite to paste)
-node <skill-dir>/../../scripts/antz.mjs rules                # the 26 governance rules (16 are checked automatically by `check`)
+node <skill-dir>/../../scripts/antz.mjs rules                # the 29 governance rules (19 are checked automatically by `check`)
 node <skill-dir>/../../scripts/antz.mjs starter              # <head> links for a prototype
 node <skill-dir>/../../scripts/antz.mjs check <paths>        # the guardrail check (exit 1 = findings): CSS, HTML, MUI sx/style, React Native StyleSheet
 node <skill-dir>/../../scripts/antz.mjs deprecated           # names that still work but must not be used in new work
@@ -53,6 +53,17 @@ Look things up rather than relying on memory: names and values change between re
 - **Page and record headers:** the **Hero** (`.hero` with one setting: `hero--photo`, `--band`, `--split`, `--sheet`,
   `--record`, `--entity`, `--row`, `--lg`; parts `hero__title`, `hero__overline`, `hero__stats`, `hero__foot` …).
   `component module-homes` and the screens show it composed.
+- **A module's screens (DD-037):** any module screen that is shown on **tablet landscape or desktop** is built on the
+  **module home layout**: the module bar (`.modbar`) over `.modhome__body`, with the **module side panel**
+  (`<nav class="modnav modnav--soft">`) beside the main column (`.modhome__main`), all inside `.shell-host > .modhome`.
+  The panel is the module's menu: the fold button (`.modnav__fold` with `data-modnav-fold`, folds it to icons), the
+  module home tile (`.sidenav__home`), then one `.modnav__item` per page with its icon tile (`.tile-icon`, a `--hue-*`),
+  its name and its count in `<small>`; groups are split by `.modnav__divider` or a `.modnav__label` heading; the page
+  you are on has `aria-current="page"`. Use the same panel on every screen of the module. It becomes page chips on
+  phones by itself (`modhome--strip` does the same on tablet portrait), so **never add a bottom tab bar to such a
+  screen**, and never let a tab bar stretch into the desktop menu: the tab bar is only for a screen made for phones
+  alone. `check` fails a tab bar on a prototype screen listed for tablet landscape or desktop (ANTZ-NAV-01).
+  `component module-bar` has the whole screen's markup to copy; `/systemprototype` starts such screens on it.
 - **Animals (DD-036):** any list whose items are animals is a grid of **Animal cards** on every size, phone, tablet
   and desktop: compact cards (`<article class="animal-card" data-state="compact">` with the photo, sex tag, CITES badge,
   expand button, AAID, the Name, Species and Enclosure facts and the age and weight pills) inside `.animal-cards`. This
@@ -68,7 +79,8 @@ Look things up rather than relying on memory: names and values change between re
   actions, Chat; Top over it once scrolled), never a bottom tab bar. Modules opens the module sheet
   (`.launcher--sheet`) and Quick actions opens `.action-groups`, both in the dialog (a bottom sheet on phones). The
   header is `.home-head` (greeting folds away on scroll). Inside a module, a bottom tab bar for its 3 to 5 main
-  sections is fine (DD-011 amendment), never together with the dock. Notes are `.observation` cards in `.observations`.
+  sections is fine on a screen made for phones only (DD-011 amendment), never together with the dock, and never on a
+  screen that is also shown on tablet landscape or desktop (those use the module side panel, DD-037). Notes are `.observation` cards in `.observations`.
   `component phone-home` shows them.
 - **Lab work (DD-012):** results with their range (`.result`, High or Low in words), samples and containers
   (`.sample`, `.container-row`, `.barcode`), scanning (`.scan`, typed entry in every slot), one selection bar for

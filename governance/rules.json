@@ -221,6 +221,15 @@
       "source": "DD-036"
     },
     {
+      "id": "ANTZ-NAV-01",
+      "area": "components",
+      "severity": "error",
+      "enforcedBy": "check",
+      "owner": "System Owner",
+      "statement": "A module screen shown on tablet landscape or desktop uses the module side panel (modhome with modnav). The bottom tab bar is for phone-only screens and is never stretched into a desktop menu.",
+      "source": "DD-037"
+    },
+    {
       "id": "ANTZ-REL-01",
       "area": "release",
       "severity": "error",

@@ -7,7 +7,7 @@ The governed design system for every Antz product: web dashboard, tablet and pho
 - **One source of truth.** Every value is a token in [`tokens/src`](tokens/src), in the open DTCG 2025.10 format. Primary green **#37BD69** (pinned), secondary teal **#00D9C7**, tertiary navy **#1F415B**.
 - **Every platform from the same source.** Designer CSS, an MUI theme for Next.js, a React Native theme, Figma variables and a resolved JSON for anything else.
 - **Themes.** Light, dark, high contrast (light and dark) and compact density. Components never change between them.
-- **Guardrails that run.** A contrast gate (724 checks in 4 modes), 26 governance rules (16 of them checked automatically) for any prototype or product, a self-test that proves they work, and a pre-commit hook.
+- **Guardrails that run.** A contrast gate (724 checks in 4 modes), 29 governance rules (19 of them checked automatically) for any prototype or product, a self-test that proves they work, and a pre-commit hook.
 - **Two tiers.** The repository root is Development. `releases/vX.Y.Z/` are Published: frozen, checksummed and tagged. Products pin a release.
 - **Docs and a theme tester.** Instructional docs for every foundation, component and pattern, and a tester that shows any screen in every mode and device size.
 

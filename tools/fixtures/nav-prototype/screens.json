@@ -1,0 +1,9 @@
+{
+  "name": "Navigation fixture",
+  "designSystem": "fixture",
+  "screens": [
+    { "file": "screens/rail.html", "title": "Tab bar on desktop", "devices": ["mobile", "tablet-p", "tablet-l", "desktop"] },
+    { "file": "screens/phone.html", "title": "Tab bar on a phone", "devices": ["mobile"] },
+    { "file": "screens/panel.html", "title": "Module side panel", "devices": ["mobile", "tablet-p", "tablet-l", "desktop"] }
+  ]
+}

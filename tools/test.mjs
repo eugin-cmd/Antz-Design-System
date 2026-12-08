@@ -23,6 +23,12 @@ for (const r of ['ANTZ-GRD-01', 'ANTZ-COL-03', 'ANTZ-COL-01', 'ANTZ-TYP-02', 'AN
 ok(node('tools/check.mjs', 'tools/fixtures/bad-prototype.html').code === 1, 'bad fixture fails the check (exit 1)');
 const good = JSON.parse(node('tools/check.mjs', '--json', 'tools/fixtures/good-prototype.html').out);
 ok(good.findings.length === 0, `good fixture passes (${good.findings.length} findings)`);
+// Module screens (DD-037): a tab bar on a prototype screen listed for tablet landscape or desktop fails; a phone-only tab bar and the module side panel pass.
+const nav = JSON.parse(node('tools/check.mjs', '--json', 'tools/fixtures/nav-prototype').out).findings;
+ok(nav.length === 1 && nav[0].rule === 'ANTZ-NAV-01' && /rail\.html$/.test(nav[0].file), `tab bar on a desktop screen trips ANTZ-NAV-01; phone-only tab bar and the side panel pass (${nav.length} finding)`);
+const modTpl = fs.readFileSync(path.join(ROOT, 'agent/templates/prototype/screen-module.html'), 'utf8');
+ok(/class="modnav[^"]*"/.test(modTpl) && /data-modnav-fold/.test(modTpl) && !/class="tabbar"/.test(modTpl) && /screen-module\.html/.test(fs.readFileSync(path.join(ROOT, 'agent/scripts/antz.mjs'), 'utf8')), 'the prototype starter for desktop screens is the module home layout with the foldable side panel, and the helper uses it');
+ok(/modnav__fold/.test(fs.readFileSync(path.join(ROOT, 'docs-src/module-bar.html'), 'utf8').split('<summary>Markup</summary>')[1] || ''), 'the module bar page gives the whole side panel markup to copy');
 // Developer code (design agent): the checker reads MUI sx/style objects and React Native StyleSheet.
 const js = (f) => { const r = JSON.parse(node('tools/check.mjs', '--json', f).out); return { n: r.findings.length, rules: new Set(r.findings.map((x) => x.rule)) }; };
 const bm = js('tools/fixtures/bad-mui.tsx');

@@ -23,7 +23,10 @@ The helper is the plugin's `antz.mjs`: run it as `node <skill-dir>/../../scripts
    ```sh
    node <skill-dir>/../../scripts/antz.mjs screen pharmacy-prototype requests "Requests" --devices mobile,tablet-p
    ```
-   Devices: `mobile`, `tablet-p`, `tablet-l`, `desktop` (default: all four). Then **build the screen** inside
+   Devices: `mobile`, `tablet-p`, `tablet-l`, `desktop` (default: all four). A screen listed for `tablet-l` or
+   `desktop` starts on the **module home layout with the module side panel** (DD-037): list the module's pages in the
+   panel, keep the same panel on every screen, mark the current page, and never add a tab bar (`check` fails it:
+   ANTZ-NAV-01). A screen for `mobile` (and `tablet-p`) alone starts on the phone shell. Then **build the screen** inside
    `<main class="proto-page">` exactly as /systemdesigner would: look components up (`components`, `component`),
    use tokens, keep the page's own CSS to layout glue, run `check` on the folder and fix until it passes. Prefer the
    system's screen templates (`screen-*` pages) for whole layouts and Animal cards for any list of animals, on every size

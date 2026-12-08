@@ -317,7 +317,10 @@ async function addScreen(dir, slug, title, devices) {
   if (man.screens.some((x) => x.file === file)) throw new Error(`${file} already exists in this prototype.`);
   const vars = await protoVars(man.name);
   fs.mkdirSync(path.join(dir, 'screens'), { recursive: true });
-  fs.writeFileSync(path.join(dir, file), fill(TPL('screen.html'), { ...vars, TITLE: title }));
+  // A screen shown on tablet landscape or desktop starts on the module home layout with the module side panel (DD-037);
+  // a phone or tablet-portrait screen starts on the phone shell.
+  const wide = devices.some((d) => d === 'tablet-l' || d === 'desktop');
+  fs.writeFileSync(path.join(dir, file), fill(TPL(wide ? 'screen-module.html' : 'screen.html'), { ...vars, TITLE: title }));
   man.screens.push({ file, title, devices });
   fs.writeFileSync(path.join(dir, 'screens.json'), JSON.stringify(man, null, 2) + '\n');
   return file;
@@ -341,7 +344,8 @@ async function protoScreen() {
   const title = argv.slice(3).find((x) => !x.startsWith('--')) || slug.replace(/[-_]+/g, ' ').replace(/^./, (c) => c.toUpperCase());
   const devices = devOpt ? devOpt.split(',').filter((d) => ALL_DEVICES.includes(d)) : ALL_DEVICES;
   const file = await addScreen(dir, slug, title, devices.length ? devices : ALL_DEVICES);
-  console.log(`✓ Added ${file} ("${title}"; ${devices.join(', ')}).`);
+  const wide = devices.some((d) => d === 'tablet-l' || d === 'desktop');
+  console.log(`✓ Added ${file} ("${title}"; ${devices.join(', ')}).\n  Starter: ${wide ? "the module home layout with the module side panel (list the module's pages in it; no tab bar)" : 'the phone shell'}.`);
 }
 async function protoPreview() {
   const dir = path.resolve(argv[1] || '.'); readManifest(dir);
