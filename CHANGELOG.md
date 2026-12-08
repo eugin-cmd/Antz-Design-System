@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Agent: warns when it is behind the latest release
+- An agent installed from an older release now says so on every command, unprompted: the version in use, the latest one, how many releases behind, and the three upgrade commands. The skills tell the agent to pass this on before building and again in its report. Before, it only said so when asked. A version pinned on purpose (`--version`, `ANTZ_DS_VERSION`) stays quiet. Agents already installed from beta.21 or earlier do not have this; they gain it once upgraded.
+
 ### Guide: building a module's screens with the agent
 - New five-page PDF for designers, `assets/downloads/antz-design-system-module-guide.pdf`: ten steps from installing the agent to a checked, shared prototype, a review-by-eye list for what the check cannot see, and a table of what goes wrong and how to tell. `node tools/guide.mjs` now builds both guides.
 

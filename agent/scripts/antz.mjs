@@ -87,6 +87,27 @@ async function version() {
   if (!idx.versions.some((x) => x.version === v)) throw new Error(`Version ${v} is not published. Published: ${idx.versions.map((x) => x.version).join(', ')}`);
   return (_version = v);
 }
+// Behind the latest release? Say so on every command, unprompted: a plugin installed from an older tag keeps working and keeps
+// passing its own checks, so nobody notices it is missing newer rules and parts. Written to stderr, so --json output stays clean.
+// Silent when the version was pinned on purpose (--version, ANTZ_DS_VERSION) and when the system cannot be reached.
+async function behind() {
+  if (versionArg) return null;
+  try {
+    const idx = await readJson('releases/index.json'), v = await version();
+    if (v === 'working' || v === idx.latest) return null;
+    const order = idx.versions.map((x) => x.version), a = order.indexOf(v), b = order.indexOf(idx.latest);
+    return { using: v, latest: idx.latest, releases: a >= 0 && b >= 0 ? Math.abs(a - b) : null };
+  } catch { return null; }
+}
+async function warnBehind() {
+  const b = await behind(); if (!b) return;
+  console.error(`⚠ Behind the latest release: this agent uses Antz Design System ${b.using}; the latest is ${b.latest}${b.releases ? ` (${b.releases} release${b.releases > 1 ? 's' : ''} newer)` : ''}.
+  Rules, parts and fixes added since ${b.using} are not in this version. Tell the person before building, and again in the report.
+  To upgrade, inside Claude Code:  /plugin marketplace remove antz
+                                   /plugin marketplace add eugin-cmd/Antz-Design-System#v${b.latest}
+                                   /plugin install antz-design-system@antz
+`);
+}
 const rel = async (p) => ((await version()) === 'working' ? p : `releases/v${await version()}/${p}`);
 const release = async (p) => readRaw(await rel(p));
 
@@ -470,4 +491,5 @@ async function audit() {
   if (outFile) { fs.writeFileSync(outFile, md); console.log(`Report written to ${outFile}. Verdict: ${verdict}.`); } else console.log(md);
 }
 
+if (commands[cmd] && !['help', 'guide', 'preview'].includes(cmd)) await warnBehind();
 (commands[cmd] || commands.help)().catch((e) => { console.error(`antz: ${e.message}`); process.exit(2); });

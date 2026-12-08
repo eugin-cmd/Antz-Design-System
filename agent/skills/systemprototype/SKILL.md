@@ -54,6 +54,8 @@ The helper is the plugin's `antz.mjs`: run it as `node <skill-dir>/../../scripts
 
 ## Rules
 
+- If the helper prints “Behind the latest release”, tell the designer before starting or adding screens (both versions, and the
+  upgrade commands it prints). A prototype started on an old release is pinned to it.
 - Everything in a prototype follows the Antz Design System; a missing part becomes a proposal, never a one-off.
 - Never share without being asked, and never into an account the designer didn't choose.
 - The prototype is pinned to a release. To move to a newer one, change the version in the links of each screen and

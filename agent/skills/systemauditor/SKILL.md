@@ -16,7 +16,7 @@ The helper is the plugin's `antz.mjs`: always run it as `node <skill-dir>/../../
 
 1. **Scope.** Find out what to audit: folders or files, and, if the screens run somewhere, their address (a dev
    server, a preview link, or the Expo web build for React Native). Ask if it isn't clear.
-2. **Version.** Run `info`. The report names the design system version; if the product links or installs a different
+2. **Version.** Run `info`. If the helper prints “Behind the latest release”, say so at the top of the report with both versions: the audit then judges by older rules. The report names the design system version; if the product links or installs a different
    release than the plugin's, audit against the product's (`--version x.y.z`) and say so.
 3. **Run the audit:**
    ```sh

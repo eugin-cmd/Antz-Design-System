@@ -82,6 +82,17 @@ ok(bmF.some((x) => /MUI spacing p: 3\.5 \(28px\).*nearest Antz step: p: 3/.test(
   ok(made.code === 0 && added.code === 0 && man?.designSystem === v && man.screens.length === 2 && man.screens[1].devices.join() === 'mobile,tablet-p', 'prototype: new and screen build the folder and the screen list');
   ok(new RegExp('releases/v' + v.replace(/\./g, '\\.') + '/tokens\\.css').test(home) && /<symbol id="i-/.test(home) && !/\{\{[A-Z]+\}\}/.test(home + fs.readFileSync(path.join(dir, 'index.html'), 'utf8')), 'prototype: screens link the pinned release, carry the icons, no placeholders left');
   ok(node('tools/check.mjs', dir).code === 0, 'prototype: a new prototype passes the guardrails');
+  // A plugin installed from an older tag warns on every command, unprompted; the latest one, and a deliberate pin, stay quiet.
+  {
+    const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'releases/index.json'), 'utf8')).versions.map((x) => x.version), older = order[order.indexOf(v) + 1];
+    const plug = (ver) => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'antz-plug-')); fs.mkdirSync(path.join(d, 'scripts')); fs.mkdirSync(path.join(d, '.claude-plugin'));
+      for (const f of ['antz.mjs', 'browser.mjs']) fs.copyFileSync(path.join(ROOT, 'agent/scripts', f), path.join(d, 'scripts', f));
+      fs.writeFileSync(path.join(d, '.claude-plugin/plugin.json'), JSON.stringify({ name: 'antz-design-system', version: ver })); return path.join(d, 'scripts/antz.mjs'); };
+    const err = (h, ...a) => spawnSync(process.execPath, [h, ...a, '--source', ROOT], { cwd: tmp, encoding: 'utf8' }).stderr || '';
+    const oldH = plug(older), newH = plug(v);
+    ok(new RegExp('Behind the latest release[^\\n]*' + older.replace(/\./g, '\\.') + '[^\\n]*' + v.replace(/\./g, '\\.')).test(err(oldH, 'components')) && /marketplace add eugin-cmd\/Antz-Design-System#v/.test(err(oldH, 'info')), 'an agent behind the latest release says so on every command, with the upgrade commands');
+    ok(!/Behind the latest/.test(err(newH, 'components')) && !/Behind the latest/.test(err(oldH, 'components', '--version', older)), 'the latest agent, and a version pinned on purpose, stay quiet');
+  }
   ok(run('new', dir).code !== 0, 'prototype: new refuses to overwrite a folder that has files');
   const { spawn } = await import('node:child_process');
   const srv = spawn('node', [H, 'preview', dir, '--port', '0', '--source', ROOT, '--version', v], { cwd: tmp });
