@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.22 (8 December 2026)
+
+**For teams adopting the system.** The agent now warns, unprompted, when it is behind the latest release. The React package gains a side nav (`SideNav`), so dashboard menus are placed, not re-coloured. A new five-page guide for designers walks through building a module's screens with the agent. No markup changes are needed.
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.22`. CSS, themes and React: change `v1.2.0-beta.21` to `v1.2.0-beta.22` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.22 react`). Agents installed from beta.21 or earlier need this one upgrade by hand; from beta.22 on they say when a newer release is out.
 
 ### Agent: warns when it is behind the latest release
 - An agent installed from an older release now says so on every command, unprompted: the version in use, the latest one, how many releases behind, and the three upgrade commands. The skills tell the agent to pass this on before building and again in its report. Before, it only said so when asked. A version pinned on purpose (`--version`, `ANTZ_DS_VERSION`) stays quiet. Agents already installed from beta.21 or earlier do not have this; they gain it once upgraded.
