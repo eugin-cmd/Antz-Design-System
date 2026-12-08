@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Building a module with the Antz Design System Agent</title>
+<!-- Source of assets/downloads/antz-design-system-module-guide.pdf. Edit here, then run: node tools/guide.mjs -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../tokens.css">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; }
+body { font-family: var(--font-family-sans); color: var(--color-text); font-size: 10.3pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 210mm; height: 297mm; padding: 13mm 15mm 10mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 3.6mm; }
+.page:last-child { page-break-after: auto; }
+.band { margin: -13mm -15mm 0; padding: 10mm 15mm 8mm; color: #fff; background: var(--gradient-band-green); }
+.band small { display: block; font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.band h1 { margin: 2mm 0 1.5mm; font-size: 22pt; line-height: 1.1; font-weight: 700; }
+.band p { margin: 0; font-size: 11pt; opacity: .95; max-width: 165mm; }
+.kicker { font-size: 8.5pt; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--color-accent-text); }
+h2 { margin: 0 0 1.2mm; font-size: 15pt; font-weight: 700; }
+h3 { margin: 0 0 1mm; font-size: 10.5pt; font-weight: 700; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 4.8mm; }
+li { margin: .5mm 0; }
+.muted { color: var(--color-text-secondary); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+.card { border: 1px solid var(--color-border); border-radius: 3mm; padding: 3mm 3.4mm; background: #fff; }
+.soft { background: var(--color-surface-sunken); border-color: transparent; }
+.cmd { display: inline-block; font-family: var(--font-family-mono); font-size: 9.6pt; font-weight: 600; color: var(--color-accent-text); }
+pre { margin: 1.4mm 0 0; padding: 2.4mm 3mm; border-radius: 2.5mm; background: var(--color-surface-sunken); font-family: var(--font-family-mono); font-size: 8.8pt; line-height: 1.5; white-space: pre-wrap; }
+code { font-family: var(--font-family-mono); font-size: 8.9pt; background: var(--color-surface-sunken); padding: .2mm 1.2mm; border-radius: 1mm; }
+.say { border-left: 1mm solid var(--color-accent); padding: 1.2mm 0 1.2mm 3mm; margin: 1.2mm 0; font-size: 9.8pt; }
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; position: relative; padding-left: 8mm; margin: 1.1mm 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: -.2mm; width: 5.6mm; height: 5.6mm; border-radius: 50%; background: var(--color-accent); color: var(--color-text-on-accent); font-weight: 700; font-size: 8.5pt; display: grid; place-items: center; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 1.6mm 2mm; vertical-align: top; font-size: 9.6pt; border-bottom: 1px solid var(--color-border-subtle); }
+th { font-size: 8.4pt; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); border-bottom: 1px solid var(--color-border); }
+.grade { display: inline-block; padding: .3mm 2mm; border-radius: 99px; font-size: 8.4pt; font-weight: 700; }
+.g-b { background: var(--color-danger-bg); color: var(--color-danger-text); }
+.g-c { background: var(--color-caution-bg); color: var(--color-caution-text); }
+.g-d { background: var(--color-neutral-bg); color: var(--color-neutral-text); }
+.g-e { background: var(--color-info-bg); color: var(--color-info-text); }
+.note { border-radius: 3mm; padding: 2.6mm 3.4mm; background: var(--color-caution-bg); color: var(--color-text); }
+.note b { color: var(--color-caution-text); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; font-size: 8pt; color: var(--color-text-muted); border-top: 1px solid var(--color-border); padding-top: 2mm; }
+.toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+.toc div { padding: 2.6mm 3mm; border-radius: 2.5mm; background: var(--color-surface-sunken); }
+.toc b { display: block; font-size: 10pt; }
+.toc span { font-size: 8.8pt; color: var(--color-text-secondary); }
+
+.step { display: grid; grid-template-columns: 9mm 1fr; gap: 0 3mm; align-items: start; }
+.step > b.n { width: 8mm; height: 8mm; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent); color: var(--color-text-on-accent); font-size: 10.5pt; font-weight: 700; }
+.step h2 { font-size: 13.5pt; margin: .8mm 0 1mm; }
+.step .body { display: flex; flex-direction: column; gap: 1.6mm; }
+.say { background: var(--color-surface-sunken); border-radius: 0 2mm 2mm 0; padding: 1.6mm 3mm; }
+.ok { border-radius: 3mm; padding: 2.6mm 3.4mm; background: var(--color-success-bg); }
+.ok b { color: var(--color-success-text); }
+.checks { list-style: none; padding: 0; }
+.checks li { position: relative; padding-left: 6mm; margin: 1mm 0; }
+.checks li::before { content: ''; position: absolute; left: 0; top: .9mm; width: 3.4mm; height: 3.4mm; border: .35mm solid var(--color-border-strong, var(--color-border)); border-radius: .8mm; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="band">
+    <small>Step-by-step guide · {{DATE}} · version {{VERSION}} · for designers</small>
+    <h1>Building a module's screens from scratch with the Antz Design System Agent</h1>
+    <p>Ten steps, from an empty folder to a checked, shared prototype that developers can build from. Follow them in order, one screen at a time.</p>
+  </div>
+  <div>
+    <h2>The one idea to hold on to</h2>
+    <p>The agent <b>assembles</b> screens from the system's approved parts. It does not restyle screens that already exist. Every problem we have seen so far came from skipping that: an old screen re-coloured, a part styled by hand, or the agent not really being switched on.</p>
+  </div>
+  <div class="grid2">
+    <div class="ok"><b>Do</b><ul><li>Start from an empty prototype folder.</li><li>Describe the screen in plain words: device, module, real content.</li><li>Build one screen, look at it, then the next.</li><li>Read the short report after every screen.</li><li>Check before you share.</li></ul></div>
+    <div class="note"><b>Don't</b><ul><li>Paste an old screen and ask for it to be "made Antz".</li><li>Ask for a colour, size or shadow by value or from a screenshot.</li><li>Edit the styling by hand afterwards.</li><li>Keep pushing when the agent says a part is missing.</li><li>Share a prototype with open findings.</li></ul></div>
+  </div>
+  <div>
+    <h2>The ten steps</h2>
+    <div class="toc">
+      <div><b>1 · Set up once</b><span>Install the agent, pinned to a release</span></div>
+      <div><b>2 · Confirm it is on</b><span>Plugin list, version, visual guide</span></div>
+      <div><b>3 · Write a short brief</b><span>Module, people, screens, devices</span></div>
+      <div><b>4 · Start the prototype</b><span>An empty folder of your own</span></div>
+      <div><b>5 · Build screen by screen</b><span>One plain request each</span></div>
+      <div><b>6 · Preview</b><span>Phone, tablet, desktop, all modes</span></div>
+      <div><b>7 · Handle what is missing</b><span>A proposal, never a one-off</span></div>
+      <div><b>8 · Check</b><span>The audit, then fix until clean</span></div>
+      <div><b>9 · Review by eye</b><span>What no check can see</span></div>
+      <div><b>10 · Share and hand over</b><span>A link, then developers</span></div>
+    </div>
+  </div>
+  <div class="card soft">
+    <h3>What you need</h3>
+    <p>Claude Code 2.1 or later, Node 18 or later (22 for the full audit), and Google Chrome. No access to the design system's repository is needed. The examples in this guide use an imaginary <b>Enrichment</b> module; use your own module's name and content.</p>
+  </div>
+  <div class="foot"><span>Antz Design System · Building a module's screens with the agent · version {{VERSION}}</span><span>1 / 5</span></div>
+</section>
+
+<section class="page">
+  <span class="kicker">Before you design</span>
+  <div class="step"><b class="n">1</b><div class="body"><h2>Set up once: install the agent</h2><p>Open Claude Code in the folder where you will keep your prototypes, and type these two commands.</p>
+<pre>/plugin marketplace add eugin-cmd/Antz-Design-System#v{{VERSION}}
+/plugin install antz-design-system@antz</pre>
+<p class="muted">Restart Claude Code if it asks. The <code>#v{{VERSION}}</code> part pins you to a fixed release, so your screens do not change under you. For a newer release, remove the catalog (<code>/plugin marketplace remove antz</code>) and add it again with the new version.</p></div></div>
+  <div class="step"><b class="n">2</b><div class="body"><h2>Confirm the agent is really on</h2><p>A one-minute test that prevents the most common failure: working in plain Claude, which does not know our system.</p>
+<ol class="steps"><li>Type <code>/plugin</code>. <b>antz-design-system</b> must be listed as enabled.</li><li>Ask: <i>“Which design system version are you using?”</i> The answer must name the release you installed.</li><li>Type <code>/openvisualguide</code>. The official guide should open in Chrome. Keep it open: it shows every part you can ask for.</li></ol>
+<div class="note"><b>If any of these fails, stop.</b> Anything built before the agent is on is not built from the system, even if it uses our colours.</div></div></div>
+  <div class="step"><b class="n">3</b><div class="body"><h2>Write a short brief</h2><p>Five lines are enough. The agent builds what you describe, so vague requests give vague screens.</p>
+<table><tbody>
+<tr><td style="width:26%"><b>Module</b></td><td>Enrichment: planning and recording enrichment activities for animals.</td></tr>
+<tr><td><b>Who uses it</b></td><td>Keepers on phones in the field; curators on a desktop.</td></tr>
+<tr><td><b>Screens</b></td><td>Home, Activities list, Activity record, Log a session (three to six to start).</td></tr>
+<tr><td><b>Devices</b></td><td>Phone and desktop for all; tablet for Home.</td></tr>
+<tr><td><b>Real content</b></td><td>Real activity names, animal names, enclosures and states. Never “Lorem ipsum”.</td></tr>
+</tbody></table>
+<p class="muted">Then look in the visual guide's <b>Screens</b> section for a screen close to each of yours. Naming one in your request (“like the Animals list screen”) gives the best results.</p></div></div>
+  <div class="step"><b class="n">4</b><div class="body"><h2>Start the prototype</h2><div class="say">/systemprototype start an Enrichment prototype</div>
+<p>You get a folder of your own with a first screen, already linked to the pinned release. <b>Always start here.</b> Do not begin from an existing screen, a template from another product, or a file from a colleague.</p></div></div>
+  <div class="foot"><span>Antz Design System · Building a module's screens with the agent · version {{VERSION}}</span><span>2 / 5</span></div>
+</section>
+
+<section class="page">
+  <span class="kicker">Designing</span>
+  <div class="step"><b class="n">5</b><div class="body"><h2>Build one screen at a time</h2><p>One plain request per screen. Say the <b>device</b>, the <b>purpose</b> and the <b>content</b>. Name system parts when you know them; leave the rest to the agent.</p>
+<div class="say">Add the Home screen for phone and desktop. Show today's planned activities with their states, the animals that are overdue for enrichment, and a “Log a session” button.</div>
+<div class="say">Add the Activities list for phone and desktop: search, filter by type and state, one row per activity with its ID, type and state.</div>
+<div class="say">Add the Log a session form: pick the activity, pick the animals that took part, rate the response, add a note and photos.</div>
+<p><b>After each screen the agent gives a short report.</b> Read these four lines every time:</p>
+<table><tbody>
+<tr><td style="width:30%"><b>Version</b></td><td>Must be the release you installed.</td></tr>
+<tr><td><b>Parts used</b></td><td>The system components and patterns on the screen. If a part you expected is not named, ask why.</td></tr>
+<tr><td><b>Deviations or gaps</b></td><td>Anything the system did not have. Each one should come with a proposal (step 7).</td></tr>
+<tr><td><b>Check result</b></td><td>Must say it passes. If it lists findings, ask the agent to fix them before going on.</td></tr>
+</tbody></table>
+<p class="muted">To change a screen, describe the change in words (“move the filters above the list”, “use the selectable Animal card here”). Do not edit the styling yourself.</p></div></div>
+  <div class="step"><b class="n">6</b><div class="body"><h2>Preview on every size and in every mode</h2><div class="say">Preview it</div>
+<p>A page opens with every screen in phone, tablet and desktop frames. Use <b>Open larger</b>, and switch between <b>light</b>, <b>dark</b> and <b>high contrast</b>. Look at each screen on each device before you build the next one: problems are cheap to fix now and expensive after ten screens.</p></div></div>
+  <div class="step"><b class="n">7</b><div class="body"><h2>When the system does not have what you want</h2><p>Ask anyway. The agent first offers the <b>closest approved part</b>, which usually meets the need. If nothing fits, it does not invent one. It writes a short <b>proposal</b> file and uses an approved stand-in for now.</p>
+<ol class="steps"><li>Accept the stand-in and keep going.</li><li>Send the proposal file to the System Owner.</li><li>If it is approved, the new part ships in the next release for every team, and you swap it in.</li></ol>
+<div class="note"><b>Do not push past this.</b> “Just make it purple” or “build it custom this once” is how screens drift. A one-off will be flagged at review and has to be redone.</div></div></div>
+  <div class="foot"><span>Antz Design System · Building a module's screens with the agent · version {{VERSION}}</span><span>3 / 5</span></div>
+</section>
+
+<section class="page">
+  <span class="kicker">Checking</span>
+  <div class="step"><b class="n">8</b><div class="body"><h2>Check, and fix until clean</h2><div class="say">Check it</div>
+<p>The agent runs the audit on the whole prototype, including what is actually drawn on screen: colours, sizes, contrast in all four modes, tap targets, missing labels, retired parts. It changes nothing. Then say:</p>
+<div class="say">Fix what the audit found</div>
+<p>Repeat until the audit is clean. A finding is fixed by switching to the right part or setting, never by hiding it. If a finding looks wrong to you, ask the agent to explain it, and raise it with the System Owner if you still disagree.</p></div></div>
+  <div class="step"><b class="n">9</b><div class="body"><h2>Review by eye: what no check can see</h2><p>The check catches wrong <i>values</i>. It cannot judge every wrong <i>choice</i>. Go through this list on each screen, on a phone and on a desktop.</p>
+<ul class="checks">
+<li><b>Animals</b> are shown with the Animal card wherever they are listed, and picked with the selectable Animal card in forms. Never a plain list of names or tick boxes.</li>
+<li><b>The menu</b> is a system part: the bottom tab bar (a side rail on wider screens), the side nav, or the navigation drawer. The current page has a soft green tint with dark green text. It is never a bright or dark filled block with white text.</li>
+<li><b>Nothing is cut off.</b> No label ends in “…” where there is room to show it, on any device.</li>
+<li><b>Green is not a status.</b> Done, overdue, pending and rejected use the status badge and its named states.</li>
+<li><b>Headers and figures</b> are the Hero and the Stat, not hand-made cards.</li>
+<li><b>Adding and editing</b> happen in the work drawer that opens from the right.</li>
+<li><b>Everything lines up.</b> Spacing between items looks even, and icons are from one set.</li>
+<li><b>Dark and high contrast</b> are as readable as light.</li>
+<li><b>It looks like the Screens section of the visual guide.</b> If a screen looks unlike anything there, ask the agent which part each area is built from.</li>
+</ul>
+<div class="card soft"><h3>A quick test for any area that looks off</h3><p>Ask: <i>“Which system component is this menu (or card, or header) built from?”</i> If the answer is not a named part from the visual guide, ask the agent to rebuild that area from the system part.</p></div></div></div>
+  <div class="foot"><span>Antz Design System · Building a module's screens with the agent · version {{VERSION}}</span><span>4 / 5</span></div>
+</section>
+
+<section class="page">
+  <span class="kicker">Finishing</span>
+  <div class="step"><b class="n">10</b><div class="body"><h2>Share, then hand over to developers</h2><div class="say">Share it</div>
+<p>You get a preview link for review (sign in once with <code>npx vercel login</code>). Share only after the audit is clean and you have done the review by eye. After feedback, describe the changes to the agent, then check and share again.</p>
+<p><b>For developers</b>, hand over three things: the link, the prototype folder, and the release version it is pinned to. They build the real screens with the same agent and the React components, on the same version. Any proposal that was approved along the way is noted in the handover.</p></div></div>
+  <div>
+    <h2>Where it goes wrong, and how to tell</h2>
+    <table>
+      <thead><tr><th style="width:33%">What you see</th><th style="width:33%">What happened</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td>Right colours, wrong look: odd spacing, cut-off labels, a filled menu item with white text.</td><td>An old screen was re-coloured, or a part was styled by hand, instead of being built from system parts.</td><td>Start that screen again in the prototype folder and describe it in words (steps 4 and 5).</td></tr>
+        <tr><td>No report after a screen, or no version in it.</td><td>The agent is not on, or plain Claude answered.</td><td>Go back to step 2. Type the command itself: <code>/systemdesigner</code>.</td></tr>
+        <tr><td>Parts look different from the visual guide.</td><td>The prototype is pinned to an older release than the guide you are looking at.</td><td>Ask which version is in use; upgrade the agent, then start a new prototype or ask to move it to the new release.</td></tr>
+        <tr><td>The agent keeps offering something other than what you asked for.</td><td>The system does not have that part.</td><td>Take the stand-in and send the proposal (step 7).</td></tr>
+        <tr><td>The audit says checks were skipped.</td><td>Chrome is missing or Node is older than 22.</td><td>Install Chrome, update Node, and check again.</td></tr>
+        <tr><td>A screen for the web dashboard looks unlike the prototype.</td><td>The dashboard's old components were kept and only themed.</td><td>Ask developers to build it from the system's React components rather than restyling old ones.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card soft"><h3>The whole flow on one line</h3><p>Install → confirm → brief → start → build a screen → preview → (proposal if needed) → next screen → check → fix → review by eye → share → hand over.</p></div>
+    <div class="card soft"><h3>Who to ask</h3><p>Questions about a part: the visual guide (<code>/openvisualguide</code>), then the agent. A missing part or a rule you disagree with: the System Owner, with the proposal file.</p></div>
+  </div>
+  <div class="foot"><span>Antz Design System · Building a module's screens with the agent · version {{VERSION}}</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>

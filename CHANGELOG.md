@@ -4,6 +4,9 @@ All notable changes to the Antz Design System. Versions follow semantic versioni
 
 ## Unreleased
 
+### Guide: building a module's screens with the agent
+- New five-page PDF for designers, `assets/downloads/antz-design-system-module-guide.pdf`: ten steps from installing the agent to a checked, shared prototype, a review-by-eye list for what the check cannot see, and a table of what goes wrong and how to tell. `node tools/guide.mjs` now builds both guides.
+
 ### React: Side nav
 - New `SideNav` component in the React package: the side nav from the Navigation page, light or deep green, with icons, counts and separators. The component marks the current page (soft tint and accent text), so a dashboard menu no longer has to be styled by hand or re-coloured from an older one. The agent's platform notes list it.
 
