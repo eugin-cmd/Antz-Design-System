@@ -2,7 +2,11 @@
 
 All notable changes to the Antz Design System. Versions follow semantic versioning: patch for fixes, minor for additions, major for anything renamed, removed or changed in meaning. Every version listed here is published under `releases/` and tagged in Git.
 
-## Unreleased
+## 1.2.0-beta.23 (8 December 2026)
+
+**For teams adopting the system.** The agent now builds a module's desktop screens with the **module side panel** (icon tiles, counts, the module home tile and a fold button), as in the source of truth; before, it stretched the phone tab bar into a plain side list. The side panel eases when it folds and has its own fold icon. **Expect one new failure:** `check` now fails a tab bar on a prototype screen listed for tablet landscape or desktop (ANTZ-NAV-01); rebuild that screen on the side panel, or list it for phones only. The folded panel is slimmer (68px, was 82px).
+
+Upgrade the agent: `/plugin marketplace add eugin-cmd/Antz-Design-System#v1.2.0-beta.23`. CSS, themes and React: change `v1.2.0-beta.22` to `v1.2.0-beta.23` (React: `npm install @antz/react@npm:@eugin-cmd/antz-react@1.2.0-beta.23`).
 
 ### Agent: module screens use the module side panel on desktop (DD-037)
 - A module screen shown on tablet landscape or desktop is now built on the module home layout with the **module side panel** (icon tiles, counts, the module home tile and the fold button), as in the source of truth. Before, the agent built every screen on the phone shell, whose tab bar stretched into a plain side list on desktop.
